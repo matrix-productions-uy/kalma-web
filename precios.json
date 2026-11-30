@@ -1,0 +1,658 @@
+{
+ "grupos": [
+  {
+   "titulo": "Navidad 🎄",
+   "id": "navidad",
+   "col1": "Precio",
+   "col2": "",
+   "items": [
+    {
+     "nombre": "Vela redonda navideña (6 diseños)",
+     "precio1": "$85",
+     "precio2": ""
+    },
+    {
+     "nombre": "Árbol navideño",
+     "precio1": "$80",
+     "precio2": ""
+    },
+    {
+     "nombre": "Piña invernal",
+     "precio1": "$120",
+     "precio2": ""
+    },
+    {
+     "nombre": "Muñeco de jengibre",
+     "precio1": "$80",
+     "precio2": ""
+    },
+    {
+     "nombre": "Reno navideño",
+     "precio1": "$145",
+     "precio2": ""
+    },
+    {
+     "nombre": "Copo de nieve",
+     "precio1": "$50",
+     "precio2": ""
+    },
+    {
+     "nombre": "Bota",
+     "precio1": "$125",
+     "precio2": ""
+    },
+    {
+     "nombre": "Flor navideña",
+     "precio1": "$30",
+     "precio2": ""
+    }
+   ]
+  },
+  {
+   "titulo": "Velas de cera",
+   "id": "cera",
+   "col1": "Sin aroma",
+   "col2": "Con aroma",
+   "items": [
+    {
+     "nombre": "Bota",
+     "precio1": "$125",
+     "precio2": "$160"
+    },
+    {
+     "nombre": "Bubble",
+     "precio1": "$145",
+     "precio2": "$180"
+    },
+    {
+     "nombre": "Bubble mini",
+     "precio1": "$55",
+     "precio2": "$70"
+    },
+    {
+     "nombre": "Búho",
+     "precio1": "$60",
+     "precio2": "$70"
+    },
+    {
+     "nombre": "Caballo",
+     "precio1": "$70",
+     "precio2": "$90"
+    },
+    {
+     "nombre": "Calabaza",
+     "precio1": "$85",
+     "precio2": "$115"
+    },
+    {
+     "nombre": "Coneja",
+     "precio1": "$90",
+     "precio2": "$110"
+    },
+    {
+     "nombre": "Copo de nieve",
+     "precio1": "$50",
+     "precio2": "$65"
+    },
+    {
+     "nombre": "Corazón con flores",
+     "precio1": "$50",
+     "precio2": "$60"
+    },
+    {
+     "nombre": "Cruz con paloma",
+     "precio1": "$120",
+     "precio2": "$150"
+    },
+    {
+     "nombre": "Cubo Rubik",
+     "precio1": "$265",
+     "precio2": "$335"
+    },
+    {
+     "nombre": "Cuervo",
+     "precio1": "$90",
+     "precio2": "$110"
+    },
+    {
+     "nombre": "Dumbo",
+     "precio1": "$90",
+     "precio2": "$110"
+    },
+    {
+     "nombre": "Elefantes",
+     "precio1": "$90",
+     "precio2": "$110"
+    },
+    {
+     "nombre": "Flor navideña",
+     "precio1": "$30",
+     "precio2": "$40"
+    },
+    {
+     "nombre": "Forma dumpling",
+     "precio1": "$150",
+     "precio2": "$190"
+    },
+    {
+     "nombre": "Forma geométrica",
+     "precio1": "$105",
+     "precio2": "$130"
+    },
+    {
+     "nombre": "Frutilla",
+     "precio1": "$50",
+     "precio2": "$60"
+    },
+    {
+     "nombre": "Gatito",
+     "precio1": "$50",
+     "precio2": "$60"
+    },
+    {
+     "nombre": "Guitarra",
+     "precio1": "$85",
+     "precio2": "$105"
+    },
+    {
+     "nombre": "Hombre de jengibre",
+     "precio1": "$80",
+     "precio2": "$95"
+    },
+    {
+     "nombre": "Limón",
+     "precio1": "$90",
+     "precio2": "$120"
+    },
+    {
+     "nombre": "Manzana",
+     "precio1": "$150",
+     "precio2": "$190"
+    },
+    {
+     "nombre": "Margarita con corazón",
+     "precio1": "$15",
+     "precio2": "$20"
+    },
+    {
+     "nombre": "Margaritas",
+     "precio1": "$50",
+     "precio2": "$60"
+    },
+    {
+     "nombre": "Números",
+     "precio1": "$50",
+     "precio2": ""
+    },
+    {
+     "nombre": "Osito",
+     "precio1": "$50",
+     "precio2": "$60"
+    },
+    {
+     "nombre": "Perros chicos",
+     "precio1": "$50",
+     "precio2": "$60"
+    },
+    {
+     "nombre": "Perros grandes",
+     "precio1": "$65",
+     "precio2": "$80"
+    },
+    {
+     "nombre": "Pino navideño",
+     "precio1": "$80",
+     "precio2": "$100"
+    },
+    {
+     "nombre": "Piña de pino",
+     "precio1": "$120",
+     "precio2": "$150"
+    },
+    {
+     "nombre": "Pollito en huevo",
+     "precio1": "$50",
+     "precio2": "$60"
+    },
+    {
+     "nombre": "Pollo cumpleañero",
+     "precio1": "$50",
+     "precio2": "$60"
+    },
+    {
+     "nombre": "Queso",
+     "precio1": "$90",
+     "precio2": "$110"
+    },
+    {
+     "nombre": "Ramito de flores",
+     "precio1": "$50",
+     "precio2": "$60"
+    },
+    {
+     "nombre": "Ratones",
+     "precio1": "$120",
+     "precio2": "$140"
+    },
+    {
+     "nombre": "Reno",
+     "precio1": "$145",
+     "precio2": "$190"
+    },
+    {
+     "nombre": "Rosa con pétalos",
+     "precio1": "$50",
+     "precio2": "$60"
+    },
+    {
+     "nombre": "Rosa molde",
+     "precio1": "$50",
+     "precio2": "$60"
+    },
+    {
+     "nombre": "Rosa pimpollo",
+     "precio1": "$50",
+     "precio2": "$60"
+    },
+    {
+     "nombre": "Rosa redonda chica",
+     "precio1": "$50",
+     "precio2": "$60"
+    },
+    {
+     "nombre": "Rosa redonda mediana",
+     "precio1": "$80",
+     "precio2": "$90"
+    },
+    {
+     "nombre": "Rosa redonda grande",
+     "precio1": "$100",
+     "precio2": "$110"
+    },
+    {
+     "nombre": "Rosetón",
+     "precio1": "$150",
+     "precio2": "$180"
+    },
+    {
+     "nombre": "Sombrero",
+     "precio1": "$50",
+     "precio2": "$60"
+    },
+    {
+     "nombre": "Velas navideñas redondas",
+     "precio1": "$85",
+     "precio2": "$100"
+    },
+    {
+     "nombre": "Velón diseño gatos",
+     "precio1": "$280",
+     "precio2": "$360"
+    },
+    {
+     "nombre": "Vestido",
+     "precio1": "$200",
+     "precio2": "$250"
+    },
+    {
+     "nombre": "Base + oso + corazón",
+     "precio1": "$120",
+     "precio2": "$150"
+    },
+    {
+     "nombre": "Base + rosa",
+     "precio1": "$90",
+     "precio2": "$100"
+    }
+   ]
+  },
+  {
+   "titulo": "Velas especiales",
+   "id": "especiales",
+   "col1": "Precio",
+   "col2": "",
+   "items": [
+    {
+     "nombre": "Vela en vaso grande (más de 24 h)",
+     "precio1": "$400",
+     "precio2": ""
+    },
+    {
+     "nombre": "Vela en vaso chica",
+     "precio1": "$150",
+     "precio2": ""
+    },
+    {
+     "nombre": "Vela en yeso mediana (más de 12 h)",
+     "precio1": "$250",
+     "precio2": ""
+    },
+    {
+     "nombre": "Maceta con vela",
+     "precio1": "$200",
+     "precio2": ""
+    },
+    {
+     "nombre": "Vela de miel chica",
+     "precio1": "$40 · 2 por $70",
+     "precio2": ""
+    },
+    {
+     "nombre": "Vela de miel grande",
+     "precio1": "$80 · 2 por $150",
+     "precio2": ""
+    },
+    {
+     "nombre": "Kit místico",
+     "precio1": "$150",
+     "precio2": ""
+    },
+    {
+     "nombre": "Flores de molde",
+     "precio1": "$150",
+     "precio2": ""
+    },
+    {
+     "nombre": "Base de yeso + osito o pollito",
+     "precio1": "$100",
+     "precio2": ""
+    },
+    {
+     "nombre": "Base de yeso + rosa grande",
+     "precio1": "$120",
+     "precio2": ""
+    },
+    {
+     "nombre": "Velas torneadas",
+     "precio1": "$60",
+     "precio2": ""
+    },
+    {
+     "nombre": "Centro de mesa",
+     "precio1": "$200",
+     "precio2": ""
+    },
+    {
+     "nombre": "Velas de miel",
+     "precio1": "$40",
+     "precio2": ""
+    }
+   ]
+  },
+  {
+   "titulo": "Combos de frutas",
+   "id": "combos",
+   "col1": "Precio",
+   "col2": "",
+   "items": [
+    {
+     "nombre": "Caja de 4 frutillas",
+     "precio1": "$200",
+     "precio2": ""
+    },
+    {
+     "nombre": "Canasta: manzana + frutilla + limón",
+     "precio1": "$300",
+     "precio2": ""
+    },
+    {
+     "nombre": "Manzana + limón",
+     "precio1": "$200",
+     "precio2": ""
+    },
+    {
+     "nombre": "2 zapallos",
+     "precio1": "$150",
+     "precio2": ""
+    }
+   ]
+  },
+  {
+   "titulo": "Jabones",
+   "id": "jabones",
+   "col1": "Precio",
+   "col2": "",
+   "items": [
+    {
+     "nombre": "Jabón chico",
+     "precio1": "$100",
+     "precio2": ""
+    },
+    {
+     "nombre": "Jabón grande",
+     "precio1": "$120",
+     "precio2": ""
+    }
+   ]
+  },
+  {
+   "titulo": "Yeso",
+   "id": "yeso",
+   "col1": "Pintado",
+   "col2": "Sin pintar",
+   "items": [
+    {
+     "nombre": "Barco",
+     "precio1": "$200",
+     "precio2": ""
+    },
+    {
+     "nombre": "Delfines",
+     "precio1": "$150",
+     "precio2": ""
+    },
+    {
+     "nombre": "Elefante",
+     "precio1": "$200",
+     "precio2": ""
+    },
+    {
+     "nombre": "Casita",
+     "precio1": "$150",
+     "precio2": ""
+    },
+    {
+     "nombre": "Tronco",
+     "precio1": "$150",
+     "precio2": ""
+    },
+    {
+     "nombre": "Pato",
+     "precio1": "$150",
+     "precio2": ""
+    },
+    {
+     "nombre": "Tortuga",
+     "precio1": "$50",
+     "precio2": ""
+    },
+    {
+     "nombre": "Platito base",
+     "precio1": "$100",
+     "precio2": ""
+    },
+    {
+     "nombre": "Portavela liso",
+     "precio1": "$50",
+     "precio2": ""
+    },
+    {
+     "nombre": "Portavela corazón",
+     "precio1": "$50",
+     "precio2": ""
+    },
+    {
+     "nombre": "Portavela cupcake",
+     "precio1": "$50",
+     "precio2": ""
+    },
+    {
+     "nombre": "Portavela estrella",
+     "precio1": "$50",
+     "precio2": ""
+    },
+    {
+     "nombre": "Caracola",
+     "precio1": "$100",
+     "precio2": ""
+    },
+    {
+     "nombre": "Oveja cowboy",
+     "precio1": "$200",
+     "precio2": ""
+    },
+    {
+     "nombre": "Sapo",
+     "precio1": "$80",
+     "precio2": "$50"
+    },
+    {
+     "nombre": "Toro",
+     "precio1": "$200",
+     "precio2": ""
+    },
+    {
+     "nombre": "Lechuza",
+     "precio1": "$100",
+     "precio2": "$80"
+    },
+    {
+     "nombre": "Loro",
+     "precio1": "$150",
+     "precio2": "$100"
+    },
+    {
+     "nombre": "Castillo",
+     "precio1": "",
+     "precio2": "$100"
+    },
+    {
+     "nombre": "Paloma de la paz",
+     "precio1": "",
+     "precio2": "$50"
+    },
+    {
+     "nombre": "Rosa de pétalos",
+     "precio1": "",
+     "precio2": "$30"
+    },
+    {
+     "nombre": "Pony",
+     "precio1": "",
+     "precio2": "$30"
+    },
+    {
+     "nombre": "Caballo de ajedrez",
+     "precio1": "$100",
+     "precio2": ""
+    },
+    {
+     "nombre": "Herradura",
+     "precio1": "",
+     "precio2": "$20"
+    },
+    {
+     "nombre": "Bases para macetas",
+     "precio1": "$100",
+     "precio2": "$80"
+    }
+   ]
+  },
+  {
+   "titulo": "Macetas",
+   "id": "macetas",
+   "col1": "Precio",
+   "col2": "",
+   "items": [
+    {
+     "nombre": "Maceta tortuga",
+     "precio1": "$150",
+     "precio2": ""
+    },
+    {
+     "nombre": "Maceta pato",
+     "precio1": "$150",
+     "precio2": ""
+    },
+    {
+     "nombre": "Maceta tronco",
+     "precio1": "$250",
+     "precio2": ""
+    },
+    {
+     "nombre": "Maceta casita",
+     "precio1": "$250",
+     "precio2": ""
+    },
+    {
+     "nombre": "Maceta elefante",
+     "precio1": "$270",
+     "precio2": ""
+    },
+    {
+     "nombre": "Maceta delfín",
+     "precio1": "$280",
+     "precio2": ""
+    },
+    {
+     "nombre": "Maceta barco",
+     "precio1": "$300",
+     "precio2": ""
+    }
+   ]
+  },
+  {
+   "titulo": "Edición Reina del mar 🌊",
+   "id": "mar",
+   "col1": "Precio",
+   "col2": "",
+   "items": [
+    {
+     "nombre": "Velitas en vaso",
+     "precio1": "$150",
+     "precio2": ""
+    },
+    {
+     "nombre": "Rosa en ramo",
+     "precio1": "$70",
+     "precio2": ""
+    },
+    {
+     "nombre": "Rosas redondas",
+     "precio1": "$50",
+     "precio2": ""
+    },
+    {
+     "nombre": "Rosas celestes",
+     "precio1": "$50",
+     "precio2": ""
+    },
+    {
+     "nombre": "Rosas grandes",
+     "precio1": "$150",
+     "precio2": ""
+    },
+    {
+     "nombre": "Pequeños bebés en yeso",
+     "precio1": "$50",
+     "precio2": ""
+    },
+    {
+     "nombre": "Caracola en yeso",
+     "precio1": "$150",
+     "precio2": ""
+    },
+    {
+     "nombre": "Caracola en cemento",
+     "precio1": "$50",
+     "precio2": ""
+    },
+    {
+     "nombre": "Decoraciones en yeso",
+     "precio1": "$50",
+     "precio2": ""
+    }
+   ]
+  }
+ ]
+}

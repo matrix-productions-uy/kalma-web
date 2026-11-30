@@ -1,0 +1,972 @@
+{
+ "productos": [
+  {
+   "id": "ositos-corazon",
+   "nombre": "Ositos con corazón",
+   "cat": "Souvenirs",
+   "eventos": [
+    "Baby shower",
+    "Bautismo y comunión",
+    "Cumpleaños"
+   ],
+   "precio": "Pack x10: $1.200 sin aroma · $1.500 con aroma",
+   "promo": "Pack x10",
+   "mas": true,
+   "texto": "Osito de cera sobre base, en bolsita con tarjetita 🐻",
+   "fotos": [
+    "img/p/DXdH_hmjkrF_1.jpg",
+    "img/p/DXdH_hmjkrF_2.jpg",
+    "img/p/DXdH_hmjkrF_3.jpg",
+    "img/p/DXdH_hmjkrF_4.jpg",
+    "img/p/DXdH_hmjkrF_6.jpg",
+    "img/p/DXdH_hmjkrF_7.jpg"
+   ],
+   "op": {
+    "colores": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ],
+    "cantidad": "Packs de 10",
+    "tarjeta": true
+   }
+  },
+  {
+   "id": "souvenirs-50",
+   "nombre": "Souvenirs a $50",
+   "cat": "Souvenirs",
+   "eventos": [
+    "Baby shower",
+    "Bautismo y comunión",
+    "Cumpleaños"
+   ],
+   "precio": "$50 c/u",
+   "promo": "$50 c/u",
+   "mas": true,
+   "texto": "Nuestra selección de souvenirs a $50, con tarjetita ✨",
+   "fotos": [
+    "img/p/DbYlbHSDnfs_2.jpg",
+    "img/p/DbYlbHSDnfs_3.jpg",
+    "img/p/DbYlbHSDnfs_4.jpg",
+    "img/p/DbYlbHSDnfs_5.jpg"
+   ],
+   "op": {
+    "colores": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ],
+    "cantidad": "Unidades",
+    "tarjeta": true
+   }
+  },
+  {
+   "id": "figuritas",
+   "nombre": "Gatitos y figuritas",
+   "cat": "Souvenirs",
+   "eventos": [
+    "Cumpleaños",
+    "Baby shower"
+   ],
+   "precio": "$50 · con aroma $60",
+   "promo": "$35 c/u",
+   "mas": true,
+   "texto": "Gatitos y figuritas de cera, tiernos y chiquitos 🐈",
+   "fotos": [
+    "img/p/DSknJzIDhIl_1.jpg",
+    "img/p/DSXf48YDm_U_1.jpg",
+    "img/p/DSXf48YDm_U_2.jpg",
+    "img/p/DSXf48YDm_U_3.jpg",
+    "img/p/DSXf48YDm_U_4.jpg",
+    "img/p/DSXf48YDm_U_5.jpg"
+   ],
+   "op": {
+    "colores": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ],
+    "cantidad": "Unidades",
+    "tarjeta": false
+   }
+  },
+  {
+   "id": "bautismo-comunion",
+   "nombre": "Souvenir bautismo y comunión",
+   "cat": "Souvenirs",
+   "eventos": [
+    "Bautismo y comunión"
+   ],
+   "precio": "Consultanos por WhatsApp",
+   "texto": "Cruces y angelitos con tarjeta personalizada 💖",
+   "fotos": [
+    "img/p/DSuqxP3Di5e_1.jpg",
+    "img/p/DSuqxP3Di5e_2.jpg",
+    "img/p/DSuqxP3Di5e_3.jpg"
+   ],
+   "op": {
+    "colores": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ],
+    "cantidad": "Unidades",
+    "tarjeta": true
+   },
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "jaboncito-souvenir",
+   "nombre": "Jaboncito souvenir",
+   "cat": "Souvenirs",
+   "eventos": [
+    "Baby shower",
+    "Bautismo y comunión",
+    "Cumpleaños"
+   ],
+   "precio": "Consultanos por WhatsApp",
+   "texto": "Jaboncito artesanal como recuerdo para tus invitados",
+   "fotos": [
+    "img/p/DeZjdmKDgKk_1.jpg",
+    "img/p/DeZjdmKDgKk_2.jpg"
+   ],
+   "op": {
+    "cantidad": "Unidades",
+    "tarjeta": true,
+    "colores": false
+   },
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "souvenir-sobre",
+   "nombre": "Souvenirs en sobre",
+   "cat": "Souvenirs",
+   "eventos": [
+    "Bautismo y comunión",
+    "Cumpleaños"
+   ],
+   "precio": "Consultanos por WhatsApp",
+   "texto": "Tu souvenir presentado en sobre, listo para regalar 💕",
+   "fotos": [
+    "img/p/DdxBeIcPOS0_1.jpg"
+   ],
+   "op": {
+    "colores": true,
+    "cantidad": "Unidades",
+    "tarjeta": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ]
+   },
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "unicornios",
+   "nombre": "Velitas de unicornio",
+   "cat": "Souvenirs",
+   "eventos": [
+    "Cumpleaños",
+    "Baby shower"
+   ],
+   "precio": "Consultanos por WhatsApp",
+   "texto": "Velitas de unicornio para cumples y baby showers 🦄",
+   "fotos": [
+    "img/p/DYA7mYlO1Um_1.jpg"
+   ],
+   "op": {
+    "colores": true,
+    "cantidad": "Unidades",
+    "tarjeta": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ]
+   },
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "elefantes",
+   "nombre": "Elefantitos",
+   "cat": "Souvenirs",
+   "eventos": [
+    "Baby shower",
+    "Cumpleaños"
+   ],
+   "precio": "$90 · con aroma $110",
+   "texto": "Elefantitos de cera, ideales para baby shower 🐘",
+   "fotos": [
+    "img/p/DYhd358OpgB_1.jpg"
+   ],
+   "op": {
+    "colores": true,
+    "cantidad": "Unidades",
+    "tarjeta": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ]
+   },
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "flores-tul",
+   "nombre": "Flores en tul con tarjeta",
+   "cat": "Souvenirs",
+   "eventos": [
+    "Fechas especiales"
+   ],
+   "precio": "Consultanos por WhatsApp",
+   "texto": "Margaritas y rosas en tul, con tarjeta 💜",
+   "fotos": [
+    "img/p/DVx7cAvjkt7_1.jpg",
+    "img/p/DVx7cAvjkt7_2.jpg",
+    "img/p/DVx7cAvjkt7_3.jpg"
+   ],
+   "op": {
+    "colores": true,
+    "cantidad": "Unidades",
+    "tarjeta": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ]
+   },
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "tarjetas-flor",
+   "nombre": "Tarjetas con flor de cera",
+   "cat": "Souvenirs",
+   "eventos": [
+    "Fechas especiales"
+   ],
+   "precio": "Consultanos por WhatsApp",
+   "texto": "Tarjeta con flor de cera, para regalar cuando quieras",
+   "fotos": [
+    "img/p/DVobq8MDr6a_1.jpg",
+    "img/p/DUiwApQDmnE_1.jpg",
+    "img/p/DUiwApQDmnE_2.jpg",
+    "img/p/DUiwApQDmnE_3.jpg",
+    "img/p/DUiwApQDmnE_4.jpg",
+    "img/p/DVobq8MDr6a_2.jpg"
+   ],
+   "op": {
+    "colores": true,
+    "cantidad": "Unidades",
+    "tarjeta": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ]
+   },
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "cajita-frutillas",
+   "nombre": "Cajita de frutillas",
+   "cat": "Souvenirs",
+   "eventos": [
+    "Fechas especiales",
+    "Cumpleaños"
+   ],
+   "precio": "Caja de 4: $200",
+   "texto": "Cuatro frutillas de cera en cajita 🍓",
+   "fotos": [
+    "img/p/DWT2HvVDksK_3.jpg",
+    "img/p/DWT2HvVDksK_1.jpg",
+    "img/p/DWT2HvVDksK_2.jpg",
+    "img/p/DWT2HvVDksK_4.jpg"
+   ],
+   "op": {
+    "cantidad": "Cajitas",
+    "tarjeta": true,
+    "colores": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ]
+   },
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "vasos-aromaticos",
+   "nombre": "Vasos aromáticos",
+   "cat": "Velas y aromas",
+   "precio": "Grande (más de 24 h) $400 · Chico $150",
+   "mas": true,
+   "texto": "Vela de soja en vaso, más de 24 h de aroma",
+   "fotos": [
+    "img/p/DXcvAXTj0Vp_1.jpg",
+    "img/p/DXcvAXTj0Vp_2.jpg",
+    "img/p/DXcvAXTj0Vp_3.jpg",
+    "img/p/DXcvAXTj0Vp_4.jpg",
+    "img/p/DXcvAXTj0Vp_5.jpg",
+    "img/p/DXcvAXTj0Vp_6.jpg",
+    "img/p/DXcvAXTj0Vp_7.jpg"
+   ],
+   "op": {
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ],
+    "cantidad": "Unidades",
+    "tarjeta": true,
+    "colores": true
+   },
+   "eventos": [],
+   "promo": ""
+  },
+  {
+   "id": "mini-bubbles",
+   "nombre": "Mini bubbles",
+   "cat": "Velas y aromas",
+   "precio": "$55 c/u · con aroma $70 · 10 x $550",
+   "promo": "10 x $550",
+   "mas": true,
+   "texto": "Las clásicas velitas bubble, en tamaño mini",
+   "fotos": [
+    "img/p/DTEAN4yDzZJ_2.jpg",
+    "img/p/DTEAN4yDzZJ_1.jpg",
+    "img/p/DTEAN4yDzZJ_3.jpg"
+   ],
+   "op": {
+    "colores": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ],
+    "cantidad": "Packs de 10",
+    "tarjeta": false
+   },
+   "eventos": []
+  },
+  {
+   "id": "bubbles",
+   "nombre": "Bubbles",
+   "cat": "Velas y aromas",
+   "precio": "$145 · con aroma $180",
+   "texto": "Velas bubble para decorar o regalar 🎀",
+   "fotos": [
+    "img/p/DTc-6P7jgYP_3.jpg",
+    "img/p/DTc-6P7jgYP_1.jpg",
+    "img/p/DTc-6P7jgYP_2.jpg"
+   ],
+   "op": {
+    "colores": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ],
+    "cantidad": "Unidades",
+    "tarjeta": false
+   },
+   "eventos": [],
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "torneadas",
+   "nombre": "Velitas torneadas",
+   "cat": "Velas y aromas",
+   "precio": "$60 c/u",
+   "texto": "Velas torneadas en colores pastel",
+   "fotos": [
+    "img/p/DTVfIRsjjwz_2.jpg",
+    "img/p/DTVfIRsjjwz_1.jpg",
+    "img/p/DTVfIRsjjwz_3.jpg"
+   ],
+   "op": {
+    "colores": true,
+    "cantidad": "Unidades",
+    "tarjeta": false,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ]
+   },
+   "eventos": [],
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "velas-numero",
+   "nombre": "Velas número",
+   "cat": "Velas y aromas",
+   "precio": "$50 c/u",
+   "texto": "Velas número para la torta 🎂",
+   "fotos": [
+    "img/p/DWZl_EKD_Xd_3.jpg",
+    "img/p/DWZl_EKD_Xd_1.jpg",
+    "img/p/DWZl_EKD_Xd_2.jpg"
+   ],
+   "op": {
+    "colores": true,
+    "cantidad": "Números (escribí cuáles en la tarjeta)",
+    "tarjeta": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ]
+   },
+   "eventos": [],
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "reina-del-mar",
+   "nombre": "Reina del mar: vela en ramito",
+   "cat": "Velas y aromas",
+   "precio": "Rosa en ramo $70",
+   "texto": "Vela rosa presentada en ramito 🌊",
+   "fotos": [
+    "img/p/DTsa4tcjuEN_2.jpg",
+    "img/p/DTsa4tcjuEN_1.jpg",
+    "img/p/DTsa4tcjuEN_3.jpg",
+    "img/p/DTsa4tcjuEN_4.jpg",
+    "img/p/DTvkLL1j7Cc_1.jpg",
+    "img/p/DTvkLL1j7Cc_2.jpg"
+   ],
+   "op": {
+    "colores": true,
+    "cantidad": "Unidades",
+    "tarjeta": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ]
+   },
+   "eventos": [],
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "quesitos",
+   "nombre": "Quesitos",
+   "cat": "Velas y aromas",
+   "precio": "$90 · con aroma $110",
+   "texto": "Quesitos de cera que parecen de verdad 🧀",
+   "fotos": [
+    "img/p/DTNpo7NDtsp_1.jpg",
+    "img/p/DSZ-ywqjk8E_1.jpg"
+   ],
+   "op": {
+    "cantidad": "Unidades",
+    "tarjeta": false,
+    "colores": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ]
+   },
+   "eventos": [],
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "limones",
+   "nombre": "Limones",
+   "cat": "Velas y aromas",
+   "precio": "$90 · con aroma $120",
+   "texto": "Limones de cera, un regalito original 🍋",
+   "fotos": [
+    "img/p/DSvx9BZj5Uj_1.jpg"
+   ],
+   "op": {
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ],
+    "cantidad": "Unidades",
+    "tarjeta": false,
+    "colores": true
+   },
+   "eventos": [],
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "frutillas",
+   "nombre": "Frutillas de cera",
+   "cat": "Velas y aromas",
+   "precio": "$50 · con aroma $60",
+   "mas": true,
+   "texto": "Frutillas de cera que parecen recién cortadas 🍓",
+   "fotos": [
+    "img/p/DWT2HvVDksK_2.jpg",
+    "img/p/DX1mS1yOG8D_1.jpg"
+   ],
+   "op": {
+    "cantidad": "Unidades",
+    "tarjeta": false,
+    "colores": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ]
+   },
+   "eventos": [],
+   "promo": ""
+  },
+  {
+   "id": "tunitas",
+   "nombre": "Tunitas",
+   "cat": "Velas y aromas",
+   "precio": "Consultanos por WhatsApp",
+   "texto": "Tunitas de cera para quienes aman las suculentas 🌵",
+   "fotos": [
+    "img/p/DXrPCwbDpui_1.jpg",
+    "img/p/DZQxjHOuM3x_1.jpg"
+   ],
+   "op": {
+    "cantidad": "Unidades",
+    "tarjeta": true,
+    "colores": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ]
+   },
+   "eventos": [],
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "jabon-miel-coco",
+   "nombre": "Jabón miel y coco",
+   "cat": "Jabones y yeso",
+   "precio": "Chico $100 · Grande $120",
+   "texto": "Hidrata y nutre. Para piel normal a seca 🍯",
+   "fotos": [
+    "img/p/DWo2w8FDoj3_1.jpg",
+    "img/p/DWo2w8FDoj3_2.jpg"
+   ],
+   "op": {
+    "cantidad": "Unidades",
+    "tarjeta": false,
+    "colores": false
+   },
+   "eventos": [],
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "jabon-avena-lavanda",
+   "nombre": "Jabón avena y lavanda",
+   "cat": "Jabones y yeso",
+   "precio": "Chico $100 · Grande $120",
+   "texto": "Calma y refresca la piel 💜",
+   "fotos": [
+    "img/p/DZ56507vju__1.jpg"
+   ],
+   "op": {
+    "cantidad": "Unidades",
+    "tarjeta": false,
+    "colores": false
+   },
+   "eventos": [],
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "posillos",
+   "nombre": "Posillos de yeso con vela",
+   "cat": "Jabones y yeso",
+   "precio": "Consultanos por WhatsApp",
+   "texto": "Posillo de yeso con vela de rosa u osito",
+   "fotos": [
+    "img/p/DWmgMM0jyPr_1.jpg",
+    "img/p/DWmgMM0jyPr_2.jpg",
+    "img/p/DWjNeqmjmFg_1.jpg",
+    "img/p/DWjNeqmjmFg_2.jpg"
+   ],
+   "op": {
+    "colores": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ],
+    "cantidad": "Unidades",
+    "tarjeta": true
+   },
+   "eventos": [],
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "oveja-cowboy",
+   "nombre": "Oveja cowboy",
+   "cat": "Jabones y yeso",
+   "precio": "$200 pintada",
+   "texto": "Ovejita cowboy de yeso pintada a mano 🤠",
+   "fotos": [
+    "img/p/DW1E3p2jo8C_1.jpg"
+   ],
+   "op": {
+    "cantidad": "Unidades",
+    "tarjeta": false,
+    "colores": true
+   },
+   "eventos": [],
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "conchitas",
+   "nombre": "Conchitas y caracoles",
+   "cat": "Jabones y yeso",
+   "precio": "Caracola en yeso $150 · en cemento $50",
+   "texto": "Conchitas y caracoles en yeso y cera 🐚",
+   "fotos": [
+    "img/p/DT2zusQjtdE_2.jpg",
+    "img/p/DT2zusQjtdE_1.jpg",
+    "img/p/DT2zusQjtdE_3.jpg",
+    "img/p/DT2zusQjtdE_4.jpg"
+   ],
+   "op": {
+    "colores": true,
+    "cantidad": "Unidades",
+    "tarjeta": false,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ]
+   },
+   "eventos": [],
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "tabla-picada",
+   "nombre": "Tabla de picada",
+   "cat": "Jabones y yeso",
+   "precio": "Consultanos por WhatsApp",
+   "texto": "Tablita con queso y uvas de cera, en bolsita",
+   "fotos": [
+    "img/p/DWWl1HHjtyc_1.jpg",
+    "img/p/DWWl1HHjtyc_2.jpg",
+    "img/p/DWWl1HHjtyc_3.jpg"
+   ],
+   "op": {
+    "cantidad": "Unidades",
+    "tarjeta": false,
+    "colores": true
+   },
+   "eventos": [],
+   "promo": "",
+   "mas": false
+  },
+  {
+   "id": "campestre",
+   "nombre": "Deco campestre",
+   "cat": "Jabones y yeso",
+   "precio": "Consultanos por WhatsApp",
+   "texto": "Guitarra, sombrero y bota: deco campestre 🤎",
+   "fotos": [
+    "img/p/DYsz5BaO7Tw_1.jpg"
+   ],
+   "op": {
+    "cantidad": "Unidades",
+    "tarjeta": false,
+    "colores": true
+   },
+   "eventos": [],
+   "promo": "",
+   "mas": false
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+const WA = '59898588035';
+const page = document.body.dataset.page;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const waUrl = m => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m || '¡Hola Kalma! Quería hacerles una consulta ✨');
+const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2l-.4-.3z"/></svg>';
+const PAGES = [['index.html','Inicio'],['souvenirs.html','Souvenirs'],['velas.html','Velas y aromas'],['jabones-yeso.html','Jabones y yeso'],['precios.html','Lista de precios'],['como-comprar.html','Cómo comprar'],['sobre-kalma.html','Sobre Kalma']];
+const here = location.pathname.split('/').pop() || 'index.html';
+
+// header + menu + footer, shared by every page
+document.body.insertAdjacentHTML('afterbegin', `
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><b>KALMA</b><small>ARTESANÍAS</small></a>
+  <a class="ico" href="buscar.html" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+  <button class="ico" id="open" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="row"><a class="brand" href="index.html"><b>KALMA</b><small>ARTESANÍAS</small></a>
+  <button class="ico" id="close" aria-label="Cerrar menú"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <nav>${PAGES.map(([h,t]) => `<a href="${h}"${h===here?' aria-current="page"':''}>${t}</a>`).join('')}<a href="buscar.html">Buscar</a></nav>
+  <a class="btn" href="${waUrl()}" target="_blank" rel="noopener">${WA_ICON}Escribinos</a>
+  <a class="btn line" style="margin-top:10px;align-self:start;color:var(--cream);border-color:var(--cream)" href="https://wa.me/c/59898588035" target="_blank" rel="noopener">Ver catálogo de WhatsApp</a>
+</div>`);
+document.body.insertAdjacentHTML('beforeend', `
+<footer><div class="wrap">
+  <div><div class="hand">Pura calma, puro hogar</div><p>Velas, jabones, yeso y souvenirs hechos a mano en Las Piedras, Canelones. Envíos a todo el país ✨</p></div>
+  <div><small>WhatsApp</small><a href="${waUrl()}" target="_blank" rel="noopener">098 588 035</a><br><br><small>Instagram</small><a href="https://www.instagram.com/kalma.artesanias.uy/" target="_blank" rel="noopener">@kalma.artesanias.uy</a></div>
+  <div><small>Facebook</small><a href="https://www.facebook.com/profile.php?id=61584758971663" target="_blank" rel="noopener">Kalma Artesanías</a><br><br><small>Secciones</small>${PAGES.map(([h,t]) => `<a href="${h}">${t}</a>`).join(' · ')}</div>
+</div></footer>
+<a class="btn float" href="${waUrl()}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${WA_ICON}</a>`);
+const menu = document.getElementById('menu'), openB = document.getElementById('open');
+const setMenu = on => { menu.classList.toggle('open', on); menu.setAttribute('aria-hidden', !on); openB.setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; };
+openB.addEventListener('click', () => setMenu(true));
+document.getElementById('close').addEventListener('click', () => setMenu(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+for (const a of document.querySelectorAll('[data-wa]')) { a.href = waUrl(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; }
+
+// product card: price only for promos and packs, the rest shows it inside
+const card = p => `<a class="card" href="producto.html?p=${encodeURIComponent(p.id)}">
+  <div class="im"><img src="${esc(p.fotos[0])}" alt="${esc(p.nombre)}" loading="lazy">${p.promo ? `<span class="tag">${esc(p.promo)}</span>` : p.mas ? '<span class="tag soft">Lo más pedido</span>' : ''}</div>
+  <div class="tx"><h3>${esc(p.nombre)}</h3>${p.promo ? `<div class="pr">${esc(p.precio)}</div>` : '<div class="more">Ver precio y opciones →</div>'}</div></a>`;
+const grid = (el, list) => { el.innerHTML = list.length ? list.map(card).join('') : '<p class="empty">No encontramos productos. Escribinos y lo vemos juntas ✨</p>'; };
+
+const load = f => fetch(f).then(r => r.json());
+Promise.all([load('productos.json'), load('extra.json')]).then(([P, X]) => {
+  P = Array.isArray(P) ? P : (P && P.productos) || [];
+  const run = { home, cat, product, search, prices }[page.split(':')[0]];
+  if (run) run(P, X);
+}).catch(() => {
+  const m = document.querySelector('main');
+  if (m) m.insertAdjacentHTML('afterbegin', '<p class="wrap empty">No se pudo cargar el catálogo. Escribinos por WhatsApp al 098 588 035.</p>');
+});
+
+function home(P, X) {
+  // carousel every 10 s, no clicks needed
+  const car = document.getElementById('car'), dots = document.getElementById('dots');
+  const caps = ['Reina del mar 🌊', 'Vasos aromáticos', 'Ositos con corazón 🐻', 'Bubbles ✨', 'Flores en tul 💜', 'Cada número, un deseo 🎂'];
+  car.innerHTML = X.carrusel.map((s, i) => `<img src="${esc(s)}" alt="${esc(caps[i] || 'Kalma')}"${i ? ' loading="lazy"' : ''} class="${i ? '' : 'on'}">`).join('') + '<div class="cap" id="cap"></div>';
+  dots.innerHTML = X.carrusel.map((_, i) => `<button type="button" aria-label="Foto ${i + 1}"></button>`).join('');
+  const imgs = car.querySelectorAll('img'), cap = document.getElementById('cap');
+  let i = 0, timer;
+  const show = n => { i = (n + imgs.length) % imgs.length; imgs.forEach((im, k) => im.classList.toggle('on', k === i)); [...dots.children].forEach((d, k) => d.setAttribute('aria-current', k === i)); cap.textContent = caps[i] || ''; };
+  const auto = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(i + 1), 10000); };
+  dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show([...dots.children].indexOf(b)); auto(); } });
+  show(0); auto();
+  grid(document.getElementById('mas'), P.filter(p => p.mas || p.promo).slice(0, 8));
+  document.getElementById('gal').innerHTML = X.pedidos.map(s => `<img src="${esc(s)}" alt="Pedido armado por Kalma" loading="lazy">`).join('');
+  const v = document.getElementById('promo');
+  v.addEventListener('error', () => v.removeAttribute('src'), true);
+}
+
+function cat(P) {
+  const name = page.split(':')[1];
+  const list = P.filter(p => p.cat === name);
+  const el = document.getElementById('grid'), chips = document.getElementById('chips');
+  const evs = [...new Set(list.flatMap(p => p.eventos))];
+  if (!evs.length) { chips.remove(); grid(el, list); return; }
+  let cur = 'Todos';
+  chips.innerHTML = ['Todos', ...evs].map(e => `<button type="button" data-e="${esc(e)}">${esc(e)}</button>`).join('');
+  const draw = () => { [...chips.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.e === cur)); grid(el, cur === 'Todos' ? list : list.filter(p => p.eventos.includes(cur))); };
+  chips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cur = b.dataset.e; draw(); } });
+  draw();
+}
+
+function search(P) {
+  const q = document.getElementById('q'), el = document.getElementById('grid');
+  const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const go = () => { const t = norm(q.value.trim()); grid(el, t ? P.filter(p => norm(p.nombre + ' ' + p.texto + ' ' + p.cat + ' ' + p.eventos.join(' ')).includes(t)) : P); };
+  q.value = new URLSearchParams(location.search).get('q') || '';
+  q.addEventListener('input', go);
+  document.getElementById('sf').addEventListener('submit', e => { e.preventDefault(); go(); });
+  go();
+}
+
+function product(P) {
+  const id = new URLSearchParams(location.search).get('p');
+  const p = P.find(x => x.id === id);
+  const box = document.getElementById('pp');
+  if (!p) { box.innerHTML = '<p class="empty">No encontramos ese producto. <a href="index.html">Volver al inicio</a></p>'; return; }
+  document.title = p.nombre + ' · Kalma Artesanías';
+  const back = { 'Souvenirs': 'souvenirs.html', 'Velas y aromas': 'velas.html', 'Jabones y yeso': 'jabones-yeso.html' }[p.cat] || 'index.html';
+  const o = p.op || {};
+  const sel = (k, label, opts) => opts ? `<label>${label}<select id="${k}">${opts.map(x => `<option>${esc(x)}</option>`).join('')}</select></label>` : '';
+  box.innerHTML = `
+  <div><img class="main-img" id="big" src="${esc(p.fotos[0])}" alt="${esc(p.nombre)}">
+    ${p.fotos.length > 1 ? `<div class="thumbs" id="th">${p.fotos.map((f, k) => `<button type="button" aria-label="Foto ${k + 1}" aria-current="${!k}"><img src="${esc(f)}" alt=""></button>`).join('')}</div>` : ''}</div>
+  <div>
+    <div class="crumbs"><a href="${back}">${esc(p.cat)}</a></div>
+    ${p.promo ? `<span class="tag">${esc(p.promo)}</span> ` : ''}${p.mas ? '<span class="tag soft">Lo más pedido</span>' : ''}
+    <h1 style="margin-top:8px">${esc(p.nombre)}</h1>
+    <div class="price${/consult/i.test(p.precio) ? ' ask' : ''}">${esc(p.precio)}</div>
+    <p>${esc(p.texto)}</p>
+    <form class="form" id="f">
+      <div class="hand" style="font-size:22px">Armá tu pedido</div>
+      ${o.colores ? '<label>Color <span class="hint">El que quieras</span><input id="color" placeholder="Ej: rosa pastel"></label>' : ''}${sel('aroma', 'Aroma', o.aromas)}${o.aromas ? '<span class="hint">¿Otro aroma? Consultanos.</span>' : ''}
+      <label>Cantidad <span class="hint">${esc(o.cantidad || 'Unidades')}</span><input id="cant" type="number" min="1" value="${1}" inputmode="numeric"></label>
+      ${o.tarjeta ? '<label>Texto de la tarjeta <span class="hint">Nombre, fecha o el mensaje que quieras</span><textarea id="tarj" placeholder="Ej: Mi bautismo · Sofi · 12/12"></textarea></label>' : ''}
+      <label>Algo más que quieras contarnos <span class="hint">Opcional</span><input id="nota" placeholder="Ej: es para un baby shower el 20 de diciembre"></label>
+      <div class="preview" id="prev"></div>
+      <button class="btn" type="submit">${WA_ICON}Enviar pedido por WhatsApp</button>
+    </form>
+  </div>`;
+  const $ = s => document.getElementById(s);
+  const msg = () => ['¡Hola Kalma! ✨ Quiero pedir:', '• ' + p.nombre,
+    $('color') && $('color').value.trim() && '• Color: ' + $('color').value.trim(), $('aroma') && '• Aroma: ' + $('aroma').value,
+    '• Cantidad: ' + ($('cant').value || 1) + ' (' + (o.cantidad || 'unidades').toLowerCase() + ')',
+    $('tarj') && $('tarj').value.trim() && '• Tarjeta: ' + $('tarj').value.trim(),
+    $('nota').value.trim() && '• Nota: ' + $('nota').value.trim()].filter(Boolean).join('\n');
+  const upd = () => { $('prev').textContent = msg(); };
+  $('f').addEventListener('input', upd); upd();
+  $('f').addEventListener('submit', e => { e.preventDefault(); window.open(waUrl(msg()), '_blank', 'noopener'); });
+  const th = $('th');
+  if (th) th.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('big').src = b.querySelector('img').src; [...th.children].forEach(x => x.setAttribute('aria-current', x === b)); });
+  grid($('rel'), P.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 4));
+}
+
+function prices() {
+  load('precios.json').then(D => {
+    const G = (D && D.grupos) || [];
+    const wa = n => waUrl('¡Hola Kalma! Quería consultar por: ' + n + ' ✨');
+    const na = v => v ? esc(v) : '<span class="na">—</span>';
+    document.getElementById('jump').innerHTML = G.map(g => `<a href="#${esc(g.id)}">${esc(g.titulo)}</a>`).join('');
+    document.getElementById('pl').innerHTML = G.map(g => `<h2 id="${esc(g.id)}">${esc(g.titulo)}</h2>
+      <table class="pl"><thead><tr><th>Producto</th><th>${esc(g.col1 || 'Precio')}</th>${g.col2 ? `<th>${esc(g.col2)}</th>` : ''}</tr></thead><tbody>
+      ${(g.items || []).map(it => `<tr><td><a href="${wa(it.nombre)}" target="_blank" rel="noopener">${esc(it.nombre)}</a></td><td>${na(it.precio1)}</td>${g.col2 ? `<td>${na(it.precio2)}</td>` : ''}</tr>`).join('')}
+      </tbody></table>`).join('');
+    if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  });
+}
+}

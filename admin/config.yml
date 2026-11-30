@@ -1,0 +1,65 @@
+# Panel de edición de Kalma (Decap CMS). Se entra en /admin con una cuenta de GitHub con permiso en el repositorio.
+backend:
+  name: github
+  repo: matrix-productions-uy/kalma-web
+  branch: main
+locale: es
+media_folder: img/p
+public_folder: img/p
+collections:
+  - name: catalogo
+    label: Catálogo
+    editor: { preview: false }
+    files:
+      - name: productos
+        label: Productos
+        file: productos.json
+        fields:
+          - name: productos
+            label: Productos
+            widget: list
+            summary: "{{fields.nombre}} · {{fields.precio}}"
+            fields:
+              - { name: id, label: "Código (sin espacios, no cambiar)", widget: string }
+              - { name: nombre, label: Nombre, widget: string }
+              - { name: cat, label: Sección, widget: select, options: ["Souvenirs", "Velas y aromas", "Jabones y yeso"] }
+              - { name: precio, label: Precio, widget: string, hint: "Ej: $90 · con aroma $110, o Consultanos por WhatsApp" }
+              - { name: texto, label: Descripción corta, widget: text }
+              - { name: promo, label: "Etiqueta de promo (opcional)", widget: string, required: false, hint: "Ej: Pack x10. Si tiene, el precio se ve en la tarjeta" }
+              - { name: mas, label: "¿Lo más pedido?", widget: boolean, default: false }
+              - { name: eventos, label: Eventos, widget: select, multiple: true, required: false, options: ["Baby shower", "Bautismo y comunión", "Cumpleaños", "Fechas especiales"] }
+              - { name: fotos, label: Fotos, widget: list, field: { name: foto, label: Foto, widget: image } }
+              - name: op
+                label: Opciones del pedido
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: colores, label: "¿Se elige color?", widget: boolean, default: true }
+                  - { name: aromas, label: Aromas, widget: list, required: false, field: { name: aroma, label: Aroma, widget: string } }
+                  - { name: cantidad, label: "Cómo se cuenta", widget: string, default: "Unidades" }
+                  - { name: tarjeta, label: "¿Lleva tarjetita?", widget: boolean, default: false }
+  - name: precios
+    label: Lista de precios
+    editor: { preview: false }
+    files:
+      - name: lista
+        label: Lista de precios
+        file: precios.json
+        fields:
+          - name: grupos
+            label: Grupos
+            widget: list
+            summary: "{{fields.titulo}}"
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: id, label: "Código (sin espacios)", widget: string }
+              - { name: col1, label: "Nombre columna 1", widget: string, default: "Precio" }
+              - { name: col2, label: "Nombre columna 2 (opcional)", widget: string, required: false }
+              - name: items
+                label: Productos
+                widget: list
+                summary: "{{fields.nombre}} {{fields.precio1}}"
+                fields:
+                  - { name: nombre, label: Producto, widget: string }
+                  - { name: precio1, label: "Precio (columna 1)", widget: string, required: false }
+                  - { name: precio2, label: "Precio (columna 2)", widget: string, required: false }
