@@ -4,7 +4,8 @@
   const CATS = ["Souvenirs", "Velas y aromas", "Jabones y yeso"];
   const EVENTOS = ["Baby shower", "Bautismo y comunión", "Cumpleaños", "Fechas especiales"];
   const AROMAS = ["Sin aroma", "Frutilla", "Lavanda", "Vainilla", "Limón dulce", "Jazmín", "Rosas", "Tilo y magnolias", "Menta", "Durazno", "Chocolate y café", "Sandía", "Té verde y rosas", "Almendras e hibiscos", "Otro (consultanos)"];
-  let clave = sessionStorage.getItem("kalmaClave") || "";
+  let clave = ""; // se pide siempre al abrir la página; no se guarda en el navegador
+  sessionStorage.removeItem("kalmaClave");
   let P = null, G = null;
   const sucio = { "productos.json": false, "precios.json": false };
 
@@ -201,8 +202,12 @@
   $("#fLogin").addEventListener("submit", async (e) => {
     e.preventDefault();
     clave = $("#clave").value; $("#loginMsg").textContent = "Entrando…";
-    try { await cargar(); sessionStorage.setItem("kalmaClave", clave); }
+    try { await cargar(); $("#clave").value = ""; }
     catch (err) { $("#loginMsg").textContent = err.message; }
   });
-  if (clave) cargar().catch(() => { sessionStorage.removeItem("kalmaClave"); clave = ""; });
+  $("#salir").addEventListener("click", () => {
+    if ((sucio["productos.json"] || sucio["precios.json"]) && !confirm("Tenés cambios sin guardar. ¿Salir igual?")) return;
+    sucio["productos.json"] = sucio["precios.json"] = false;
+    clave = ""; location.reload();
+  });
 })();
