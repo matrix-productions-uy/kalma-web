@@ -208,6 +208,6 @@
   $("#salir").addEventListener("click", () => {
     if ((sucio["productos.json"] || sucio["precios.json"]) && !confirm("Tenés cambios sin guardar. ¿Salir igual?")) return;
     sucio["productos.json"] = sucio["precios.json"] = false;
-    clave = ""; location.reload();
+    clave = ""; location.href = "/";
   });
 })();

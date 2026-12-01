@@ -62,10 +62,12 @@ summary b{font-weight:600}summary small{display:block;color:var(--soft)}
     <p id="loginMsg" class="hint" style="color:var(--rose)"></p>
     <button class="pri" style="width:100%;margin-top:8px">Entrar</button>
   </form>
+  <p style="margin:16px 0 0"><a href="/" style="color:var(--sage)">← Volver a la web</a></p>
 </div>
 
 <div id="app" class="hidden">
   <header><div class="wrap">
+    <a href="/" id="volver" style="color:var(--sage);text-decoration:none;font-size:15px">← Web</a>
     <h1>Editar la web</h1>
     <div class="tabs">
       <button id="tProd" aria-pressed="true">Productos</button>
@@ -88,7 +90,7 @@ summary b{font-weight:600}summary small{display:block;color:var(--soft)}
 
   <div class="bar"><div class="wrap">
     <button id="guardar" class="ok" disabled>Guardar cambios</button>
-    <a class="btn" href="/" target="_blank" rel="noopener">Ver la web</a>
+    <a class="btn" href="/" target="_blank" rel="noopener">Ver la web ↗</a>
     <button id="salir" type="button">Salir</button>
     <span id="msg"></span>
   </div></div>
