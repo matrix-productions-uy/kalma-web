@@ -9,11 +9,11 @@ Sitio catálogo para **Kalma Artesanías**, un emprendimiento de velas, jabones,
 - Ficha de producto con opciones (color, aroma, cantidad, texto de tarjeta) que arma el pedido y lo abre en **WhatsApp** listo para enviar.
 - Lista de precios completa (118 productos) con enlace directo a WhatsApp por producto.
 - Buscador sin acentos, carrusel automático, video promocional y diseño mobile-first con los colores de la marca.
-- **Panel de edición** (`/admin`, Decap CMS) para que las dueñas cambien precios, textos y fotos sin tocar código.
+- **Panel de edición propio** (`/editar`) con contraseña: las dueñas cambian productos, precios y fotos desde el celular, sin cuentas ni código. Una función de Netlify valida la contraseña y guarda los cambios en este repositorio, lo que publica la web sola.
 - Datos estructurados (schema.org) para Google.
 
 ## Tecnología
-HTML, CSS y JavaScript sin frameworks ni build. Los datos viven en `productos.json` y `precios.json`. Hosting en Netlify con deploy automático desde este repositorio.
+HTML, CSS y JavaScript sin frameworks ni build, más una función serverless de Netlify para el panel. Los datos viven en `productos.json` y `precios.json`. Hosting en Netlify con deploy automático desde este repositorio.
 
 ## Estructura
 ```
@@ -23,7 +23,8 @@ app.js          lógica compartida (menú, catálogo, ficha, buscador, precios)
 style.css       estilos
 productos.json  catálogo
 precios.json    lista de precios
-admin/          panel de edición (Decap CMS)
+editar.html/.js panel de edición
+netlify/functions/editar.mjs  guarda los cambios del panel en GitHub
 img/, video/    fotos y video
 ```
 
