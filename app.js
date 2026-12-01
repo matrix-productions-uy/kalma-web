@@ -42,8 +42,33 @@ const card = p => `<a class="card" href="producto.html?p=${encodeURIComponent(p.
 const grid = (el, list) => { el.innerHTML = list.length ? list.map(card).join('') : '<p class="empty">No encontramos productos. Escribinos y lo vemos juntas ✨</p>'; };
 
 const load = f => fetch(f).then(r => r.json());
-Promise.all([load('productos.json'), load('extra.json')]).then(([P, X]) => {
+// textos, fotos y orden editables desde el panel (pagina.json)
+const fmt = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+function applyPage(G) {
+  for (const c of G.textos || []) {
+    for (const el of document.querySelectorAll(`[data-k="${c.id}"]`)) {
+      if (c.tipo === 'imagen') el.src = c.valor;
+      else if (c.tipo === 'lista') el.innerHTML = (c.valor || []).filter(Boolean).map(i => `<li>${fmt(i)}</li>`).join('');
+      else if (c.tipo === 'faq') el.innerHTML = (c.valor || []).filter(q => q.pregunta).map(q => `<details><summary>${esc(q.pregunta)}</summary><p>${fmt(q.respuesta || '')}</p></details>`).join('');
+      else el.textContent = c.valor;
+      el.hidden = c.tipo !== 'imagen' && !(Array.isArray(c.valor) ? c.valor.length : c.valor);
+    }
+  }
+  const ini = G.inicio, main = document.querySelector('main');
+  if (page === 'home' && ini && main) {
+    for (const s of ini.orden || []) {
+      const sec = main.querySelector(`[data-sec="${s.id}"]`);
+      if (sec) { main.append(sec); sec.hidden = s.visible === false; }
+    }
+    const v = document.getElementById('promo');
+    if (v && ini.video && ini.video.src && !v.src.endsWith(ini.video.src)) { v.poster = ini.video.poster || ''; v.src = ini.video.src; }
+  }
+}
+const pageData = fetch('pagina.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({}));
+pageData.then(G => { try { applyPage(G); } finally { document.body.classList.add('pg'); } });
+Promise.all([load('productos.json'), load('extra.json'), pageData]).then(([P, X, G]) => {
   P = Array.isArray(P) ? P : (P && P.productos) || [];
+  if (G && G.inicio) X = { ...X, carrusel: (G.inicio.carrusel || []).map(c => c.foto), caps: (G.inicio.carrusel || []).map(c => c.texto), pedidos: G.inicio.pedidos || X.pedidos };
   const run = { home, cat, product, search, prices }[page.split(':')[0]];
   if (run) run(P, X);
 }).catch(() => {
@@ -54,7 +79,7 @@ Promise.all([load('productos.json'), load('extra.json')]).then(([P, X]) => {
 function home(P, X) {
   // carousel every 10 s, no clicks needed
   const car = document.getElementById('car'), dots = document.getElementById('dots');
-  const caps = ['Reina del mar 🌊', 'Vasos aromáticos', 'Ositos con corazón 🐻', 'Bubbles ✨', 'Flores en tul 💜', 'Cada número, un deseo 🎂'];
+  const caps = X.caps || ['Reina del mar 🌊', 'Vasos aromáticos', 'Ositos con corazón 🐻', 'Bubbles ✨', 'Flores en tul 💜', 'Cada número, un deseo 🎂'];
   car.innerHTML = X.carrusel.map((s, i) => `<img src="${esc(s)}" alt="${esc(caps[i] || 'Kalma')}"${i ? ' loading="lazy"' : ''} class="${i ? '' : 'on'}">`).join('') + '<div class="cap" id="cap"></div>';
   dots.innerHTML = X.carrusel.map((_, i) => `<button type="button" aria-label="Foto ${i + 1}"></button>`).join('');
   const imgs = car.querySelectorAll('img'), cap = document.getElementById('cap');

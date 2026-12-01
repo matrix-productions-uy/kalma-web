@@ -6,8 +6,8 @@
   const AROMAS = ["Sin aroma", "Frutilla", "Lavanda", "Vainilla", "Limón dulce", "Jazmín", "Rosas", "Tilo y magnolias", "Menta", "Durazno", "Chocolate y café", "Sandía", "Té verde y rosas", "Almendras e hibiscos", "Otro (consultanos)"];
   let clave = ""; // se pide siempre al abrir la página; no se guarda en el navegador
   sessionStorage.removeItem("kalmaClave");
-  let P = null, G = null;
-  const sucio = { "productos.json": false, "precios.json": false };
+  let P = null, G = null, W = null;
+  const sucio = { "productos.json": false, "precios.json": false, "pagina.json": false };
 
   async function api(accion, extra = {}) {
     const r = await fetch("/api/editar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ accion, clave, ...extra }) });
@@ -18,7 +18,7 @@
 
   function msg(t, tipo) { const m = $("#msg"); m.textContent = t; m.className = tipo || ""; }
   function marcar(archivo) { sucio[archivo] = true; $("#guardar").disabled = false; msg("Tenés cambios sin guardar", ""); }
-  window.addEventListener("beforeunload", (e) => { if (sucio["productos.json"] || sucio["precios.json"]) { e.preventDefault(); e.returnValue = ""; } });
+  window.addEventListener("beforeunload", (e) => { if (Object.values(sucio).some(Boolean)) { e.preventDefault(); e.returnValue = ""; } });
 
   function el(tag, attrs = {}, ...kids) {
     const n = document.createElement(tag);
@@ -149,6 +149,129 @@
     marcar("productos.json");
   });
 
+  async function subirFoto() {
+    const file = await pedirFoto(); if (!file) return null;
+    msg("Subiendo foto…", "");
+    const data = await achicar(file);
+    const r = await api("foto", { imagen: data });
+    msg("Foto subida. Acordate de guardar los cambios.", "okk");
+    return { ruta: r.ruta, data };
+  }
+  const leerArchivo = (f) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
+  function fotoDeVideo(url) {
+    return new Promise((res) => {
+      const v = document.createElement("video"); v.muted = true; v.src = url; v.playsInline = true;
+      v.addEventListener("loadeddata", () => { v.currentTime = Math.min(1, (v.duration || 2) / 2); });
+      v.addEventListener("seeked", () => {
+        const k = Math.min(1, 900 / Math.max(v.videoWidth, v.videoHeight));
+        const c = document.createElement("canvas"); c.width = v.videoWidth * k; c.height = v.videoHeight * k;
+        c.getContext("2d").drawImage(v, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", 0.85));
+      });
+      v.addEventListener("error", () => res(null));
+    });
+  }
+
+  // ---------- Página ----------
+  function pintarPagina() {
+    const A = () => marcar("pagina.json");
+    const ini = W.inicio, raiz = $("#pag");
+    raiz.replaceChildren();
+    const tarjeta = (titulo, abierta, ...hijos) => { const d = el("details", { class: "card" }, el("summary", {}, el("div", {}, el("b", {}, titulo))), ...hijos); d.open = abierta; raiz.append(d); return d; };
+
+    // orden del inicio
+    const ol = el("ul", { class: "orden" });
+    const pintarOrden = () => ol.replaceChildren(...ini.orden.map((s, i) => {
+      const li = el("li", { class: s.visible === false ? "off" : "" }, el("span", {}, s.nombre));
+      const vis = el("input", { type: "checkbox", title: "Mostrar", "aria-label": "Mostrar " + s.nombre }); vis.checked = s.visible !== false;
+      vis.addEventListener("change", () => { s.visible = vis.checked; pintarOrden(); A(); });
+      const mover = (d) => { const j = i + d; if (j < 0 || j >= ini.orden.length) return; [ini.orden[i], ini.orden[j]] = [ini.orden[j], ini.orden[i]]; pintarOrden(); A(); };
+      li.append(el("label", { class: "chk", style: "margin:0" }, vis, "Ver"), el("button", { type: "button", title: "Subir", onclick: () => mover(-1) }, "↑"), el("button", { type: "button", title: "Bajar", onclick: () => mover(1) }, "↓"));
+      return li;
+    }));
+    pintarOrden();
+    tarjeta("Orden de la página de inicio", false, el("p", { class: "hint" }, "Con ↑ y ↓ cambiás el orden. Si destildás \"Ver\", esa parte no se muestra."), ol);
+
+    // video
+    const prev = el("video", { class: "prev", src: "/" + ini.video.src, poster: "/" + (ini.video.poster || ""), muted: true, controls: true, playsinline: true });
+    const bVid = el("button", { type: "button", class: "pri", style: "margin-top:10px" }, "Cambiar video");
+    bVid.addEventListener("click", () => {
+      const f = $("#vidPick"); f.value = "";
+      f.onchange = async () => {
+        const file = f.files[0]; if (!file) return;
+        if (file.size > 4 * 1024 * 1024) { msg("El video pesa " + (file.size / 1048576).toFixed(1) + " MB. Tiene que pesar menos de 4 MB: probá uno más corto.", "err"); return; }
+        try {
+          bVid.disabled = true; msg("Subiendo video… puede tardar un poco", "");
+          const data = await leerArchivo(file);
+          const r = await api("video", { video: data.replace(/^data:video\/[^;]+/, "data:" + (file.type || "video/mp4")) });
+          ini.video.src = r.ruta;
+          const local = URL.createObjectURL(file); prev.src = local;
+          const poster = await fotoDeVideo(local);
+          if (poster) { const rp = await api("foto", { imagen: poster }); ini.video.poster = rp.ruta; prev.poster = poster; }
+          A(); msg("Video subido. Acordate de guardar los cambios.", "okk");
+        } catch (e) { msg(e.message, "err"); } finally { bVid.disabled = false; }
+      };
+      f.click();
+    });
+    tarjeta("Video de arriba (portada)", false, prev, el("p", { class: "hint" }, "Video corto, de menos de 4 MB. Se reproduce solo y sin sonido."), bVid);
+
+    // carrusel
+    const lc = el("div");
+    const pintarCarr = () => lc.replaceChildren(...ini.carrusel.map((c, i) => {
+      const t = el("input", { type: "text", placeholder: "Texto sobre la foto (opcional)" }); t.value = c.texto || "";
+      t.addEventListener("input", () => { c.texto = t.value; A(); });
+      const mover = (d) => { const j = i + d; if (j < 0 || j >= ini.carrusel.length) return; [ini.carrusel[i], ini.carrusel[j]] = [ini.carrusel[j], ini.carrusel[i]]; pintarCarr(); A(); };
+      return el("div", { class: "carr" }, el("img", { src: c._data || "/" + c.foto, alt: "" }), t,
+        el("button", { type: "button", onclick: () => mover(-1), title: "Subir" }, "↑"), el("button", { type: "button", onclick: () => mover(1), title: "Bajar" }, "↓"),
+        el("button", { type: "button", class: "del", title: "Quitar", onclick: () => { ini.carrusel.splice(i, 1); pintarCarr(); A(); } }, "✕"));
+    }));
+    pintarCarr();
+    tarjeta("Carrusel de fotos", false, lc, el("button", { type: "button", onclick: async () => {
+      try { const r = await subirFoto(); if (!r) return; ini.carrusel.push({ foto: r.ruta, texto: "", _data: r.data }); pintarCarr(); A(); } catch (e) { msg(e.message, "err"); }
+    } }, "+ Agregar foto"));
+
+    // pedidos
+    const gp = el("div", { class: "fotos" });
+    const locales = {};
+    const pintarPed = () => {
+      gp.replaceChildren(...ini.pedidos.map((f, j) => el("figure", {}, el("img", { src: locales[f] || "/" + f, alt: "" }),
+        el("button", { type: "button", title: "Quitar foto", onclick: () => { ini.pedidos.splice(j, 1); pintarPed(); A(); } }, "✕"))));
+      const add = el("button", { type: "button", class: "addfoto", title: "Agregar foto" }, "+");
+      add.addEventListener("click", async () => { try { const r = await subirFoto(); if (!r) return; locales[r.ruta] = r.data; ini.pedidos.push(r.ruta); pintarPed(); A(); } catch (e) { msg(e.message, "err"); } });
+      gp.append(add);
+    };
+    pintarPed();
+    tarjeta("Fotos de \"Pedidos que armamos\"", false, gp);
+
+    // textos por página
+    const paginas = [...new Set(W.textos.map((c) => c.pagina))];
+    for (const pg of paginas) {
+      const cuerpo = el("div");
+      for (const c of W.textos.filter((x) => x.pagina === pg)) {
+        const id = uid();
+        if (c.tipo === "linea" || c.tipo === "parrafo") cuerpo.append(...campo(c.etiqueta, c.valor, (v) => { c.valor = v; A(); }, c.tipo === "parrafo" ? "textarea" : "text"));
+        else if (c.tipo === "lista") {
+          const ta = el("textarea", { id }); ta.value = (c.valor || []).join("\n");
+          ta.addEventListener("input", () => { c.valor = ta.value.split("\n").map((x) => x.trim()).filter(Boolean); A(); });
+          cuerpo.append(el("label", { for: id }, c.etiqueta), ta, el("p", { class: "hint" }, "Un renglón por cada punto. Para negrita: **así**."));
+        } else if (c.tipo === "imagen") {
+          const im = el("img", { src: "/" + c.valor, alt: "", style: "width:120px;height:90px;object-fit:cover;border-radius:8px;display:block;margin:4px 0" });
+          cuerpo.append(el("label", {}, c.etiqueta), im, el("button", { type: "button", onclick: async () => {
+            try { const r = await subirFoto(); if (!r) return; c.valor = r.ruta; im.src = r.data; A(); } catch (e) { msg(e.message, "err"); }
+          } }, "Cambiar foto"));
+        } else if (c.tipo === "faq") {
+          const caja = el("div");
+          const pintarFaq = () => caja.replaceChildren(...c.valor.map((q, i) => el("div", { style: "border-top:1px solid var(--line);margin-top:10px;padding-top:6px" },
+            ...campo("Pregunta " + (i + 1), q.pregunta, (v) => { q.pregunta = v; A(); }),
+            ...campo("Respuesta", q.respuesta, (v) => { q.respuesta = v; A(); }, "textarea"),
+            el("button", { type: "button", class: "del", onclick: () => { c.valor.splice(i, 1); pintarFaq(); A(); } }, "Quitar pregunta"))));
+          pintarFaq();
+          cuerpo.append(el("label", {}, c.etiqueta), caja, el("button", { type: "button", style: "margin-top:8px", onclick: () => { c.valor.push({ pregunta: "", respuesta: "" }); pintarFaq(); A(); } }, "+ Agregar pregunta"));
+        }
+      }
+      tarjeta("Textos: " + pg, false, cuerpo);
+    }
+  }
+
   // ---------- Precios ----------
   function pintarGrupos() {
     const A = () => marcar("precios.json");
@@ -170,12 +293,14 @@
   }
 
   // ---------- Pestañas y guardado ----------
-  function pestaña(prod) {
-    $("#tProd").setAttribute("aria-pressed", prod); $("#tPrec").setAttribute("aria-pressed", !prod);
-    $("#secProd").classList.toggle("hidden", !prod); $("#secPrec").classList.toggle("hidden", prod);
+  function pestaña(cual) {
+    for (const [t, s] of [["#tProd", "#secProd"], ["#tPrec", "#secPrec"], ["#tPag", "#secPag"]]) {
+      $(t).setAttribute("aria-pressed", t === cual); $(s).classList.toggle("hidden", t !== cual);
+    }
   }
-  $("#tProd").addEventListener("click", () => pestaña(true));
-  $("#tPrec").addEventListener("click", () => pestaña(false));
+  $("#tProd").addEventListener("click", () => pestaña("#tProd"));
+  $("#tPrec").addEventListener("click", () => pestaña("#tPrec"));
+  $("#tPag").addEventListener("click", () => pestaña("#tPag"));
 
   function limpiarProductos() {
     for (const p of P.productos) { if (!p.promo) delete p.promo; if (!p.eventos?.length) p.eventos = []; }
@@ -185,6 +310,7 @@
     try {
       if (sucio["productos.json"]) { limpiarProductos(); await api("guardar", { archivo: "productos.json", datos: P }); sucio["productos.json"] = false; }
       if (sucio["precios.json"]) { await api("guardar", { archivo: "precios.json", datos: G }); sucio["precios.json"] = false; }
+      if (sucio["pagina.json"]) { await api("guardar", { archivo: "pagina.json", datos: JSON.parse(JSON.stringify(W, (k, v) => (k === "_data" ? undefined : v))) }); sucio["pagina.json"] = false; }
       msg("¡Guardado! La web se actualiza en 1 o 2 minutos.", "okk");
     } catch (e) {
       b.disabled = false;
@@ -195,8 +321,8 @@
   // ---------- Entrar ----------
   async function cargar() {
     const d = await api("leer");
-    P = d["productos.json"]; G = d["precios.json"];
-    pintarProductos(); pintarGrupos();
+    P = d["productos.json"]; G = d["precios.json"]; W = d["pagina.json"];
+    pintarProductos(); pintarGrupos(); pintarPagina();
     $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
   }
   $("#fLogin").addEventListener("submit", async (e) => {
@@ -206,8 +332,8 @@
     catch (err) { $("#loginMsg").textContent = err.message; }
   });
   $("#salir").addEventListener("click", () => {
-    if ((sucio["productos.json"] || sucio["precios.json"]) && !confirm("Tenés cambios sin guardar. ¿Salir igual?")) return;
-    sucio["productos.json"] = sucio["precios.json"] = false;
+    if (Object.values(sucio).some(Boolean) && !confirm("Tenés cambios sin guardar. ¿Salir igual?")) return;
+    for (const k in sucio) sucio[k] = false;
     clave = ""; location.href = "/";
   });
 })();

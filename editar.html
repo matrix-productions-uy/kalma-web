@@ -49,6 +49,12 @@ summary b{font-weight:600}summary small{display:block;color:var(--soft)}
 .login p{color:var(--soft)}
 .hidden{display:none!important}
 .hint{font-size:13px;color:var(--soft);margin:4px 0 0}
+.orden li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);list-style:none}
+.orden{padding:0;margin:0}.orden span{flex:1}.orden button{padding:6px 12px}
+.orden li.off span{opacity:.45;text-decoration:line-through}
+.carr{display:flex;gap:10px;align-items:center;margin:8px 0}.carr img{width:64px;height:64px;object-fit:cover;border-radius:8px}.carr input{flex:1}
+video.prev{width:100%;max-width:280px;border-radius:10px;margin-top:6px;background:#000}
+h3.grp{margin:18px 0 6px;font-size:18px;color:var(--sage)}
 </style>
 </head>
 <body>
@@ -71,7 +77,8 @@ summary b{font-weight:600}summary small{display:block;color:var(--soft)}
     <h1>Editar la web</h1>
     <div class="tabs">
       <button id="tProd" aria-pressed="true">Productos</button>
-      <button id="tPrec" aria-pressed="false">Lista de precios</button>
+      <button id="tPrec" aria-pressed="false">Precios</button>
+      <button id="tPag" aria-pressed="false">Página</button>
     </div>
   </div></header>
 
@@ -85,6 +92,10 @@ summary b{font-weight:600}summary small{display:block;color:var(--soft)}
       <p class="hint" style="color:#fff;margin-top:14px">Cambiá los precios y tocá <b>Guardar cambios</b> abajo. Si un precio no aplica, dejalo vacío.</p>
       <div id="grupos"></div>
     </section>
+    <section id="secPag" class="hidden">
+      <p class="hint" style="color:#fff;margin-top:14px">Acá cambiás textos, fotos, el video y el orden del inicio. Los colores quedan como están. Al terminar, <b>Guardar cambios</b>.</p>
+      <div id="pag"></div>
+    </section>
     <div style="height:30px"></div>
   </main>
 
@@ -97,5 +108,6 @@ summary b{font-weight:600}summary small{display:block;color:var(--soft)}
 </div>
 
 <input id="filePick" type="file" accept="image/*" class="hidden">
+<input id="vidPick" type="file" accept="video/mp4,video/webm,video/quicktime" class="hidden">
 <script src="editar.js"></script>
 </body></html>

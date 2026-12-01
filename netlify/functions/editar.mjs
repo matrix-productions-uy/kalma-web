@@ -4,7 +4,7 @@ import { timingSafeEqual, createHash } from "node:crypto";
 
 const REPO = "matrix-productions-uy/kalma-web";
 const BRANCH = "main";
-const ARCHIVOS = new Set(["productos.json", "precios.json"]);
+const ARCHIVOS = new Set(["productos.json", "precios.json", "pagina.json"]);
 const API = "https://api.github.com/repos/" + REPO + "/contents/";
 
 const json = (data, status = 200) =>
@@ -69,7 +69,9 @@ export default async (req) => {
     if (b.accion === "guardar") {
       if (!ARCHIVOS.has(b.archivo)) return json({ error: "Archivo no permitido" }, 400);
       const datos = b.datos;
-      const okForma = b.archivo === "productos.json" ? Array.isArray(datos?.productos) : Array.isArray(datos?.grupos);
+      const okForma = b.archivo === "productos.json" ? Array.isArray(datos?.productos)
+        : b.archivo === "precios.json" ? Array.isArray(datos?.grupos)
+        : Array.isArray(datos?.textos) && Array.isArray(datos?.inicio?.orden);
       if (!okForma) return json({ error: "Los datos no tienen la forma esperada" }, 400);
       const texto = JSON.stringify(datos, null, 1) + "\n";
       await guardar(b.archivo, Buffer.from(texto, "utf8").toString("base64"), "Panel: cambios en " + b.archivo);
@@ -83,6 +85,16 @@ export default async (req) => {
       const ext = m[1] === "jpeg" ? "jpg" : m[1];
       const nombre = "img/p/panel_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7) + "." + ext;
       await guardar(nombre, m[2], "Panel: foto nueva");
+      return json({ ok: true, ruta: nombre });
+    }
+
+    if (b.accion === "video") {
+      const m = /^data:video\/(mp4|webm|quicktime);base64,(.+)$/.exec(b.video || "");
+      if (!m) return json({ error: "El video tiene que ser MP4 (o WEBM/MOV)" }, 400);
+      if (m[2].length > 5_600_000) return json({ error: "El video pesa más de 4 MB. Probá con uno más corto o comprimido." }, 400);
+      const ext = m[1] === "quicktime" ? "mov" : m[1];
+      const nombre = "video/panel_" + Date.now() + "." + ext;
+      await guardar(nombre, m[2], "Panel: video nuevo");
       return json({ ok: true, ruta: nombre });
     }
 

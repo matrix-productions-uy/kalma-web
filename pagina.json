@@ -1,0 +1,539 @@
+{
+ "inicio": {
+  "orden": [
+   {
+    "id": "portada",
+    "nombre": "Portada con video",
+    "visible": true
+   },
+   {
+    "id": "carrusel",
+    "nombre": "Carrusel de fotos",
+    "visible": true
+   },
+   {
+    "id": "mas",
+    "nombre": "Lo más pedido",
+    "visible": true
+   },
+   {
+    "id": "buscar",
+    "nombre": "Buscador",
+    "visible": true
+   },
+   {
+    "id": "categorias",
+    "nombre": "Secciones (souvenirs, velas, jabones)",
+    "visible": true
+   },
+   {
+    "id": "pedidos",
+    "nombre": "Pedidos que armamos",
+    "visible": true
+   },
+   {
+    "id": "contacto",
+    "nombre": "Cierre con WhatsApp",
+    "visible": true
+   }
+  ],
+  "video": {
+   "src": "video/kalma-promo.mp4",
+   "poster": "video/poster.jpg"
+  },
+  "carrusel": [
+   {
+    "foto": "img/p/DTsa4tcjuEN_1.jpg",
+    "texto": "Reina del mar 🌊"
+   },
+   {
+    "foto": "img/p/DXcvAXTj0Vp_6.jpg",
+    "texto": "Vasos aromáticos"
+   },
+   {
+    "foto": "img/p/DXdH_hmjkrF_1.jpg",
+    "texto": "Ositos con corazón 🐻"
+   },
+   {
+    "foto": "img/p/DTc-6P7jgYP_2.jpg",
+    "texto": "Bubbles ✨"
+   },
+   {
+    "foto": "img/p/DVx7cAvjkt7_1.jpg",
+    "texto": "Flores en tul 💜"
+   },
+   {
+    "foto": "img/p/DWZl_EKD_Xd_3.jpg",
+    "texto": "Cada número, un deseo 🎂"
+   }
+  ],
+  "pedidos": [
+   "img/p/DXdH_hmjkrF_1.jpg",
+   "img/p/DXdH_hmjkrF_6.jpg",
+   "img/p/DSuqxP3Di5e_1.jpg",
+   "img/p/DSuqxP3Di5e_2.jpg",
+   "img/p/DVx7cAvjkt7_1.jpg",
+   "img/p/DVx7cAvjkt7_2.jpg",
+   "img/p/DUiwApQDmnE_2.jpg",
+   "img/p/DTsa4tcjuEN_2.jpg",
+   "img/p/DTsa4tcjuEN_3.jpg",
+   "img/p/DWT2HvVDksK_1.jpg"
+  ]
+ },
+ "textos": [
+  {
+   "id": "inicio.frase",
+   "pagina": "Inicio",
+   "etiqueta": "Portada: frase manuscrita",
+   "tipo": "linea",
+   "valor": "Pura calma, puro hogar"
+  },
+  {
+   "id": "inicio.titulo",
+   "pagina": "Inicio",
+   "etiqueta": "Portada: título",
+   "tipo": "linea",
+   "valor": "Souvenirs y velitas hechos a mano, a tu gusto ✨"
+  },
+  {
+   "id": "inicio.texto",
+   "pagina": "Inicio",
+   "etiqueta": "Portada: texto",
+   "tipo": "parrafo",
+   "valor": "Desde Las Piedras. Vos elegís color, aroma y tarjeta."
+  },
+  {
+   "id": "inicio.boton1",
+   "pagina": "Inicio",
+   "etiqueta": "Portada: botón de WhatsApp",
+   "tipo": "linea",
+   "valor": "Escribinos y lo vemos juntas"
+  },
+  {
+   "id": "inicio.boton2",
+   "pagina": "Inicio",
+   "etiqueta": "Portada: segundo botón",
+   "tipo": "linea",
+   "valor": "Ver souvenirs"
+  },
+  {
+   "id": "mas.frase",
+   "pagina": "Inicio",
+   "etiqueta": "Lo más pedido: frase",
+   "tipo": "linea",
+   "valor": "Los que más salen 💕"
+  },
+  {
+   "id": "mas.titulo",
+   "pagina": "Inicio",
+   "etiqueta": "Lo más pedido: título",
+   "tipo": "linea",
+   "valor": "Lo más pedido"
+  },
+  {
+   "id": "buscar.titulo",
+   "pagina": "Inicio",
+   "etiqueta": "Buscador: título",
+   "tipo": "linea",
+   "valor": "¿Qué estás buscando?"
+  },
+  {
+   "id": "cat1.titulo",
+   "pagina": "Inicio",
+   "etiqueta": "Sección 1: nombre",
+   "tipo": "linea",
+   "valor": "Souvenirs"
+  },
+  {
+   "id": "cat1.sub",
+   "pagina": "Inicio",
+   "etiqueta": "Sección 1: subtítulo",
+   "tipo": "linea",
+   "valor": "Para tu evento"
+  },
+  {
+   "id": "cat1.foto",
+   "pagina": "Inicio",
+   "etiqueta": "Sección 1: foto",
+   "tipo": "imagen",
+   "valor": "img/p/DSuqxP3Di5e_1.jpg"
+  },
+  {
+   "id": "cat2.titulo",
+   "pagina": "Inicio",
+   "etiqueta": "Sección 2: nombre",
+   "tipo": "linea",
+   "valor": "Velas y aromas"
+  },
+  {
+   "id": "cat2.sub",
+   "pagina": "Inicio",
+   "etiqueta": "Sección 2: subtítulo",
+   "tipo": "linea",
+   "valor": "Para decorar y regalar"
+  },
+  {
+   "id": "cat2.foto",
+   "pagina": "Inicio",
+   "etiqueta": "Sección 2: foto",
+   "tipo": "imagen",
+   "valor": "img/p/DXcvAXTj0Vp_1.jpg"
+  },
+  {
+   "id": "cat3.titulo",
+   "pagina": "Inicio",
+   "etiqueta": "Sección 3: nombre",
+   "tipo": "linea",
+   "valor": "Jabones y yeso"
+  },
+  {
+   "id": "cat3.sub",
+   "pagina": "Inicio",
+   "etiqueta": "Sección 3: subtítulo",
+   "tipo": "linea",
+   "valor": "Cuidado y deco"
+  },
+  {
+   "id": "cat3.foto",
+   "pagina": "Inicio",
+   "etiqueta": "Sección 3: foto",
+   "tipo": "imagen",
+   "valor": "img/p/DWjNeqmjmFg_1.jpg"
+  },
+  {
+   "id": "pedidos.frase",
+   "pagina": "Inicio",
+   "etiqueta": "Pedidos: frase",
+   "tipo": "linea",
+   "valor": "Así quedan 🎀"
+  },
+  {
+   "id": "pedidos.titulo",
+   "pagina": "Inicio",
+   "etiqueta": "Pedidos: título",
+   "tipo": "linea",
+   "valor": "Pedidos que armamos"
+  },
+  {
+   "id": "contacto.frase",
+   "pagina": "Inicio",
+   "etiqueta": "Cierre: frase",
+   "tipo": "linea",
+   "valor": "Comprar es súper simple"
+  },
+  {
+   "id": "contacto.titulo",
+   "pagina": "Inicio",
+   "etiqueta": "Cierre: título",
+   "tipo": "linea",
+   "valor": "Escribinos y lo vemos juntas"
+  },
+  {
+   "id": "souv.frase",
+   "pagina": "Souvenirs",
+   "etiqueta": "Frase manuscrita",
+   "tipo": "linea",
+   "valor": "Para recordar ese día 💕"
+  },
+  {
+   "id": "souv.titulo",
+   "pagina": "Souvenirs",
+   "etiqueta": "Título",
+   "tipo": "linea",
+   "valor": "Souvenirs para tu evento"
+  },
+  {
+   "id": "souv.texto",
+   "pagina": "Souvenirs",
+   "etiqueta": "Texto",
+   "tipo": "parrafo",
+   "valor": "Con tarjetita, en el color y aroma que quieras."
+  },
+  {
+   "id": "velas.frase",
+   "pagina": "Velas y aromas",
+   "etiqueta": "Frase manuscrita",
+   "tipo": "linea",
+   "valor": "Hay una vela para cada momento ✨"
+  },
+  {
+   "id": "velas.titulo",
+   "pagina": "Velas y aromas",
+   "etiqueta": "Título",
+   "tipo": "linea",
+   "valor": "Velas y aromas"
+  },
+  {
+   "id": "velas.texto",
+   "pagina": "Velas y aromas",
+   "etiqueta": "Texto",
+   "tipo": "parrafo",
+   "valor": "Para decorar tu casa o regalar."
+  },
+  {
+   "id": "jab.frase",
+   "pagina": "Jabones y yeso",
+   "etiqueta": "Frase manuscrita",
+   "tipo": "linea",
+   "valor": "Detalles para tu casa 🌿"
+  },
+  {
+   "id": "jab.titulo",
+   "pagina": "Jabones y yeso",
+   "etiqueta": "Título",
+   "tipo": "linea",
+   "valor": "Jabones y yeso"
+  },
+  {
+   "id": "jab.texto",
+   "pagina": "Jabones y yeso",
+   "etiqueta": "Texto",
+   "tipo": "parrafo",
+   "valor": "Jabones que cuidan tu piel y deco en yeso."
+  },
+  {
+   "id": "prec.frase",
+   "pagina": "Lista de precios",
+   "etiqueta": "Frase manuscrita",
+   "tipo": "linea",
+   "valor": "Todo en un solo lugar"
+  },
+  {
+   "id": "prec.titulo",
+   "pagina": "Lista de precios",
+   "etiqueta": "Título",
+   "tipo": "linea",
+   "valor": "Lista de precios"
+  },
+  {
+   "id": "prec.texto",
+   "pagina": "Lista de precios",
+   "etiqueta": "Texto",
+   "tipo": "parrafo",
+   "valor": "Precios por unidad. Tocá cualquier producto y nos escribís directo por WhatsApp para pedirlo o consultar colores y aromas."
+  },
+  {
+   "id": "como.frase",
+   "pagina": "Cómo comprar",
+   "etiqueta": "Frase manuscrita",
+   "tipo": "linea",
+   "valor": "Comprar es súper simple"
+  },
+  {
+   "id": "como.titulo",
+   "pagina": "Cómo comprar",
+   "etiqueta": "Título",
+   "tipo": "linea",
+   "valor": "Cómo comprar"
+  },
+  {
+   "id": "como.texto",
+   "pagina": "Cómo comprar",
+   "etiqueta": "Texto",
+   "tipo": "parrafo",
+   "valor": "Por WhatsApp o Instagram, y lo armamos juntas."
+  },
+  {
+   "id": "sobre.frase",
+   "pagina": "Sobre Kalma",
+   "etiqueta": "Frase manuscrita",
+   "tipo": "linea",
+   "valor": "Pura calma, puro hogar"
+  },
+  {
+   "id": "sobre.titulo",
+   "pagina": "Sobre Kalma",
+   "etiqueta": "Título",
+   "tipo": "linea",
+   "valor": "Sobre Kalma"
+  },
+  {
+   "id": "sobre.texto",
+   "pagina": "Sobre Kalma",
+   "etiqueta": "Texto",
+   "tipo": "parrafo",
+   "valor": "Velas, jabones, yeso y souvenirs hechos a mano."
+  },
+  {
+   "id": "sobre.donde.titulo",
+   "pagina": "Sobre Kalma",
+   "etiqueta": "Dónde estamos: título",
+   "tipo": "linea",
+   "valor": "Dónde estamos"
+  },
+  {
+   "id": "sobre.donde.texto",
+   "pagina": "Sobre Kalma",
+   "etiqueta": "Dónde estamos: texto",
+   "tipo": "parrafo",
+   "valor": "Las Piedras, Canelones, Uruguay."
+  },
+  {
+   "id": "sobre.donde.lista",
+   "pagina": "Sobre Kalma",
+   "etiqueta": "Dónde estamos: lista (una por renglón)",
+   "tipo": "lista",
+   "valor": [
+    "Envíos a todo el país",
+    "Cadetería en Las Piedras, La Paz, Progreso y Montevideo"
+   ]
+  },
+  {
+   "id": "sobre.hablemos.titulo",
+   "pagina": "Sobre Kalma",
+   "etiqueta": "Hablemos: título",
+   "tipo": "linea",
+   "valor": "Hablemos"
+  },
+  {
+   "id": "sobre.trabajo.titulo",
+   "pagina": "Sobre Kalma",
+   "etiqueta": "Cómo trabajamos: título",
+   "tipo": "linea",
+   "valor": "Cómo trabajamos"
+  },
+  {
+   "id": "sobre.trabajo.lista",
+   "pagina": "Sobre Kalma",
+   "etiqueta": "Cómo trabajamos: lista (una por renglón)",
+   "tipo": "lista",
+   "valor": [
+    "Todo a pedido y a tu gusto",
+    "Colores a elección",
+    "13 aromas para elegir",
+    "Sin mínimo de unidades"
+   ]
+  },
+  {
+   "id": "como.p1.titulo",
+   "pagina": "Cómo comprar",
+   "etiqueta": "Paso 1: título",
+   "tipo": "linea",
+   "valor": "1. Hacé tu pedido"
+  },
+  {
+   "id": "como.p1.texto",
+   "pagina": "Cómo comprar",
+   "etiqueta": "Paso 1: texto",
+   "tipo": "parrafo",
+   "valor": "Elegí el producto y contanos cómo lo querés."
+  },
+  {
+   "id": "como.p1.lista",
+   "pagina": "Cómo comprar",
+   "etiqueta": "Paso 1: lista (una por renglón)",
+   "tipo": "lista",
+   "valor": [
+    "Colores a elección",
+    "Aromas a tu gusto",
+    "Tarjetas con el mensaje que quieras",
+    "Distintas opciones de packaging"
+   ]
+  },
+  {
+   "id": "como.p2.titulo",
+   "pagina": "Cómo comprar",
+   "etiqueta": "Paso 2: título",
+   "tipo": "linea",
+   "valor": "2. Pagá cómodo"
+  },
+  {
+   "id": "como.p2.texto",
+   "pagina": "Cómo comprar",
+   "etiqueta": "Paso 2: texto",
+   "tipo": "parrafo",
+   "valor": "Pagá como te quede más cómodo."
+  },
+  {
+   "id": "como.p2.lista",
+   "pagina": "Cómo comprar",
+   "etiqueta": "Paso 2: lista (una por renglón)",
+   "tipo": "lista",
+   "valor": [
+    "Efectivo",
+    "Débito y crédito",
+    "Transferencia BROU o Prex",
+    "Abitab o Red Pagos",
+    "Mercado Pago"
+   ]
+  },
+  {
+   "id": "como.p2.nota",
+   "pagina": "Cómo comprar",
+   "etiqueta": "Paso 2: nota chica",
+   "tipo": "linea",
+   "valor": "Si tenés otra forma, consultanos."
+  },
+  {
+   "id": "como.p3.titulo",
+   "pagina": "Cómo comprar",
+   "etiqueta": "Paso 3: título",
+   "tipo": "linea",
+   "valor": "3. Recibilo en tu casa"
+  },
+  {
+   "id": "como.p3.texto",
+   "pagina": "Cómo comprar",
+   "etiqueta": "Paso 3: texto",
+   "tipo": "parrafo",
+   "valor": "Para que no te muevas de tu casa."
+  },
+  {
+   "id": "como.p3.lista",
+   "pagina": "Cómo comprar",
+   "etiqueta": "Paso 3: lista (una por renglón)",
+   "tipo": "lista",
+   "valor": [
+    "Las Piedras, La Paz, Progreso **$150**",
+    "Montevideo (cadetería) **$250**",
+    "Todo el país **DAC o Correo**"
+   ]
+  },
+  {
+   "id": "como.p3.nota",
+   "pagina": "Cómo comprar",
+   "etiqueta": "Paso 3: nota chica",
+   "tipo": "linea",
+   "valor": "Consultanos por otras zonas."
+  },
+  {
+   "id": "como.faqtitulo",
+   "pagina": "Cómo comprar",
+   "etiqueta": "Preguntas: título",
+   "tipo": "linea",
+   "valor": "Preguntas frecuentes"
+  },
+  {
+   "id": "como.faq",
+   "pagina": "Cómo comprar",
+   "etiqueta": "Preguntas frecuentes",
+   "tipo": "faq",
+   "valor": [
+    {
+     "pregunta": "¿Puedo personalizar mi pedido?",
+     "respuesta": "¡Sí! Color, aroma, base, tarjetita y packaging. Si tenés una idea, compartila con nosotras y la hacemos posible."
+    },
+    {
+     "pregunta": "¿Con cuánto tiempo tengo que pedir?",
+     "respuesta": "Depende de la cantidad. No hay mínimo: escribinos con la fecha de tu evento y te decimos."
+    },
+    {
+     "pregunta": "¿Los precios están actualizados?",
+     "respuesta": "Los precios pueden cambiar. Antes de cerrar el pedido te confirmamos el total por WhatsApp."
+    },
+    {
+     "pregunta": "¿Qué colores y aromas tienen?",
+     "respuesta": "Colores, todos. Aromas: frutilla, lavanda, vainilla, limón dulce, jazmín, rosas, tilo y magnolias, menta, durazno, chocolate y café, sandía, té verde y rosas, almendras e hibiscos. ¿Querés otro? Consultanos."
+    },
+    {
+     "pregunta": "¿Hacen envíos a todo el país?",
+     "respuesta": "Sí, por DAC o Correo Uruguayo. En Las Piedras, La Paz, Progreso y Montevideo también tenemos cadetería."
+    },
+    {
+     "pregunta": "¿Cuánto dura un vaso aromático?",
+     "respuesta": "Más de 24 horas de quemado. Están hechos con cera de soja y fragancia premium."
+    }
+   ]
+  }
+ ]
+}
