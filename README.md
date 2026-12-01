@@ -30,3 +30,10 @@ img/, video/    fotos y video
 
 ## Créditos
 Diseño y desarrollo: **Matrix Productions** (Uruguay). Fotos, marca y contenido: © Kalma Artesanías, usados con permiso.
+
+## Configuración del panel
+El panel `/editar` necesita dos variables de entorno en Netlify (Keys and secrets), marcadas como secretas:
+- `KALMA_PASSWORD`: contraseña de las dueñas para entrar al panel.
+- `GITHUB_TOKEN`: token fine-grained de GitHub con permiso *Contents: Read and write* sobre este repositorio (vence cada año y hay que renovarlo).
+
+Después de cambiar cualquiera de las dos, hay que volver a publicar el sitio.
