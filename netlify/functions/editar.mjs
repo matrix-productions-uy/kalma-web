@@ -35,6 +35,11 @@ async function gh(path, opts = {}) {
   return r.status === 404 ? null : data;
 }
 
+// Lo que se guarda desde el panel NO vuelve a publicar la web en Netlify ([skip netlify]),
+// así no se gastan créditos. La web lee los datos directo de GitHub y las fotos/videos
+// nuevos se sirven desde jsDelivr, fijados al commit donde se subieron.
+const cdn = (res, ruta) => res?.commit?.sha ? "https://cdn.jsdelivr.net/gh/" + REPO + "@" + res.commit.sha + "/" + ruta : ruta;
+
 async function guardar(path, base64, mensaje) {
   const actual = await gh(path);
   return gh(path, {
@@ -74,7 +79,7 @@ export default async (req) => {
         : Array.isArray(datos?.textos) && Array.isArray(datos?.inicio?.orden);
       if (!okForma) return json({ error: "Los datos no tienen la forma esperada" }, 400);
       const texto = JSON.stringify(datos, null, 1) + "\n";
-      await guardar(b.archivo, Buffer.from(texto, "utf8").toString("base64"), "Panel: cambios en " + b.archivo);
+      await guardar(b.archivo, Buffer.from(texto, "utf8").toString("base64"), "Panel: cambios en " + b.archivo + " [skip netlify]");
       return json({ ok: true });
     }
 
@@ -84,8 +89,8 @@ export default async (req) => {
       if (m[2].length > 4_000_000) return json({ error: "La foto es muy pesada" }, 400);
       const ext = m[1] === "jpeg" ? "jpg" : m[1];
       const nombre = "img/p/panel_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7) + "." + ext;
-      await guardar(nombre, m[2], "Panel: foto nueva");
-      return json({ ok: true, ruta: nombre });
+      const res = await guardar(nombre, m[2], "Panel: foto nueva [skip netlify]");
+      return json({ ok: true, ruta: cdn(res, nombre) });
     }
 
     if (b.accion === "video") {
@@ -94,8 +99,8 @@ export default async (req) => {
       if (m[2].length > 5_600_000) return json({ error: "El video pesa más de 4 MB. Probá con uno más corto o comprimido." }, 400);
       const ext = m[1] === "quicktime" ? "mov" : m[1];
       const nombre = "video/panel_" + Date.now() + "." + ext;
-      await guardar(nombre, m[2], "Panel: video nuevo");
-      return json({ ok: true, ruta: nombre });
+      const res = await guardar(nombre, m[2], "Panel: video nuevo [skip netlify]");
+      return json({ ok: true, ruta: cdn(res, nombre) });
     }
 
     return json({ error: "Acción desconocida" }, 400);

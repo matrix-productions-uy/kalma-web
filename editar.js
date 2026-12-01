@@ -1,3 +1,4 @@
+const url = p => /^https?:/.test(p) ? p : "/" + p;
 // Panel /editar de Kalma. Lee y guarda productos.json y precios.json a través de /api/editar.
 (() => {
   const $ = (s) => document.querySelector(s);
@@ -76,7 +77,7 @@
   function tarjetaProducto(p, i) {
     const A = () => marcar("productos.json");
     const cuerpo = el("div");
-    const sumImg = el("img", { src: "/" + (p.fotos?.[0] || ""), alt: "" });
+    const sumImg = el("img", { src: url(p.fotos?.[0] || ""), alt: "" });
     const sumNom = el("b", {}, p.nombre || "Producto nuevo");
     const sumPre = el("small", {}, p.precio || "");
     const det = el("details", { class: "card" }, el("summary", {}, sumImg, el("div", {}, sumNom, sumPre)), cuerpo);
@@ -107,8 +108,8 @@
     const pintar = () => {
       caja.replaceChildren();
       p.fotos = p.fotos || [];
-      p.fotos.forEach((f, j) => caja.append(el("figure", {}, el("img", { src: "/" + f, alt: "" }),
-        el("button", { type: "button", title: "Quitar foto", onclick: () => { p.fotos.splice(j, 1); sumImg.src = "/" + (p.fotos[0] || ""); pintar(); A(); } }, "✕"))));
+      p.fotos.forEach((f, j) => caja.append(el("figure", {}, el("img", { src: url(f), alt: "" }),
+        el("button", { type: "button", title: "Quitar foto", onclick: () => { p.fotos.splice(j, 1); sumImg.src = url(p.fotos[0] || ""); pintar(); A(); } }, "✕"))));
       const add = el("button", { type: "button", class: "addfoto", title: "Agregar foto" }, "+");
       add.addEventListener("click", async () => {
         const file = await pedirFoto(); if (!file) return;
@@ -192,7 +193,7 @@
     tarjeta("Orden de la página de inicio", false, el("p", { class: "hint" }, "Con ↑ y ↓ cambiás el orden. Si destildás \"Ver\", esa parte no se muestra."), ol);
 
     // video
-    const prev = el("video", { class: "prev", src: "/" + ini.video.src, poster: "/" + (ini.video.poster || ""), muted: true, controls: true, playsinline: true });
+    const prev = el("video", { class: "prev", src: url(ini.video.src), poster: ini.video.poster ? url(ini.video.poster) : "", muted: true, controls: true, playsinline: true });
     const bVid = el("button", { type: "button", class: "pri", style: "margin-top:10px" }, "Cambiar video");
     bVid.addEventListener("click", () => {
       const f = $("#vidPick"); f.value = "";
@@ -220,7 +221,7 @@
       const t = el("input", { type: "text", placeholder: "Texto sobre la foto (opcional)" }); t.value = c.texto || "";
       t.addEventListener("input", () => { c.texto = t.value; A(); });
       const mover = (d) => { const j = i + d; if (j < 0 || j >= ini.carrusel.length) return; [ini.carrusel[i], ini.carrusel[j]] = [ini.carrusel[j], ini.carrusel[i]]; pintarCarr(); A(); };
-      return el("div", { class: "carr" }, el("img", { src: c._data || "/" + c.foto, alt: "" }), t,
+      return el("div", { class: "carr" }, el("img", { src: c._data || url(c.foto), alt: "" }), t,
         el("button", { type: "button", onclick: () => mover(-1), title: "Subir" }, "↑"), el("button", { type: "button", onclick: () => mover(1), title: "Bajar" }, "↓"),
         el("button", { type: "button", class: "del", title: "Quitar", onclick: () => { ini.carrusel.splice(i, 1); pintarCarr(); A(); } }, "✕"));
     }));
@@ -233,7 +234,7 @@
     const gp = el("div", { class: "fotos" });
     const locales = {};
     const pintarPed = () => {
-      gp.replaceChildren(...ini.pedidos.map((f, j) => el("figure", {}, el("img", { src: locales[f] || "/" + f, alt: "" }),
+      gp.replaceChildren(...ini.pedidos.map((f, j) => el("figure", {}, el("img", { src: locales[f] || url(f), alt: "" }),
         el("button", { type: "button", title: "Quitar foto", onclick: () => { ini.pedidos.splice(j, 1); pintarPed(); A(); } }, "✕"))));
       const add = el("button", { type: "button", class: "addfoto", title: "Agregar foto" }, "+");
       add.addEventListener("click", async () => { try { const r = await subirFoto(); if (!r) return; locales[r.ruta] = r.data; ini.pedidos.push(r.ruta); pintarPed(); A(); } catch (e) { msg(e.message, "err"); } });
@@ -254,7 +255,7 @@
           ta.addEventListener("input", () => { c.valor = ta.value.split("\n").map((x) => x.trim()).filter(Boolean); A(); });
           cuerpo.append(el("label", { for: id }, c.etiqueta), ta, el("p", { class: "hint" }, "Un renglón por cada punto. Para negrita: **así**."));
         } else if (c.tipo === "imagen") {
-          const im = el("img", { src: "/" + c.valor, alt: "", style: "width:120px;height:90px;object-fit:cover;border-radius:8px;display:block;margin:4px 0" });
+          const im = el("img", { src: url(c.valor), alt: "", style: "width:120px;height:90px;object-fit:cover;border-radius:8px;display:block;margin:4px 0" });
           cuerpo.append(el("label", {}, c.etiqueta), im, el("button", { type: "button", onclick: async () => {
             try { const r = await subirFoto(); if (!r) return; c.valor = r.ruta; im.src = r.data; A(); } catch (e) { msg(e.message, "err"); }
           } }, "Cambiar foto"));

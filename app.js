@@ -42,6 +42,10 @@ const card = p => `<a class="card" href="producto.html?p=${encodeURIComponent(p.
 const grid = (el, list) => { el.innerHTML = list.length ? list.map(card).join('') : '<p class="empty">No encontramos productos. Escribinos y lo vemos juntas ✨</p>'; };
 
 const load = f => fetch(f).then(r => r.json());
+// productos, precios y textos se leen directo de GitHub (lo que guarda el panel aparece sin volver a publicar la web)
+const RAW = 'https://raw.githubusercontent.com/matrix-productions-uy/kalma-web/main/';
+const datos = f => fetch(RAW + f + '?v=' + Math.floor(Date.now() / 60000)).then(r => r.ok ? r.json() : Promise.reject())
+  .catch(() => fetch(f, { cache: 'no-cache' }).then(r => r.json()));
 // textos, fotos y orden editables desde el panel (pagina.json)
 const fmt = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 function applyPage(G) {
@@ -64,9 +68,9 @@ function applyPage(G) {
     if (v && ini.video && ini.video.src && !v.src.endsWith(ini.video.src)) { v.poster = ini.video.poster || ''; v.src = ini.video.src; }
   }
 }
-const pageData = fetch('pagina.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({}));
+const pageData = datos('pagina.json').catch(() => ({}));
 pageData.then(G => { try { applyPage(G); } finally { document.body.classList.add('pg'); } });
-Promise.all([load('productos.json'), load('extra.json'), pageData]).then(([P, X, G]) => {
+Promise.all([datos('productos.json'), load('extra.json'), pageData]).then(([P, X, G]) => {
   P = Array.isArray(P) ? P : (P && P.productos) || [];
   if (G && G.inicio) X = { ...X, carrusel: (G.inicio.carrusel || []).map(c => c.foto), caps: (G.inicio.carrusel || []).map(c => c.texto), pedidos: G.inicio.pedidos || X.pedidos };
   const run = { home, cat, product, search, prices }[page.split(':')[0]];
@@ -160,7 +164,7 @@ function product(P) {
 }
 
 function prices() {
-  load('precios.json').then(D => {
+  datos('precios.json').then(D => {
     const G = (D && D.grupos) || [];
     const wa = n => waUrl('¡Hola Kalma! Quería consultar por: ' + n + ' ✨');
     const na = v => v ? esc(v) : '<span class="na">—</span>';
