@@ -95,7 +95,7 @@
     "Baby shower"
    ],
    "precio": "$50 · con aroma $60",
-   "promo": "$35 c/u",
+   "promo": "$50 c/u",
    "mas": true,
    "texto": "Gatitos y figuritas de cera, tiernos y chiquitos 🐈",
    "fotos": [
@@ -126,7 +126,7 @@
      "Otro (consultanos)"
     ],
     "cantidad": "Unidades",
-    "tarjeta": false
+    "tarjeta": true
    }
   },
   {
@@ -165,7 +165,6 @@
     "cantidad": "Unidades",
     "tarjeta": true
    },
-   "promo": "",
    "mas": false
   },
   {
@@ -188,7 +187,6 @@
     "tarjeta": true,
     "colores": false
    },
-   "promo": "",
    "mas": false
   },
   {
@@ -226,7 +224,6 @@
      "Otro (consultanos)"
     ]
    },
-   "promo": "",
    "mas": false
   },
   {
@@ -264,7 +261,6 @@
      "Otro (consultanos)"
     ]
    },
-   "promo": "",
    "mas": false
   },
   {
@@ -302,7 +298,6 @@
      "Otro (consultanos)"
     ]
    },
-   "promo": "",
    "mas": false
   },
   {
@@ -341,7 +336,6 @@
      "Otro (consultanos)"
     ]
    },
-   "promo": "",
    "mas": false
   },
   {
@@ -383,7 +377,6 @@
      "Otro (consultanos)"
     ]
    },
-   "promo": "",
    "mas": false
   },
   {
@@ -424,7 +417,6 @@
      "Otro (consultanos)"
     ]
    },
-   "promo": "",
    "mas": false
   },
   {
@@ -465,8 +457,7 @@
     "tarjeta": true,
     "colores": true
    },
-   "eventos": [],
-   "promo": ""
+   "eventos": []
   },
   {
    "id": "mini-bubbles",
@@ -539,7 +530,6 @@
     "tarjeta": false
    },
    "eventos": [],
-   "promo": "",
    "mas": false
   },
   {
@@ -576,7 +566,6 @@
     ]
    },
    "eventos": [],
-   "promo": "",
    "mas": false
   },
   {
@@ -613,7 +602,6 @@
     ]
    },
    "eventos": [],
-   "promo": "",
    "mas": false
   },
   {
@@ -653,7 +641,6 @@
     ]
    },
    "eventos": [],
-   "promo": "",
    "mas": false
   },
   {
@@ -689,7 +676,6 @@
     ]
    },
    "eventos": [],
-   "promo": "",
    "mas": false
   },
   {
@@ -724,7 +710,6 @@
     "colores": true
    },
    "eventos": [],
-   "promo": "",
    "mas": false
   },
   {
@@ -760,8 +745,7 @@
      "Otro (consultanos)"
     ]
    },
-   "eventos": [],
-   "promo": ""
+   "eventos": []
   },
   {
    "id": "tunitas",
@@ -796,7 +780,6 @@
     ]
    },
    "eventos": [],
-   "promo": "",
    "mas": false
   },
   {
@@ -815,7 +798,6 @@
     "colores": false
    },
    "eventos": [],
-   "promo": "",
    "mas": false
   },
   {
@@ -833,7 +815,6 @@
     "colores": false
    },
    "eventos": [],
-   "promo": "",
    "mas": false
   },
   {
@@ -871,7 +852,6 @@
     "tarjeta": true
    },
    "eventos": [],
-   "promo": "",
    "mas": false
   },
   {
@@ -889,7 +869,6 @@
     "colores": true
    },
    "eventos": [],
-   "promo": "",
    "mas": false
   },
   {
@@ -927,7 +906,6 @@
     ]
    },
    "eventos": [],
-   "promo": "",
    "mas": false
   },
   {
@@ -947,7 +925,6 @@
     "colores": true
    },
    "eventos": [],
-   "promo": "",
    "mas": false
   },
   {
@@ -965,7 +942,6 @@
     "colores": true
    },
    "eventos": [],
-   "promo": "",
    "mas": false
   }
  ]
