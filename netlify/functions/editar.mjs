@@ -29,6 +29,8 @@ async function gh(path, opts = {}) {
     },
   });
   const data = await r.json().catch(() => ({}));
+  if (r.status === 401) throw new Error("La llave de GitHub guardada en Netlify (GITHUB_TOKEN) no es válida o venció.");
+  if (r.status === 403) throw new Error("La llave de GitHub no tiene permiso para escribir en el repositorio.");
   if (!r.ok && r.status !== 404) throw new Error("GitHub " + r.status + ": " + (data.message || ""));
   return r.status === 404 ? null : data;
 }
