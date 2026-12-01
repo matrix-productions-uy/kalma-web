@@ -32,6 +32,14 @@ img/, video/    fotos y video
 ## Créditos
 Diseño y desarrollo: **Matrix Productions** (Uruguay). Fotos, marca y contenido: © Kalma Artesanías, usados con permiso.
 
+## Guardar sin gastar créditos de Netlify
+
+Lo que se guarda desde el panel no vuelve a publicar la web: esos cambios se suben a GitHub
+marcados para que Netlify no los publique. La web lee `productos.json`, `precios.json` y
+`pagina.json` directo de GitHub (raw.githubusercontent.com, tarda hasta ~5 minutos en verse),
+y las fotos y videos nuevos se muestran desde jsDelivr. Netlify solo publica cuando se cambia
+el diseño o el código.
+
 ## Configuración del panel
 El panel `/editar` necesita dos variables de entorno en Netlify (Keys and secrets), marcadas como secretas:
 - `KALMA_PASSWORD`: contraseña de las dueñas para entrar al panel.
