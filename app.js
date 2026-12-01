@@ -37,10 +37,14 @@ for (const a of document.querySelectorAll('[data-wa]')) { a.href = waUrl(a.datas
 
 // product card: price only for promos and packs, the rest shows it inside
 const card = p => `<a class="card" href="producto.html?p=${encodeURIComponent(p.id)}">
-  <div class="im"><img src="${esc(p.fotos[0])}" alt="${esc(p.nombre)}" loading="lazy">${p.promo ? `<span class="tag">${esc(p.promo)}</span>` : p.mas ? '<span class="tag soft">Lo más pedido</span>' : ''}</div>
+  <div class="im"><img src="${esc(med(p.fotos[0]))}" alt="${esc(p.nombre)}" loading="lazy">${p.promo ? `<span class="tag">${esc(p.promo)}</span>` : p.mas ? '<span class="tag soft">Lo más pedido</span>' : ''}</div>
   <div class="tx"><h3>${esc(p.nombre)}</h3>${p.promo ? `<div class="pr">${esc(p.precio)}</div>` : '<div class="more">Ver precio y opciones →</div>'}</div></a>`;
 const grid = (el, list) => { el.innerHTML = list.length ? list.map(card).join('') : '<p class="empty">No encontramos productos. Escribinos y lo vemos juntas ✨</p>'; };
 
+// fotos y video se sirven desde jsDelivr (gratis) para no gastar ancho de banda de Netlify.
+// Fijado a un commit: si se agregan fotos nuevas desde el código, actualizar este sha.
+const MED = 'https://cdn.jsdelivr.net/gh/matrix-productions-uy/kalma-web@8ece86ec42833a6f8a193ac9d6c1fbe6799a4ca5/';
+const med = p => !p || /^(https?:|data:|blob:)/.test(p) ? p : MED + p.replace(/^\//, '');
 const load = f => fetch(f).then(r => r.json());
 // productos, precios y textos se leen directo de GitHub (lo que guarda el panel aparece sin volver a publicar la web)
 const RAW = 'https://raw.githubusercontent.com/matrix-productions-uy/kalma-web/main/';
@@ -51,7 +55,7 @@ const fmt = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 function applyPage(G) {
   for (const c of G.textos || []) {
     for (const el of document.querySelectorAll(`[data-k="${c.id}"]`)) {
-      if (c.tipo === 'imagen') el.src = c.valor;
+      if (c.tipo === 'imagen') el.src = med(c.valor);
       else if (c.tipo === 'lista') el.innerHTML = (c.valor || []).filter(Boolean).map(i => `<li>${fmt(i)}</li>`).join('');
       else if (c.tipo === 'faq') el.innerHTML = (c.valor || []).filter(q => q.pregunta).map(q => `<details><summary>${esc(q.pregunta)}</summary><p>${fmt(q.respuesta || '')}</p></details>`).join('');
       else el.textContent = c.valor;
@@ -65,7 +69,7 @@ function applyPage(G) {
       if (sec) { main.append(sec); sec.hidden = s.visible === false; }
     }
     const v = document.getElementById('promo');
-    if (v && ini.video && ini.video.src && !v.src.endsWith(ini.video.src)) { v.poster = ini.video.poster || ''; v.src = ini.video.src; }
+    if (v && ini.video && ini.video.src && v.src !== med(ini.video.src)) { v.poster = med(ini.video.poster || ''); v.src = med(ini.video.src); }
   }
 }
 const pageData = datos('pagina.json').catch(() => ({}));
@@ -84,7 +88,7 @@ function home(P, X) {
   // carousel every 10 s, no clicks needed
   const car = document.getElementById('car'), dots = document.getElementById('dots');
   const caps = X.caps || ['Reina del mar 🌊', 'Vasos aromáticos', 'Ositos con corazón 🐻', 'Bubbles ✨', 'Flores en tul 💜', 'Cada número, un deseo 🎂'];
-  car.innerHTML = X.carrusel.map((s, i) => `<img src="${esc(s)}" alt="${esc(caps[i] || 'Kalma')}"${i ? ' loading="lazy"' : ''} class="${i ? '' : 'on'}">`).join('') + '<div class="cap" id="cap"></div>';
+  car.innerHTML = X.carrusel.map((s, i) => `<img src="${esc(med(s))}" alt="${esc(caps[i] || 'Kalma')}"${i ? ' loading="lazy"' : ''} class="${i ? '' : 'on'}">`).join('') + '<div class="cap" id="cap"></div>';
   dots.innerHTML = X.carrusel.map((_, i) => `<button type="button" aria-label="Foto ${i + 1}"></button>`).join('');
   const imgs = car.querySelectorAll('img'), cap = document.getElementById('cap');
   let i = 0, timer;
@@ -93,7 +97,7 @@ function home(P, X) {
   dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show([...dots.children].indexOf(b)); auto(); } });
   show(0); auto();
   grid(document.getElementById('mas'), P.filter(p => p.mas || p.promo).slice(0, 8));
-  document.getElementById('gal').innerHTML = X.pedidos.map(s => `<img src="${esc(s)}" alt="Pedido armado por Kalma" loading="lazy">`).join('');
+  document.getElementById('gal').innerHTML = X.pedidos.map(s => `<img src="${esc(med(s))}" alt="Pedido armado por Kalma" loading="lazy">`).join('');
   const v = document.getElementById('promo');
   v.addEventListener('error', () => v.removeAttribute('src'), true);
 }
@@ -131,8 +135,8 @@ function product(P) {
   const o = p.op || {};
   const sel = (k, label, opts) => opts ? `<label>${label}<select id="${k}">${opts.map(x => `<option>${esc(x)}</option>`).join('')}</select></label>` : '';
   box.innerHTML = `
-  <div><img class="main-img" id="big" src="${esc(p.fotos[0])}" alt="${esc(p.nombre)}">
-    ${p.fotos.length > 1 ? `<div class="thumbs" id="th">${p.fotos.map((f, k) => `<button type="button" aria-label="Foto ${k + 1}" aria-current="${!k}"><img src="${esc(f)}" alt=""></button>`).join('')}</div>` : ''}</div>
+  <div><img class="main-img" id="big" src="${esc(med(p.fotos[0]))}" alt="${esc(p.nombre)}">
+    ${p.fotos.length > 1 ? `<div class="thumbs" id="th">${p.fotos.map((f, k) => `<button type="button" aria-label="Foto ${k + 1}" aria-current="${!k}"><img src="${esc(med(f))}" alt=""></button>`).join('')}</div>` : ''}</div>
   <div>
     <div class="crumbs"><a href="${back}">${esc(p.cat)}</a></div>
     ${p.promo ? `<span class="tag">${esc(p.promo)}</span> ` : ''}${p.mas ? '<span class="tag soft">Lo más pedido</span>' : ''}
