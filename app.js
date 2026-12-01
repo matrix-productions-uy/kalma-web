@@ -26,7 +26,7 @@ document.body.insertAdjacentHTML('beforeend', `
   <div><div class="hand">Pura calma, puro hogar</div><p>Velas, jabones, yeso y souvenirs hechos a mano en Las Piedras, Canelones. Envíos a todo el país ✨</p></div>
   <div><small>WhatsApp</small><a href="${waUrl()}" target="_blank" rel="noopener">098 588 035</a><br><br><small>Instagram</small><a href="https://www.instagram.com/kalma.artesanias.uy/" target="_blank" rel="noopener">@kalma.artesanias.uy</a></div>
   <div><small>Facebook</small><a href="https://www.facebook.com/profile.php?id=61584758971663" target="_blank" rel="noopener">Kalma Artesanías</a><br><br><small>Secciones</small>${PAGES.map(([h,t]) => `<a href="${h}">${t}</a>`).join(' · ')}</div>
-</div></footer>
+</div><div class="wrap" style="display:block;margin-top:24px;font-size:13px;opacity:.8"><a href="editar.html" rel="nofollow">🔒 Acceso Kalma</a></div></footer>
 <a class="btn float" href="${waUrl()}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${WA_ICON}</a>`);
 const menu = document.getElementById('menu'), openB = document.getElementById('open');
 const setMenu = on => { menu.classList.toggle('open', on); menu.setAttribute('aria-hidden', !on); openB.setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; };
