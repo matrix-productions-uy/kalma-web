@@ -3,6 +3,9 @@ const url = p => /^https?:/.test(p) ? p : "/" + p;
 (() => {
   const $ = (s) => document.querySelector(s);
   const CATS = ["Souvenirs", "Velas y aromas", "Jabones y yeso"];
+  // el nombre visible de cada categoría se edita en Página → Inicio → "Sección N: nombre"
+  const CAT_K = { "Souvenirs": "cat1.titulo", "Velas y aromas": "cat2.titulo", "Jabones y yeso": "cat3.titulo" };
+  const nomCat = (c) => (W && (W.textos.find((t) => t.id === CAT_K[c]) || {}).valor) || c;
   const EVENTOS = ["Baby shower", "Bautismo y comunión", "Cumpleaños", "Fechas especiales"];
   const AROMAS = ["Sin aroma", "Frutilla", "Lavanda", "Vainilla", "Limón dulce", "Jazmín", "Rosas", "Tilo y magnolias", "Menta", "Durazno", "Chocolate y café", "Sandía", "Té verde y rosas", "Almendras e hibiscos", "Otro (consultanos)"];
   let clave = ""; // se pide siempre al abrir la página; no se guarda en el navegador
@@ -88,7 +91,7 @@ const url = p => /^https?:/.test(p) ? p : "/" + p;
       ...campo("Descripción corta", p.texto, (v) => { p.texto = v; A(); }, "textarea"),
     );
     const idSel = uid();
-    const sel = el("select", { id: idSel, onchange: () => { p.cat = sel.value; A(); } }, CATS.map((c) => el("option", { value: c, selected: c === p.cat }, c)));
+    const sel = el("select", { id: idSel, onchange: () => { p.cat = sel.value; A(); } }, CATS.map((c) => el("option", { value: c, selected: c === p.cat }, nomCat(c))));
     cuerpo.append(el("label", { for: idSel }, "Sección"), sel);
     cuerpo.append(...campo("Etiqueta de promo (opcional, ej: Pack x10)", p.promo, (v) => { p.promo = v || undefined; A(); }));
     cuerpo.append(check("Lo más pedido (aparece destacado)", p.mas, (v) => { p.mas = v; A(); }));
@@ -249,7 +252,7 @@ const url = p => /^https?:/.test(p) ? p : "/" + p;
       const cuerpo = el("div");
       for (const c of W.textos.filter((x) => x.pagina === pg)) {
         const id = uid();
-        if (c.tipo === "linea" || c.tipo === "parrafo") cuerpo.append(...campo(c.etiqueta, c.valor, (v) => { c.valor = v; A(); }, c.tipo === "parrafo" ? "textarea" : "text"));
+        if (c.tipo === "linea" || c.tipo === "parrafo") cuerpo.append(...campo(/^cat[123]\.titulo$/.test(c.id) ? c.etiqueta.replace("Sección", "Categoría") + " (cambia también el menú, el pie de página y la categoría de los productos)" : c.etiqueta, c.valor, (v) => { c.valor = v; A(); }, c.tipo === "parrafo" ? "textarea" : "text"));
         else if (c.tipo === "lista") {
           const ta = el("textarea", { id }); ta.value = (c.valor || []).join("\n");
           ta.addEventListener("input", () => { c.valor = ta.value.split("\n").map((x) => x.trim()).filter(Boolean); A(); });

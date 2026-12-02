@@ -4,7 +4,10 @@ const page = document.body.dataset.page;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const waUrl = m => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m || '¡Hola Kalma! Quería hacerles una consulta ✨');
 const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2l-.4-.3z"/></svg>';
-const PAGES = [['index.html','Inicio'],['souvenirs.html','Souvenirs'],['velas.html','Velas y aromas'],['jabones-yeso.html','Jabones y yeso'],['precios.html','Lista de precios'],['como-comprar.html','Cómo comprar'],['sobre-kalma.html','Sobre Kalma']];
+// las 3 categorías: la clave interna (p.cat) no cambia; el nombre visible sale del panel (Inicio → Sección N: nombre)
+const CATS = [['Souvenirs','souvenirs.html','cat1.titulo'],['Velas y aromas','velas.html','cat2.titulo'],['Jabones y yeso','jabones-yeso.html','cat3.titulo']];
+const catName = {}; CATS.forEach(([c]) => catName[c] = c);
+const PAGES = [['index.html','Inicio'],...CATS.map(([c,h,k]) => [h,c,k]),['precios.html','Lista de precios'],['como-comprar.html','Cómo comprar'],['sobre-kalma.html','Sobre Kalma']];
 const here = location.pathname.split('/').pop() || 'index.html';
 
 // header + menu + footer, shared by every page
@@ -17,7 +20,7 @@ document.body.insertAdjacentHTML('afterbegin', `
 <div class="menu" id="menu" aria-hidden="true">
   <div class="row"><a class="brand" href="index.html"><b>KALMA</b><small>ARTESANÍAS</small></a>
   <button class="ico" id="close" aria-label="Cerrar menú"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <nav>${PAGES.map(([h,t]) => `<a href="${h}"${h===here?' aria-current="page"':''}>${t}</a>`).join('')}<a href="buscar.html">Buscar</a></nav>
+  <nav>${PAGES.map(([h,t,k]) => `<a href="${h}"${k?` data-k="${k}"`:''}${h===here?' aria-current="page"':''}>${t}</a>`).join('')}<a href="buscar.html">Buscar</a></nav>
   <a class="btn" href="${waUrl()}" target="_blank" rel="noopener">${WA_ICON}Escribinos</a>
   <a class="btn line" style="margin-top:10px;align-self:start;color:var(--cream);border-color:var(--cream)" href="https://wa.me/c/59898588035" target="_blank" rel="noopener">Ver catálogo de WhatsApp</a>
 </div>`);
@@ -25,7 +28,7 @@ document.body.insertAdjacentHTML('beforeend', `
 <footer><div class="wrap">
   <div><div class="hand">Pura calma, puro hogar</div><p>Velas, jabones, yeso y souvenirs hechos a mano en Las Piedras, Canelones. Envíos a todo el país ✨</p></div>
   <div><small>WhatsApp</small><a href="${waUrl()}" target="_blank" rel="noopener">098 588 035</a><br><br><small>Instagram</small><a href="https://www.instagram.com/kalma.artesanias.uy/" target="_blank" rel="noopener">@kalma.artesanias.uy</a></div>
-  <div><small>Facebook</small><a href="https://www.facebook.com/profile.php?id=61584758971663" target="_blank" rel="noopener">Kalma Artesanías</a><br><br><small>Secciones</small>${PAGES.map(([h,t]) => `<a href="${h}">${t}</a>`).join(' · ')}</div>
+  <div><small>Facebook</small><a href="https://www.facebook.com/profile.php?id=61584758971663" target="_blank" rel="noopener">Kalma Artesanías</a><br><br><small>Secciones</small>${PAGES.map(([h,t,k]) => `<a href="${h}"${k?` data-k="${k}"`:''}>${t}</a>`).join(' · ')}</div>
 </div><div class="wrap" style="display:block;margin-top:24px;font-size:13px;opacity:.8"><a href="editar.html" rel="nofollow">🔒 Acceso Kalma</a></div></footer>
 <a class="btn float" href="${waUrl()}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${WA_ICON}</a>`);
 const menu = document.getElementById('menu'), openB = document.getElementById('open');
@@ -54,6 +57,7 @@ const datos = f => fetch(RAW + f + '?v=' + Math.floor(Date.now() / 60000)).then(
 const fmt = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 function applyPage(G) {
   for (const c of G.textos || []) {
+    const k = CATS.find(x => x[2] === c.id); if (k && c.valor) catName[k[0]] = c.valor;
     for (const el of document.querySelectorAll(`[data-k="${c.id}"]`)) {
       if (c.tipo === 'imagen') el.src = med(c.valor);
       else if (c.tipo === 'lista') el.innerHTML = (c.valor || []).filter(Boolean).map(i => `<li>${fmt(i)}</li>`).join('');
@@ -118,7 +122,7 @@ function cat(P) {
 function search(P) {
   const q = document.getElementById('q'), el = document.getElementById('grid');
   const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const go = () => { const t = norm(q.value.trim()); grid(el, t ? P.filter(p => norm(p.nombre + ' ' + p.texto + ' ' + p.cat + ' ' + p.eventos.join(' ')).includes(t)) : P); };
+  const go = () => { const t = norm(q.value.trim()); grid(el, t ? P.filter(p => norm(p.nombre + ' ' + p.texto + ' ' + p.cat + ' ' + (catName[p.cat] || '') + ' ' + p.eventos.join(' ')).includes(t)) : P); };
   q.value = new URLSearchParams(location.search).get('q') || '';
   q.addEventListener('input', go);
   document.getElementById('sf').addEventListener('submit', e => { e.preventDefault(); go(); });
@@ -131,14 +135,14 @@ function product(P) {
   const box = document.getElementById('pp');
   if (!p) { box.innerHTML = '<p class="empty">No encontramos ese producto. <a href="index.html">Volver al inicio</a></p>'; return; }
   document.title = p.nombre + ' · Kalma Artesanías';
-  const back = { 'Souvenirs': 'souvenirs.html', 'Velas y aromas': 'velas.html', 'Jabones y yeso': 'jabones-yeso.html' }[p.cat] || 'index.html';
+  const back = (CATS.find(x => x[0] === p.cat) || [])[1] || 'index.html';
   const o = p.op || {};
   const sel = (k, label, opts) => opts ? `<label>${label}<select id="${k}">${opts.map(x => `<option>${esc(x)}</option>`).join('')}</select></label>` : '';
   box.innerHTML = `
   <div><img class="main-img" id="big" src="${esc(med(p.fotos[0]))}" alt="${esc(p.nombre)}">
     ${p.fotos.length > 1 ? `<div class="thumbs" id="th">${p.fotos.map((f, k) => `<button type="button" aria-label="Foto ${k + 1}" aria-current="${!k}"><img src="${esc(med(f))}" alt=""></button>`).join('')}</div>` : ''}</div>
   <div>
-    <div class="crumbs"><a href="${back}">${esc(p.cat)}</a></div>
+    <div class="crumbs"><a href="${back}">${esc(catName[p.cat] || p.cat)}</a></div>
     ${p.promo ? `<span class="tag">${esc(p.promo)}</span> ` : ''}${p.mas ? '<span class="tag soft">Lo más pedido</span>' : ''}
     <h1 style="margin-top:8px">${esc(p.nombre)}</h1>
     <div class="price${/consult/i.test(p.precio) ? ' ask' : ''}">${esc(p.precio)}</div>
