@@ -93,14 +93,14 @@
    "pagina": "Inicio",
    "etiqueta": "Portada: título",
    "tipo": "linea",
-   "valor": "Souvenirs y velitas hechos a mano, a tu gusto ✨"
+   "valor": "Pequeños detalles, hechos especialmente para vos"
   },
   {
    "id": "inicio.texto",
    "pagina": "Inicio",
    "etiqueta": "Portada: texto",
    "tipo": "parrafo",
-   "valor": "Desde Las Piedras. Vos elegís color, aroma y tarjeta."
+   "valor": "Personaliza tus regalos y creá algo especial. "
   },
   {
    "id": "inicio.boton1",
@@ -114,7 +114,7 @@
    "pagina": "Inicio",
    "etiqueta": "Portada: segundo botón",
    "tipo": "linea",
-   "valor": "Ver souvenirs"
+   "valor": "Ver nuestros productos "
   },
   {
    "id": "mas.frase",
