@@ -142,7 +142,7 @@
    "pagina": "Inicio",
    "etiqueta": "Sección 1: nombre",
    "tipo": "linea",
-   "valor": "Souvenirs"
+   "valor": "Velas"
   },
   {
    "id": "cat1.sub",
@@ -156,14 +156,14 @@
    "pagina": "Inicio",
    "etiqueta": "Sección 1: foto",
    "tipo": "imagen",
-   "valor": "img/p/DSuqxP3Di5e_1.jpg"
+   "valor": "https://cdn.jsdelivr.net/gh/matrix-productions-uy/kalma-web@6676083abf277a5865379cc64f9f8b3e64f0e968/img/p/panel_1796171769066_fpj4q.jpg"
   },
   {
    "id": "cat2.titulo",
    "pagina": "Inicio",
    "etiqueta": "Sección 2: nombre",
    "tipo": "linea",
-   "valor": "Velas y aromas"
+   "valor": "Yesos"
   },
   {
    "id": "cat2.sub",
@@ -177,28 +177,28 @@
    "pagina": "Inicio",
    "etiqueta": "Sección 2: foto",
    "tipo": "imagen",
-   "valor": "img/p/DXcvAXTj0Vp_1.jpg"
+   "valor": "https://cdn.jsdelivr.net/gh/matrix-productions-uy/kalma-web@d68c0c52b32c6ce424acfec9ddfa81dea973d6e3/img/p/panel_1796172050371_i94mb.jpg"
   },
   {
    "id": "cat3.titulo",
    "pagina": "Inicio",
    "etiqueta": "Sección 3: nombre",
    "tipo": "linea",
-   "valor": "Jabones y yeso"
+   "valor": "Jabones"
   },
   {
    "id": "cat3.sub",
    "pagina": "Inicio",
    "etiqueta": "Sección 3: subtítulo",
    "tipo": "linea",
-   "valor": "Cuidado y deco"
+   "valor": "Cuidado"
   },
   {
    "id": "cat3.foto",
    "pagina": "Inicio",
    "etiqueta": "Sección 3: foto",
    "tipo": "imagen",
-   "valor": "img/p/DWjNeqmjmFg_1.jpg"
+   "valor": "https://cdn.jsdelivr.net/gh/matrix-productions-uy/kalma-web@6b704d908ec21a190d7fd34113ce769c0f4b4d71/img/p/panel_1796171950343_6vwjx.jpg"
   },
   {
    "id": "pedidos.frase",
@@ -233,7 +233,7 @@
    "pagina": "Souvenirs",
    "etiqueta": "Frase manuscrita",
    "tipo": "linea",
-   "valor": "Para recordar ese día 💕"
+   "valor": "Hay una vela para cada momento ✨ "
   },
   {
    "id": "souv.titulo",
@@ -254,14 +254,14 @@
    "pagina": "Velas y aromas",
    "etiqueta": "Frase manuscrita",
    "tipo": "linea",
-   "valor": "Hay una vela para cada momento ✨"
+   "valor": "Para decorar tu lugar favorito ✨✨"
   },
   {
    "id": "velas.titulo",
    "pagina": "Velas y aromas",
    "etiqueta": "Título",
    "tipo": "linea",
-   "valor": "Velas y aromas"
+   "valor": "Yesos"
   },
   {
    "id": "velas.texto",
@@ -275,21 +275,21 @@
    "pagina": "Jabones y yeso",
    "etiqueta": "Frase manuscrita",
    "tipo": "linea",
-   "valor": "Detalles para tu casa 🌿"
+   "valor": "Pequeños rituales de cuidado 🌿 "
   },
   {
    "id": "jab.titulo",
    "pagina": "Jabones y yeso",
    "etiqueta": "Título",
    "tipo": "linea",
-   "valor": "Jabones y yeso"
+   "valor": "Jabones Artesanales"
   },
   {
    "id": "jab.texto",
    "pagina": "Jabones y yeso",
    "etiqueta": "Texto",
    "tipo": "parrafo",
-   "valor": "Jabones que cuidan tu piel y deco en yeso."
+   "valor": "Jabones que cuidan tu piel."
   },
   {
    "id": "prec.frase",
@@ -374,8 +374,7 @@
    "etiqueta": "Dónde estamos: lista (una por renglón)",
    "tipo": "lista",
    "valor": [
-    "Envíos a todo el país",
-    "Cadetería en Las Piedras, La Paz, Progreso y Montevideo"
+    "Envíos a todo el país"
    ]
   },
   {
@@ -400,7 +399,7 @@
    "valor": [
     "Todo a pedido y a tu gusto",
     "Colores a elección",
-    "13 aromas para elegir",
+    "Aromas para elegir",
     "Sin mínimo de unidades"
    ]
   },
@@ -484,8 +483,6 @@
    "etiqueta": "Paso 3: lista (una por renglón)",
    "tipo": "lista",
    "valor": [
-    "Las Piedras, La Paz, Progreso **$150**",
-    "Montevideo (cadetería) **$250**",
     "Todo el país **DAC o Correo**"
    ]
   },
@@ -494,7 +491,7 @@
    "pagina": "Cómo comprar",
    "etiqueta": "Paso 3: nota chica",
    "tipo": "linea",
-   "valor": "Consultanos por otras zonas."
+   "valor": "Consultanos por otras agencias. "
   },
   {
    "id": "como.faqtitulo",
@@ -511,27 +508,35 @@
    "valor": [
     {
      "pregunta": "¿Puedo personalizar mi pedido?",
-     "respuesta": "¡Sí! Color, aroma, base, tarjetita y packaging. Si tenés una idea, compartila con nosotras y la hacemos posible."
+     "respuesta": "¡Sí! Color, aroma, base, tarjetita y packaging. \nSi tenés una idea, compartila con nosotras y la hacemos posible."
     },
     {
-     "pregunta": "¿Con cuánto tiempo tengo que pedir?",
-     "respuesta": "Depende de la cantidad. No hay mínimo: escribinos con la fecha de tu evento y te decimos."
-    },
-    {
-     "pregunta": "¿Los precios están actualizados?",
-     "respuesta": "Los precios pueden cambiar. Antes de cerrar el pedido te confirmamos el total por WhatsApp."
+     "pregunta": "¿Con cuánto tiempo de anticipación tengo que hacer mi pedido? ",
+     "respuesta": "Depende de la cantidad y del diseño que tu eligas.\nNo olvides que nosotras empezamos a realizar tu pedido una vez señado."
     },
     {
      "pregunta": "¿Qué colores y aromas tienen?",
-     "respuesta": "Colores, todos. Aromas: frutilla, lavanda, vainilla, limón dulce, jazmín, rosas, tilo y magnolias, menta, durazno, chocolate y café, sandía, té verde y rosas, almendras e hibiscos. ¿Querés otro? Consultanos."
+     "respuesta": "Colores: todos, nosotras preparamos el color que tu eligas. \nUna vez confirmado el pedido te mandamos muestras de color hasta llegar a tu color deseado. \nAromas: frutilla, lavanda, vainilla, limón dulce, jazmín, rosas, tilo y magnolias, menta, durazno, chocolate y café, sandía, té verde y rosas, almendras e hibiscos. ¿Querés otro? Consultanos."
     },
     {
      "pregunta": "¿Hacen envíos a todo el país?",
-     "respuesta": "Sí, por DAC o Correo Uruguayo. En Las Piedras, La Paz, Progreso y Montevideo también tenemos cadetería."
+     "respuesta": "Sí, por DAC, Correo Uruguayo o la agencia de tu preferencia. "
     },
     {
-     "pregunta": "¿Cuánto dura un vaso aromático?",
-     "respuesta": "Más de 24 horas de quemado. Están hechos con cera de soja y fragancia premium."
+     "pregunta": "¿Tengo que señar mi pedido? ",
+     "respuesta": "Si! Para confirmar y reservar tu pedido pedimos el 50% del total.\nDe esta manera podemos empezar a prepara tu pedido y asegurarnos de que cada detalle quede tal como lo elegiste.\nEl 50% restante se abona al momento de la entrega. "
+    },
+    {
+     "pregunta": "¿Qué formas de pago tienen? ",
+     "respuesta": "Tenemos transferencia a Prex y a BROU, y también contamos con Mercado Pago. "
+    },
+    {
+     "pregunta": "¿Cuanto demora el envio? ",
+     "respuesta": "Las cadeterias con las que trabajamos demoran entre 24 a 48 horas.\nEn el caso de quererlo a domicilio puede tardar un poco más. "
+    },
+    {
+     "pregunta": "¿Cuanto sale el envio? ",
+     "respuesta": "Depende del tamaño del paquete, consultanos. "
     }
    ]
   }
