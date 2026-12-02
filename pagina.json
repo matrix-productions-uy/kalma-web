@@ -539,6 +539,20 @@
      "respuesta": "Depende del tamaño del paquete, consultanos. "
     }
    ]
+  },
+  {
+   "id": "pie.frase",
+   "pagina": "Pie de página (todas)",
+   "etiqueta": "Frase manuscrita",
+   "tipo": "linea",
+   "valor": "Pura calma, puro hogar"
+  },
+  {
+   "id": "pie.texto",
+   "pagina": "Pie de página (todas)",
+   "etiqueta": "Texto",
+   "tipo": "parrafo",
+   "valor": "Velas, jabones, yeso y souvenirs hechos a mano en Las Piedras, Canelones. Envíos a todo el país ✨"
   }
  ]
 }

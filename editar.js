@@ -12,6 +12,8 @@ const url = p => /^https?:/.test(p) ? p : "/" + p;
   sessionStorage.removeItem("kalmaClave");
   let P = null, G = null, W = null;
   const sucio = { "productos.json": false, "precios.json": false, "pagina.json": false };
+  const ver = { "productos.json": 0, "precios.json": 0, "pagina.json": 0 }; // sube con cada cambio
+  let SHA = {}; // versión de cada archivo que abrimos (para no pisar cambios de otra persona)
 
   async function api(accion, extra = {}) {
     const r = await fetch("/api/editar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ accion, clave, ...extra }) });
@@ -21,7 +23,7 @@ const url = p => /^https?:/.test(p) ? p : "/" + p;
   }
 
   function msg(t, tipo) { const m = $("#msg"); m.textContent = t; m.className = tipo || ""; }
-  function marcar(archivo) { sucio[archivo] = true; $("#guardar").disabled = false; msg("Tenés cambios sin guardar", ""); }
+  function marcar(archivo) { sucio[archivo] = true; ver[archivo]++; $("#guardar").disabled = false; msg("Tenés cambios sin guardar", ""); }
   window.addEventListener("beforeunload", (e) => { if (Object.values(sucio).some(Boolean)) { e.preventDefault(); e.returnValue = ""; } });
 
   function el(tag, attrs = {}, ...kids) {
@@ -63,7 +65,7 @@ const url = p => /^https?:/.test(p) ? p : "/" + p;
         c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
         res(c.toDataURL("image/jpeg", 0.85));
       };
-      img.onerror = () => rej(new Error("No se pudo leer la foto"));
+      img.onerror = () => rej(new Error("No se pudo leer la foto. Probá con una foto JPG o PNG (las fotos HEIC del iPhone a veces no se pueden abrir en la computadora)."));
       img.src = URL.createObjectURL(file);
     });
   }
@@ -289,7 +291,9 @@ const url = p => /^https?:/.test(p) ? p : "/" + p;
       const pintarFilas = () => tb.replaceChildren(...g.items.map(fila));
       pintarFilas();
       const head = el("tr", {}, el("td", {}, el("small", {}, "Producto")), el("td", {}, el("small", {}, g.col1 || "Precio")), g.col2 ? el("td", {}, el("small", {}, g.col2)) : null, el("td"));
-      return el("details", { class: "card" }, el("summary", {}, el("div", {}, el("b", {}, g.titulo), el("small", {}, g.items.length + " productos"))),
+      const tit = el("b", {}, g.titulo);
+      return el("details", { class: "card" }, el("summary", {}, el("div", {}, tit, el("small", {}, g.items.length + " productos"))),
+        ...campo("Título de la lista", g.titulo, (v) => { g.titulo = v; tit.textContent = v; A(); }),
         el("table", { class: "pl" }, el("thead", {}, head), tb),
         el("button", { type: "button", style: "margin-top:8px", onclick: () => { g.items.push({ nombre: "", precio1: "", ...(g.col2 ? { precio2: "" } : {}) }); pintarFilas(); A(); } }, "+ Agregar fila"));
     }));
@@ -309,13 +313,26 @@ const url = p => /^https?:/.test(p) ? p : "/" + p;
   function limpiarProductos() {
     for (const p of P.productos) { if (!p.promo) delete p.promo; if (!p.eventos?.length) p.eventos = []; }
   }
+  async function guardarArchivo(archivo, datos) {
+    const v = ver[archivo];
+    const r = await api("guardar", { archivo, datos, base: SHA[archivo] });
+    if (r.sha) SHA[archivo] = r.sha;
+    if (ver[archivo] === v) sucio[archivo] = false; // si cambiaron algo mientras guardaba, queda pendiente
+  }
   $("#guardar").addEventListener("click", async () => {
     const b = $("#guardar"); b.disabled = true; msg("Guardando…", "");
     try {
-      if (sucio["productos.json"]) { limpiarProductos(); await api("guardar", { archivo: "productos.json", datos: P }); sucio["productos.json"] = false; }
-      if (sucio["precios.json"]) { await api("guardar", { archivo: "precios.json", datos: G }); sucio["precios.json"] = false; }
-      if (sucio["pagina.json"]) { await api("guardar", { archivo: "pagina.json", datos: JSON.parse(JSON.stringify(W, (k, v) => (k === "_data" ? undefined : v))) }); sucio["pagina.json"] = false; }
-      msg("¡Guardado! La web se actualiza en 1 o 2 minutos.", "okk");
+      const vacia = CATS.find((c) => W.textos.some((t) => t.id === CAT_K[c] && !String(t.valor || "").trim()));
+      if (vacia) throw new Error("Una categoría quedó sin nombre (Página → Textos: Inicio → Categoría). Escribile un nombre antes de guardar.");
+      if (sucio["productos.json"]) { limpiarProductos(); await guardarArchivo("productos.json", P); }
+      if (sucio["precios.json"]) {
+        let quitadas = 0;
+        for (const g of G.grupos) { const n = g.items.length; g.items = g.items.filter((it) => [it.nombre, it.precio1, it.precio2].some((x) => String(x || "").trim())); quitadas += n - g.items.length; }
+        await guardarArchivo("precios.json", G); if (quitadas) pintarGrupos();
+      }
+      if (sucio["pagina.json"]) await guardarArchivo("pagina.json", JSON.parse(JSON.stringify(W, (k, v) => (k === "_data" ? undefined : v))));
+      if (Object.values(sucio).some(Boolean)) { b.disabled = false; msg("Guardado, pero hiciste cambios mientras guardaba: tocá Guardar otra vez.", ""); return; }
+      msg("¡Guardado! La web se actualiza en unos minutos (hasta 5).", "okk");
     } catch (e) {
       b.disabled = false;
       msg(e.status === 401 ? "La contraseña cambió. Volvé a entrar." : e.message, "err");
@@ -325,7 +342,7 @@ const url = p => /^https?:/.test(p) ? p : "/" + p;
   // ---------- Entrar ----------
   async function cargar() {
     const d = await api("leer");
-    P = d["productos.json"]; G = d["precios.json"]; W = d["pagina.json"];
+    P = d["productos.json"]; G = d["precios.json"]; W = d["pagina.json"]; SHA = d._sha || {};
     pintarProductos(); pintarGrupos(); pintarPagina();
     $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
   }

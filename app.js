@@ -26,7 +26,7 @@ document.body.insertAdjacentHTML('afterbegin', `
 </div>`);
 document.body.insertAdjacentHTML('beforeend', `
 <footer><div class="wrap">
-  <div><div class="hand">Pura calma, puro hogar</div><p>Velas, jabones, yeso y souvenirs hechos a mano en Las Piedras, Canelones. Envíos a todo el país ✨</p></div>
+  <div><div class="hand" data-k="pie.frase">Pura calma, puro hogar</div><p data-k="pie.texto">Velas, jabones, yeso y souvenirs hechos a mano en Las Piedras, Canelones. Envíos a todo el país ✨</p></div>
   <div><small>WhatsApp</small><a href="${waUrl()}" target="_blank" rel="noopener">098 588 035</a><br><br><small>Instagram</small><a href="https://www.instagram.com/kalma.artesanias.uy/" target="_blank" rel="noopener">@kalma.artesanias.uy</a></div>
   <div><small>Facebook</small><a href="https://www.facebook.com/profile.php?id=61584758971663" target="_blank" rel="noopener">Kalma Artesanías</a><br><br><small>Secciones</small>${PAGES.map(([h,t,k]) => `<a href="${h}"${k?` data-k="${k}"`:''}>${t}</a>`).join(' · ')}</div>
 </div><div class="wrap" style="display:block;margin-top:24px;font-size:13px;opacity:.8"><a href="editar.html" rel="nofollow">🔒 Acceso Kalma</a></div></footer>
@@ -40,14 +40,15 @@ for (const a of document.querySelectorAll('[data-wa]')) { a.href = waUrl(a.datas
 
 // product card: price only for promos and packs, the rest shows it inside
 const card = p => `<a class="card" href="producto.html?p=${encodeURIComponent(p.id)}">
-  <div class="im"><img src="${esc(med(p.fotos[0]))}" alt="${esc(p.nombre)}" loading="lazy">${p.promo ? `<span class="tag">${esc(p.promo)}</span>` : p.mas ? '<span class="tag soft">Lo más pedido</span>' : ''}</div>
+  <div class="im"><img src="${esc(med((p.fotos || [])[0]))}" alt="${esc(p.nombre)}" loading="lazy">${p.promo ? `<span class="tag">${esc(p.promo)}</span>` : p.mas ? '<span class="tag soft">Lo más pedido</span>' : ''}</div>
   <div class="tx"><h3>${esc(p.nombre)}</h3>${p.promo ? `<div class="pr">${esc(p.precio)}</div>` : '<div class="more">Ver precio y opciones →</div>'}</div></a>`;
 const grid = (el, list) => { el.innerHTML = list.length ? list.map(card).join('') : '<p class="empty">No encontramos productos. Escribinos y lo vemos juntas ✨</p>'; };
 
 // fotos y video se sirven desde jsDelivr (gratis) para no gastar ancho de banda de Netlify.
 // Fijado a un commit: si se agregan fotos nuevas desde el código, actualizar este sha.
 const MED = 'https://cdn.jsdelivr.net/gh/matrix-productions-uy/kalma-web@8ece86ec42833a6f8a193ac9d6c1fbe6799a4ca5/';
-const med = p => !p || /^(https?:|data:|blob:)/.test(p) ? p : MED + p.replace(/^\//, '');
+const SIN_FOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#efe7da"/><text x="200" y="212" font-family="Georgia,serif" font-size="40" letter-spacing="6" fill="#9da89b" text-anchor="middle">KALMA</text></svg>');
+const med = p => !p ? SIN_FOTO : /^(https?:|data:|blob:)/.test(p) ? p : MED + p.replace(/^\//, '');
 const load = f => fetch(f).then(r => r.json());
 // productos, precios y textos se leen directo de GitHub (lo que guarda el panel aparece sin volver a publicar la web)
 const RAW = 'https://raw.githubusercontent.com/matrix-productions-uy/kalma-web/main/';
@@ -57,7 +58,8 @@ const datos = f => fetch(RAW + f + '?v=' + Math.floor(Date.now() / 60000)).then(
 const fmt = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 function applyPage(G) {
   for (const c of G.textos || []) {
-    const k = CATS.find(x => x[2] === c.id); if (k && c.valor) catName[k[0]] = c.valor;
+    const k = CATS.find(x => x[2] === c.id);
+    if (k) { if (!String(c.valor || '').trim()) continue; catName[k[0]] = c.valor; }
     for (const el of document.querySelectorAll(`[data-k="${c.id}"]`)) {
       if (c.tipo === 'imagen') el.src = med(c.valor);
       else if (c.tipo === 'lista') el.innerHTML = (c.valor || []).filter(Boolean).map(i => `<li>${fmt(i)}</li>`).join('');
@@ -66,6 +68,8 @@ function applyPage(G) {
       el.hidden = c.tipo !== 'imagen' && !(Array.isArray(c.valor) ? c.valor.length : c.valor);
     }
   }
+  const cn = page.startsWith('cat:') && catName[page.slice(4)];
+  if (cn) document.title = cn + ' · Kalma Artesanías';
   const ini = G.inicio, main = document.querySelector('main');
   if (page === 'home' && ini && main) {
     for (const s of ini.orden || []) {
@@ -92,6 +96,8 @@ function home(P, X) {
   // carousel every 10 s, no clicks needed
   const car = document.getElementById('car'), dots = document.getElementById('dots');
   const caps = X.caps || ['Reina del mar 🌊', 'Vasos aromáticos', 'Ositos con corazón 🐻', 'Bubbles ✨', 'Flores en tul 💜', 'Cada número, un deseo 🎂'];
+  if (!X.carrusel.length) car.closest('[data-sec]').hidden = true;
+  if (!X.pedidos.length) document.getElementById('gal').closest('[data-sec]').hidden = true;
   car.innerHTML = X.carrusel.map((s, i) => `<img src="${esc(med(s))}" alt="${esc(caps[i] || 'Kalma')}"${i ? ' loading="lazy"' : ''} class="${i ? '' : 'on'}">`).join('') + '<div class="cap" id="cap"></div>';
   dots.innerHTML = X.carrusel.map((_, i) => `<button type="button" aria-label="Foto ${i + 1}"></button>`).join('');
   const imgs = car.querySelectorAll('img'), cap = document.getElementById('cap');
@@ -139,7 +145,7 @@ function product(P) {
   const o = p.op || {};
   const sel = (k, label, opts) => opts ? `<label>${label}<select id="${k}">${opts.map(x => `<option>${esc(x)}</option>`).join('')}</select></label>` : '';
   box.innerHTML = `
-  <div><img class="main-img" id="big" src="${esc(med(p.fotos[0]))}" alt="${esc(p.nombre)}">
+  <div><img class="main-img" id="big" src="${esc(med((p.fotos || [])[0]))}" alt="${esc(p.nombre)}">
     ${p.fotos.length > 1 ? `<div class="thumbs" id="th">${p.fotos.map((f, k) => `<button type="button" aria-label="Foto ${k + 1}" aria-current="${!k}"><img src="${esc(med(f))}" alt=""></button>`).join('')}</div>` : ''}</div>
   <div>
     <div class="crumbs"><a href="${back}">${esc(catName[p.cat] || p.cat)}</a></div>
@@ -179,9 +185,9 @@ function prices() {
     document.getElementById('jump').innerHTML = G.map(g => `<a href="#${esc(g.id)}">${esc(g.titulo)}</a>`).join('');
     document.getElementById('pl').innerHTML = G.map(g => `<h2 id="${esc(g.id)}">${esc(g.titulo)}</h2>
       <table class="pl"><thead><tr><th>Producto</th><th>${esc(g.col1 || 'Precio')}</th>${g.col2 ? `<th>${esc(g.col2)}</th>` : ''}</tr></thead><tbody>
-      ${(g.items || []).map(it => `<tr><td><a href="${wa(it.nombre)}" target="_blank" rel="noopener">${esc(it.nombre)}</a></td><td>${na(it.precio1)}</td>${g.col2 ? `<td>${na(it.precio2)}</td>` : ''}</tr>`).join('')}
+      ${(g.items || []).filter(it => it && (it.nombre || it.precio1 || it.precio2)).map(it => `<tr><td><a href="${wa(it.nombre)}" target="_blank" rel="noopener">${esc(it.nombre)}</a></td><td>${na(it.precio1)}</td>${g.col2 ? `<td>${na(it.precio2)}</td>` : ''}</tr>`).join('')}
       </tbody></table>`).join('');
-    if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   });
 }
 }
