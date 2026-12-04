@@ -111,7 +111,7 @@ document.addEventListener("error", (e) => { const im = e.target; if (im.tagName 
 
     cuerpo.append(
       ...campo("Nombre", p.nombre, (v) => { p.nombre = v; sumNom.textContent = v; A(); }),
-      ...campo("Precio (ej: $90 · con aroma $110, o Consultanos por WhatsApp)", p.precio, (v) => { p.precio = v; sumPre.textContent = v; A(); }),
+      ...campo("Precio (ej: $90 · con aroma $110, o Consultanos por WhatsApp)", p.precio, (v) => { p.precio = v; sumEst(); A(); }),
       ...campo("Descripción corta", p.texto, (v) => { p.texto = v; A(); }, "textarea"),
     );
     const idSel = uid();
@@ -119,6 +119,12 @@ document.addEventListener("error", (e) => { const im = e.target; if (im.tagName 
     cuerpo.append(el("label", { for: idSel }, "Sección"), sel);
     cuerpo.append(...campo("Etiqueta de promo (opcional, ej: Pack x10)", p.promo, (v) => { p.promo = v || undefined; A(); }));
     cuerpo.append(check("Lo más pedido (aparece destacado)", p.mas, (v) => { p.mas = v; A(); }));
+    const idEst = uid();
+    const est = el("select", { id: idEst, onchange: () => { p.estado = est.value || undefined; sumEst(); A(); } },
+      [["", "Disponible"], ["encargo", "Por encargo (se hace al pedir)"], ["agotado", "Agotado por ahora"]].map(([v, t]) => el("option", { value: v, selected: (p.estado || "") === v }, t)));
+    const sumEst = () => { sumPre.textContent = (p.precio || "") + (p.estado === "agotado" ? " · Agotado" : p.estado === "encargo" ? " · Por encargo" : ""); };
+    sumEst();
+    cuerpo.append(el("label", { for: idEst }, "Disponibilidad"), est);
 
     cuerpo.append(el("label", {}, "Eventos"));
     p.eventos = p.eventos || [];

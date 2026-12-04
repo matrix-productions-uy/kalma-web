@@ -99,6 +99,7 @@ const anotar = (regs) => contador("/log", { regs, clave: claveActual });
 // Compara lo que había con lo que se guarda y lo describe en palabras: «Precio · Ositos con corazón · $90 → $100».
 const corto = (x) => { const t = Array.isArray(x) ? x.join(", ") : x == null ? "" : typeof x === "object" ? JSON.stringify(x) : String(x); return t.length > 70 ? t.slice(0, 67) + "…" : t || "(vacío)"; };
 const igual = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const DISP = (e) => ({ agotado: "Agotado", encargo: "Por encargo" }[e] || "Disponible");
 function cambios(archivo, antes, despues) {
   const out = [], C = (tipo, objeto, detalle) => out.push({ tipo, objeto, detalle });
   if (!esObj(antes)) return [{ tipo: "Guardado", objeto: archivo }];
@@ -107,10 +108,10 @@ function cambios(archivo, antes, despues) {
     const B = new Map((despues.productos || []).map((p) => [p.id, p]));
     for (const [id, p] of B) if (!A.has(id)) C("Producto nuevo", p.nombre);
     for (const [id, p] of A) if (!B.has(id)) C("Producto borrado", p.nombre);
-    const campos = [["nombre", "Nombre"], ["precio", "Precio del producto"], ["texto", "Descripción"], ["cat", "Sección del producto"], ["promo", "Promo"], ["mas", "Lo más pedido"], ["eventos", "Eventos"], ["op", "Opciones del pedido"]];
+    const campos = [["nombre", "Nombre"], ["precio", "Precio del producto"], ["texto", "Descripción"], ["cat", "Sección del producto"], ["promo", "Promo"], ["mas", "Lo más pedido"], ["estado", "Disponibilidad"], ["eventos", "Eventos"], ["op", "Opciones del pedido"]];
     for (const [id, b] of B) {
       const a = A.get(id); if (!a) continue;
-      for (const [k, t] of campos) if (!igual(a[k], b[k])) C(t, b.nombre, k === "op" ? "cambiaron" : corto(a[k]) + " → " + corto(b[k]));
+      for (const [k, t] of campos) if (!igual(a[k], b[k])) C(t, b.nombre, k === "op" ? "cambiaron" : k === "estado" ? DISP(a[k]) + " → " + DISP(b[k]) : corto(a[k]) + " → " + corto(b[k]));
       const fa = a.fotos || [], fb = b.fotos || [];
       if (!igual(fa, fb)) C("Fotos del producto", b.nombre, fa.length === fb.length ? "cambió el orden o una foto" : fa.length + " → " + fb.length + " fotos");
     }
@@ -160,7 +161,7 @@ function revisar(archivo, d) {
       if (ids.has(p.id)) return "Hay dos productos con el mismo código: " + p.id;
       ids.add(p.id);
       if (!CATS.includes(p.cat)) return "El producto «" + p.nombre + "» no tiene una categoría válida";
-      if (!listaTxt(p.fotos) || !listaTxt(p.eventos) || !esTxt(p.precio) || !esTxt(p.texto) || !esTxt(p.promo)) return "Hay datos raros en «" + p.nombre + "»";
+      if (!listaTxt(p.fotos) || !listaTxt(p.eventos) || !esTxt(p.precio) || !esTxt(p.texto) || !esTxt(p.promo) || ![undefined, null, "", "encargo", "agotado"].includes(p.estado)) return "Hay datos raros en «" + p.nombre + "»";
       if (p.op != null && !esObj(p.op)) return "Hay datos raros en «" + p.nombre + "»";
     }
   } else if (archivo === "precios.json") {

@@ -38,9 +38,12 @@ document.getElementById('close').addEventListener('click', () => setMenu(false))
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 for (const a of document.querySelectorAll('[data-wa]')) { a.href = waUrl(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; }
 
+// disponibilidad que marcan desde el panel: "agotado" o "encargo" (vacío = disponible)
+const EST = { agotado: ['Agotado por ahora', 'off'], encargo: ['Por encargo', 'soft'] };
+const estTag = (p, c = '') => EST[p.estado] ? `<span class="tag ${EST[p.estado][1]}${c}">${EST[p.estado][0]}</span>` : '';
 // product card: price only for promos and packs, the rest shows it inside
 const card = p => `<a class="card" href="producto.html?p=${encodeURIComponent(p.id)}">
-  <div class="im"><img ${imgAttr((p.fotos || [])[0], 's')} alt="${esc(p.nombre)}" loading="lazy">${p.promo ? `<span class="tag">${esc(p.promo)}</span>` : p.mas ? '<span class="tag soft">Lo más pedido</span>' : ''}</div>
+  <div class="im"><img ${imgAttr((p.fotos || [])[0], 's')} alt="${esc(p.nombre)}" loading="lazy">${p.promo ? `<span class="tag">${esc(p.promo)}</span>` : p.mas ? '<span class="tag soft">Lo más pedido</span>' : ''}${estTag(p, ' est')}</div>
   <div class="tx"><h3>${esc(p.nombre)}</h3>${p.promo ? `<div class="pr">${esc(p.precio)}</div>` : '<div class="more">Ver precio y opciones →</div>'}</div></a>`;
 const grid = (el, list) => { el.innerHTML = list.length ? list.map(card).join('') : '<p class="empty">No encontramos productos. Escribinos y lo vemos juntas ✨</p>'; };
 
@@ -62,6 +65,8 @@ function foto(p, t) {
   if (/^img\/p\/k_/.test(m[2])) return m[1] ? 'https://cdn.jsdelivr.net/gh/' + REPO + '@' + m[1] + '/' + m[2] + chica + '.' + m[3] : orig;
   return VAR.includes('VAR_SHA') ? orig : VAR + m[2] + chica + '.webp';
 }
+// el video original del inicio tiene una versión liviana (229 KB en vez de 740 KB); los que suba el panel se usan tal cual
+const vid = p => /^\/?video\/kalma-promo\.mp4$/.test(p || '') ? 'https://cdn.jsdelivr.net/gh/' + REPO + '@9e5556c360987d9681045a35f21535b8ca136f75/video/kalma-promo-liviano.mp4' : med(p);
 const imgAttr = (p, t) => { const s = foto(p, t), o = med(p); return `src="${esc(s)}"` + (s !== o ? ` data-o="${esc(o)}"` : ''); };
 document.addEventListener('error', e => { const im = e.target; if (im.tagName === 'IMG' && im.dataset.o && im.src !== im.dataset.o) im.src = im.dataset.o; }, true);
 // fotos de respaldo del inicio (antes estaban en extra.json; ahora van acá para ahorrar un pedido a Netlify)
@@ -93,7 +98,7 @@ function applyPage(G) {
       if (sec) { main.append(sec); sec.hidden = s.visible === false; }
     }
     const v = document.getElementById('promo');
-    if (v && ini.video && ini.video.src && v.src !== med(ini.video.src)) { v.poster = med(ini.video.poster || ''); v.src = med(ini.video.src); }
+    if (v && ini.video && ini.video.src && v.src !== vid(ini.video.src)) { v.poster = med(ini.video.poster || ''); v.src = vid(ini.video.src); }
   }
 }
 const pageData = datos('pagina.json').catch(() => ({}));
@@ -165,10 +170,11 @@ function product(P) {
     ${p.fotos.length > 1 ? `<div class="thumbs" id="th">${p.fotos.map((f, k) => `<button type="button" aria-label="Foto ${k + 1}" aria-current="${!k}" data-g="${esc(foto(f, 'g'))}" data-o="${esc(med(f))}"><img ${imgAttr(f, 's')} alt="" loading="lazy"></button>`).join('')}</div>` : ''}</div>
   <div>
     <div class="crumbs"><a href="${back}">${esc(catName[p.cat] || p.cat)}</a></div>
-    ${p.promo ? `<span class="tag">${esc(p.promo)}</span> ` : ''}${p.mas ? '<span class="tag soft">Lo más pedido</span>' : ''}
+    ${p.promo ? `<span class="tag">${esc(p.promo)}</span> ` : ''}${p.mas ? '<span class="tag soft">Lo más pedido</span>' : ''} ${estTag(p)}
     <h1 style="margin-top:8px">${esc(p.nombre)}</h1>
     <div class="price${/consult/i.test(p.precio) ? ' ask' : ''}">${esc(p.precio)}</div>
     <p>${esc(p.texto)}</p>
+    ${p.estado === 'agotado' ? '<p class="aviso">Ahora no tenemos stock de este producto. Escribinos y te avisamos cuando vuelva, o te proponemos algo parecido.</p>' : p.estado === 'encargo' ? '<p class="aviso">Lo hacemos cuando lo pedís. Consultanos el tiempo de entrega.</p>' : ''}
     <form class="form" id="f">
       <div class="hand" style="font-size:22px">Armá tu pedido</div>
       ${o.colores ? '<label>Color <span class="hint">El que quieras</span><input id="color" placeholder="Ej: rosa pastel"></label>' : ''}${sel('aroma', 'Aroma', o.aromas)}${o.aromas ? '<span class="hint">¿Otro aroma? Consultanos.</span>' : ''}
@@ -176,11 +182,11 @@ function product(P) {
       ${o.tarjeta ? '<label>Texto de la tarjeta <span class="hint">Nombre, fecha o el mensaje que quieras</span><textarea id="tarj" placeholder="Ej: Mi bautismo · Sofi · 12/12"></textarea></label>' : ''}
       <label>Algo más que quieras contarnos <span class="hint">Opcional</span><input id="nota" placeholder="Ej: es para un baby shower el 20 de diciembre"></label>
       <div class="preview" id="prev"></div>
-      <button class="btn" type="submit">${WA_ICON}Enviar pedido por WhatsApp</button>
+      <button class="btn" type="submit">${WA_ICON}${p.estado === 'agotado' ? 'Consultar por WhatsApp' : 'Enviar pedido por WhatsApp'}</button>
     </form>
   </div>`;
   const $ = s => document.getElementById(s);
-  const msg = () => ['¡Hola Kalma! ✨ Quiero pedir:', '• ' + p.nombre,
+  const msg = () => [p.estado === 'agotado' ? '¡Hola Kalma! ✨ Vi que está agotado, ¿cuándo vuelve a haber?' : '¡Hola Kalma! ✨ Quiero pedir:', '• ' + p.nombre + (p.estado === 'encargo' ? ' (por encargo)' : ''),
     $('color') && $('color').value.trim() && '• Color: ' + $('color').value.trim(), $('aroma') && '• Aroma: ' + $('aroma').value,
     '• Cantidad: ' + ($('cant').value || 1) + ' (' + (o.cantidad || 'unidades').toLowerCase() + ')',
     $('tarj') && $('tarj').value.trim() && '• Tarjeta: ' + $('tarj').value.trim(),
@@ -191,6 +197,14 @@ function product(P) {
   const th = $('th');
   if (th) th.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const big = $('big'); big.dataset.o = b.dataset.o; big.src = b.dataset.g; [...th.children].forEach(x => x.setAttribute('aria-current', x === b)); });
   grid($('rel'), P.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 4));
+  // datos del producto para Google (nombre, fotos, precio si es un número claro, disponibilidad)
+  const num = /^\$\s?(\d+(?:[.,]\d+)?)\b/.exec(String(p.precio || '').trim());
+  const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.nombre, description: p.texto || undefined,
+    image: (p.fotos || []).slice(0, 4).map(f => foto(f, 'g')), category: catName[p.cat] || p.cat,
+    brand: { '@type': 'Brand', name: 'Kalma Artesanías' }, url: location.origin + location.pathname + '?p=' + encodeURIComponent(p.id) };
+  if (num) ld.offers = { '@type': 'Offer', priceCurrency: 'UYU', price: num[1].replace(',', '.'), url: ld.url,
+    availability: 'https://schema.org/' + (p.estado === 'agotado' ? 'OutOfStock' : p.estado === 'encargo' ? 'PreOrder' : 'InStock') };
+  const sc = document.createElement('script'); sc.type = 'application/ld+json'; sc.textContent = JSON.stringify(ld).replace(/</g, '\\u003c'); document.head.append(sc);
 }
 
 function prices() {
