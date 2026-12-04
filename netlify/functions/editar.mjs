@@ -95,6 +95,15 @@ async function contador(ruta, datos) {
 }
 let claveActual = null; // la contraseña ya verificada de este pedido (para que el contador la confirme)
 const anotar = (regs) => contador("/log", { regs, clave: claveActual });
+// Bloqueo por fuerza bruta (lo lleva el contador por IP, así aguanta aunque limpien el caché).
+const puerta = (ip) => contador("/puerta", { ip });        // ¿esta IP está bloqueada?
+const fallo = (ip) => contador("/fallo", { ip });          // anota un intento fallido (puede bloquear)
+const limpiarBloqueo = (ip) => contador("/limpiar", { ip, clave: claveActual }); // login correcto: perdona la IP
+function esperaTexto(seg) {
+  if (seg >= 3600) { const h = Math.ceil(seg / 3600); return h + (h === 1 ? " hora" : " horas"); }
+  if (seg >= 60) { const m = Math.ceil(seg / 60); return m + (m === 1 ? " minuto" : " minutos"); }
+  return seg + (seg === 1 ? " segundo" : " segundos");
+}
 
 // Compara lo que había con lo que se guarda y lo describe en palabras: «Precio · Ositos con corazón · $90 → $100».
 const corto = (x) => { const t = Array.isArray(x) ? x.join(", ") : x == null ? "" : typeof x === "object" ? JSON.stringify(x) : String(x); return t.length > 70 ? t.slice(0, 67) + "…" : t || "(vacío)"; };
@@ -179,18 +188,25 @@ function revisar(archivo, d) {
   return null;
 }
 
-export default async (req) => {
+export default async (req, ctx) => {
   if (req.method !== "POST") return json({ error: "Método no permitido" }, 405);
   let b;
   try { b = await req.json(); } catch { return json({ error: "Pedido inválido" }, 400); }
   if (!esObj(b)) return json({ error: "Pedido inválido" }, 400);
   claveActual = null;
+  const ip = (ctx && ctx.ip) || req.headers.get("x-nf-client-connection-ip") || (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "";
+
+  // Si esta IP hizo demasiados intentos fallidos, no se la deja probar hasta que pase la espera.
+  const g = await puerta(ip);
+  if (g && g.bloqueado) return json({ error: "Demasiados intentos fallidos. Esperá " + esperaTexto(g.espera) + " antes de volver a probar." }, 429);
 
   if (!claveOk(b.clave)) {
-    await Promise.all([anotar([{ tipo: "fallo" }]), new Promise((r) => setTimeout(r, 1200))]); // frena intentos al azar
-    return json({ error: "Contraseña incorrecta" }, 401);
+    const [, f] = await Promise.all([anotar([{ tipo: "fallo" }]), fallo(ip), new Promise((r) => setTimeout(r, 1200))]); // frena intentos al azar
+    const extra = f && f.bloqueado ? " Demasiados intentos: esperá " + esperaTexto(f.espera) + "." : f && f.faltan > 0 && f.faltan <= 3 ? " Te quedan " + f.faltan + " intento(s) antes de que se bloquee por un rato." : "";
+    return json({ error: "Contraseña incorrecta." + extra }, f && f.bloqueado ? 429 : 401);
   }
   claveActual = b.clave;
+  if (ip) limpiarBloqueo(ip); // login correcto: borra los fallos acumulados de esta IP
   if (!process.env.GITHUB_TOKEN) return json({ error: "Falta configurar el permiso de GitHub en Netlify" }, 500);
 
   try {

@@ -65,6 +65,45 @@ async function visita(req, env) {
   return new Response(null, { status: 204, headers: h });
 }
 
+// ---------- Bloqueo por intentos fallidos (anti fuerza bruta) ----------
+// Guarda, por IP, cuántos intentos fallidos seguidos hubo y hasta cuándo queda bloqueada.
+// A partir de 10 fallos, espera de 10 s que se duplica cada vez (20, 40, 80…, tope 24 h).
+// Se guarda una huella de la IP (no la IP en claro), así el bloqueo aguanta aunque limpien el caché.
+const LIMITE = 10;          // intentos fallidos antes del primer bloqueo
+const ESPERA0 = 10_000;     // primera espera (ms)
+const TOPE = 24 * 3600_000; // espera máxima (ms)
+const OLVIDO = 24 * 3600_000; // si no hubo fallos en este tiempo, se perdona y vuelve a cero
+async function ipHash(ip) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kalma-ip:" + ip));
+  return [...new Uint8Array(b)].slice(0, 16).map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+const esperaDe = (fallos) => Math.min(ESPERA0 * 2 ** (fallos - LIMITE), TOPE);
+async function estadoIp(d, env) {
+  const ip = txt(d.ip, 100);
+  if (!ip) return json({ bloqueado: false, espera: 0 });
+  const h = await ipHash(ip), ahora = Date.now();
+  const r = await env.DB.prepare("SELECT fallos, hasta, visto FROM bloqueos WHERE ip=?").bind(h).first();
+  if (!r || ahora - r.visto > OLVIDO) return json({ bloqueado: false, espera: 0, fallos: 0 });
+  const espera = r.hasta > ahora ? Math.ceil((r.hasta - ahora) / 1000) : 0;
+  return json({ bloqueado: espera > 0, espera, fallos: r.fallos });
+}
+async function anotarFallo(d, env) {
+  const ip = txt(d.ip, 100);
+  if (!ip) return json({ bloqueado: false, espera: 0 });
+  const h = await ipHash(ip), ahora = Date.now();
+  const r = await env.DB.prepare("SELECT fallos, visto FROM bloqueos WHERE ip=?").bind(h).first();
+  const fallos = (r && ahora - r.visto <= OLVIDO ? r.fallos : 0) + 1;
+  const hasta = fallos >= LIMITE ? ahora + esperaDe(fallos) : 0;
+  await env.DB.prepare("INSERT INTO bloqueos (ip, fallos, hasta, visto) VALUES (?,?,?,?) ON CONFLICT(ip) DO UPDATE SET fallos=excluded.fallos, hasta=excluded.hasta, visto=excluded.visto")
+    .bind(h, fallos, hasta, ahora).run();
+  return json({ bloqueado: hasta > ahora, espera: hasta > ahora ? Math.ceil((hasta - ahora) / 1000) : 0, fallos, faltan: Math.max(0, LIMITE - fallos) });
+}
+async function limpiarIp(d, env) {
+  const ip = txt(d.ip, 100);
+  if (ip) await env.DB.prepare("DELETE FROM bloqueos WHERE ip=?").bind(await ipHash(ip)).run();
+  return json({ ok: true });
+}
+
 async function anotar(d, env) {
   const regs = Array.isArray(d.regs) ? d.regs.slice(0, 100) : [];
   const ts = Date.now(), dd = dia(ts);
@@ -111,6 +150,7 @@ const TABLAS = [
   "CREATE INDEX IF NOT EXISTS eventos_ts ON eventos(ts)",
   "CREATE TABLE IF NOT EXISTS actividad ( id INTEGER PRIMARY KEY, ts INTEGER NOT NULL, dia TEXT NOT NULL, tipo TEXT NOT NULL, objeto TEXT, detalle TEXT )",
   "CREATE INDEX IF NOT EXISTS actividad_ts ON actividad(ts)",
+  "CREATE TABLE IF NOT EXISTS bloqueos ( ip TEXT PRIMARY KEY, fallos INTEGER NOT NULL DEFAULT 0, hasta INTEGER NOT NULL DEFAULT 0, visto INTEGER NOT NULL )",
 ];
 let listo = null;
 const preparar = (env) => (listo ||= env.DB.batch(TABLAS.map((t) => env.DB.prepare(t))).catch((e) => { listo = null; throw e; }));
@@ -145,10 +185,14 @@ export default {
       await preparar(env);
       if (pathname === "/v") return await visita(req, env);
       const d = await req.json().catch(() => ({}));
+      // el panel pregunta si una IP está bloqueada y anota los fallos sin contraseña (no se puede dar el OK sin ella)
+      if (pathname === "/puerta") return await estadoIp(d, env);
+      if (pathname === "/fallo") return await anotarFallo(d, env);
       // un intento con contraseña equivocada se puede anotar sin contraseña (solo eso)
       const soloFallo = pathname === "/log" && Array.isArray(d.regs) && d.regs.length === 1 && d.regs[0] && d.regs[0].tipo === "fallo";
       if (!soloFallo && !(await claveOk(d.clave))) return json({ error: "No autorizado" }, 401);
       if (pathname === "/log") return await anotar(d, env);
+      if (pathname === "/limpiar") return await limpiarIp(d, env); // borra el bloqueo de una IP (requiere contraseña)
       if (pathname === "/stats") return await estadisticas(d, env);
       return json({ error: "No existe" }, 404);
     } catch (e) {

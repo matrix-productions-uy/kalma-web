@@ -36,3 +36,9 @@ CREATE TABLE IF NOT EXISTS actividad (
   detalle TEXT
 );
 CREATE INDEX IF NOT EXISTS actividad_ts ON actividad(ts);
+CREATE TABLE IF NOT EXISTS bloqueos (
+  ip TEXT PRIMARY KEY,          -- huella de la IP (SHA-256, no la IP en claro)
+  fallos INTEGER NOT NULL DEFAULT 0,  -- intentos fallidos seguidos
+  hasta INTEGER NOT NULL DEFAULT 0,   -- bloqueada hasta esta hora (ms); 0 = sin bloqueo
+  visto INTEGER NOT NULL        -- último fallo (ms); tras 24 h sin fallos se perdona
+);
