@@ -1,0 +1,122 @@
+// Contador de visitas de Kalma (Cloudflare Worker + base D1). Gratis y fuera de Netlify,
+// así contar visitas no gasta créditos.
+//   POST /v      la web manda lo que pasó en una página (anónimo: sin nombres, IP ni cookies)
+//   POST /log    el panel /editar anota entradas y cambios        (pide la clave CLAVE)
+//   POST /stats  el panel pide las estadísticas                     (pide la clave CLAVE)
+// La clave CLAVE se guarda como "secret" en Cloudflare y como STATS_KEY en Netlify.
+
+const ORIGEN_OK = /^https:\/\/([a-z0-9-]+--)?kalma-artesanias\.netlify\.app$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+const BOT = /bot|crawl|spider|slurp|headless|lighthouse|pingdom|monitor/i;
+const DIA = 24 * 3600 * 1000;
+const dia = (ts) => new Date(ts - 3 * 3600 * 1000).toISOString().slice(0, 10); // Uruguay: UTC-3 todo el año
+
+const txt = (x, max = 60) => (typeof x === "string" ? x.slice(0, max) : "");
+const num = (x, max) => (Number.isFinite(x) ? Math.max(0, Math.min(Math.round(x), max)) : 0);
+
+function cors(origen) {
+  return ORIGEN_OK.test(origen || "") ? { "access-control-allow-origin": origen, vary: "origin" } : {};
+}
+const json = (data, status = 200, extra = {}) =>
+  new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...extra } });
+
+function origenDe(ref, utm) {
+  const u = (utm || "").toLowerCase();
+  const r = (ref || "").toLowerCase();
+  if (/instagram/.test(u + r)) return "Instagram";
+  if (/facebook|fb\./.test(u + r)) return "Facebook";
+  if (/whatsapp|wa\.me/.test(u + r)) return "WhatsApp";
+  if (/google\./.test(r)) return "Google";
+  if (/bing\.|duckduckgo|yahoo\./.test(r)) return "Otros buscadores";
+  if (!r) return "Directo o WhatsApp";
+  return "Otras páginas";
+}
+
+async function visita(req, env) {
+  const origen = req.headers.get("origin");
+  const h = cors(origen);
+  if (!h["access-control-allow-origin"]) return new Response(null, { status: 403 });
+  if (BOT.test(req.headers.get("user-agent") || "")) return new Response(null, { status: 204, headers: h });
+  const cuerpo = await req.text();
+  if (cuerpo.length > 8000) return new Response(null, { status: 413, headers: h });
+  let d;
+  try { d = JSON.parse(cuerpo); } catch { return new Response(null, { status: 400, headers: h }); }
+  if (!d || typeof d !== "object" || d.prueba || d.admin) return new Response(null, { status: 204, headers: h });
+
+  const ts = Date.now(), dd = dia(ts);
+  const vista = txt(d.vista, 20), sesion = txt(d.s, 20), visitante = txt(d.v, 20);
+  if (!vista || !sesion || !visitante) return new Response(null, { status: 400, headers: h });
+  const n = num(d.n, 1000), pagina = txt(d.p, 40) || "?", producto = txt(d.pr, 60) || null;
+  const secs = {};
+  if (d.secs && typeof d.secs === "object") {
+    for (const [k, v] of Object.entries(d.secs).slice(0, 20)) { const ms = num(v, 2 * 3600 * 1000); if (ms) secs[txt(k, 30)] = ms; }
+  }
+  const st = [env.DB.prepare(
+    "INSERT INTO vistas (ts,dia,vista,n,visitante,sesion,pagina,producto,origen,disp,ms,scroll,secciones) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)"
+  ).bind(ts, dd, vista, n, visitante, sesion, pagina, producto,
+    n === 0 && d.nueva ? origenDe(txt(d.ref, 200), txt(d.utm, 60)) : null,
+    d.cel ? "Celular" : "Computadora", num(d.ms, 2 * 3600 * 1000), num(d.scroll, 100),
+    Object.keys(secs).length ? JSON.stringify(secs) : null)];
+  for (const e of (Array.isArray(d.ev) ? d.ev : []).slice(0, 30)) {
+    if (!Array.isArray(e) || !txt(e[0], 30)) continue;
+    st.push(env.DB.prepare("INSERT INTO eventos (ts,dia,sesion,pagina,producto,tipo,detalle) VALUES (?,?,?,?,?,?,?)")
+      .bind(ts, dd, sesion, pagina, producto, txt(e[0], 30), txt(e[1], 100) || null));
+  }
+  await env.DB.batch(st);
+  return new Response(null, { status: 204, headers: h });
+}
+
+async function anotar(d, env) {
+  const regs = Array.isArray(d.regs) ? d.regs.slice(0, 100) : [];
+  const ts = Date.now(), dd = dia(ts);
+  if (!regs.length) return json({ ok: true });
+  await env.DB.batch(regs.map((r) => env.DB.prepare("INSERT INTO actividad (ts,dia,tipo,objeto,detalle) VALUES (?,?,?,?,?)")
+    .bind(ts, dd, txt(r.tipo, 40) || "?", txt(r.objeto, 120) || null, txt(r.detalle, 300) || null)));
+  return json({ ok: true });
+}
+
+async function estadisticas(d, env) {
+  const dias = [1, 7, 30, 90, 365].includes(d.dias) ? d.dias : 0;
+  // "hoy" = desde la medianoche de Uruguay; si no, los últimos N días
+  const hoy0 = Date.parse(dia(Date.now()) + "T03:00:00Z");
+  const desde = dias === 1 ? hoy0 : dias ? Date.now() - dias * DIA : 0;
+  const q = (sql, ...b) => env.DB.prepare(sql).bind(desde, ...b);
+  const [res, porDia, paginas, productos, secciones, origen, disp, eventos, busquedas, scroll, act, actTipo, actObj, ultimos] = await env.DB.batch([
+    q(`SELECT COUNT(DISTINCT sesion) visitas, COUNT(DISTINCT visitante) personas, SUM(n=0) vistas, SUM(ms) ms FROM vistas WHERE ts>=?`),
+    q(`SELECT dia, COUNT(DISTINCT sesion) visitas, COUNT(DISTINCT visitante) personas FROM vistas WHERE ts>=? GROUP BY dia ORDER BY dia DESC LIMIT 60`),
+    q(`SELECT pagina, SUM(n=0) vistas, SUM(ms) ms FROM vistas WHERE ts>=? GROUP BY pagina ORDER BY vistas DESC`),
+    q(`SELECT producto, SUM(n=0) vistas, SUM(ms) ms FROM vistas WHERE ts>=? AND producto IS NOT NULL GROUP BY producto ORDER BY vistas DESC LIMIT 50`),
+    q(`SELECT vistas.pagina pagina, j.key seccion, COUNT(DISTINCT vistas.vista) vistas, SUM(j.value) ms FROM vistas, json_each(vistas.secciones) j WHERE ts>=? GROUP BY 1,2 ORDER BY 1, ms DESC`),
+    q(`SELECT origen, COUNT(*) visitas FROM vistas WHERE ts>=? AND origen IS NOT NULL GROUP BY origen ORDER BY visitas DESC`),
+    q(`SELECT disp, COUNT(DISTINCT sesion) visitas FROM vistas WHERE ts>=? GROUP BY disp ORDER BY visitas DESC`),
+    q(`SELECT tipo, COALESCE(producto, pagina) donde, COUNT(*) veces FROM eventos WHERE ts>=? AND tipo<>'busqueda' GROUP BY 1,2 ORDER BY veces DESC LIMIT 40`),
+    q(`SELECT lower(detalle) texto, COUNT(*) veces FROM eventos WHERE ts>=? AND tipo='busqueda' GROUP BY 1 ORDER BY veces DESC LIMIT 20`),
+    q(`SELECT pagina, ROUND(AVG(m)) scroll FROM (SELECT pagina, MAX(scroll) m FROM vistas WHERE ts>=? GROUP BY vista) GROUP BY pagina`),
+    q(`SELECT tipo, COUNT(*) veces FROM actividad WHERE ts>=? AND tipo IN ('entrada','fallo','guardado','foto','video') GROUP BY tipo`),
+    q(`SELECT tipo, COUNT(*) veces FROM actividad WHERE ts>=? AND tipo NOT IN ('entrada','fallo','guardado','foto','video') GROUP BY tipo ORDER BY veces DESC`),
+    q(`SELECT objeto, COUNT(*) veces FROM actividad WHERE ts>=? AND objeto IS NOT NULL AND tipo NOT IN ('entrada','fallo','guardado') GROUP BY objeto ORDER BY veces DESC LIMIT 20`),
+    q(`SELECT ts, tipo, objeto, detalle FROM actividad WHERE ts>=? AND tipo NOT IN ('entrada','fallo') ORDER BY ts DESC LIMIT 60`),
+  ]);
+  return json({
+    dias, desde, resumen: res.results[0], porDia: porDia.results, paginas: paginas.results, productos: productos.results,
+    secciones: secciones.results, origen: origen.results, disp: disp.results, eventos: eventos.results, busquedas: busquedas.results,
+    scroll: scroll.results, panel: { totales: act.results, porTipo: actTipo.results, masCambiado: actObj.results, ultimos: ultimos.results },
+  });
+}
+
+export default {
+  async fetch(req, env) {
+    const { pathname } = new URL(req.url);
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors(req.headers.get("origin")), "access-control-allow-methods": "POST", "access-control-max-age": "86400" } });
+    if (req.method !== "POST") return new Response("Kalma", { status: 200 });
+    try {
+      if (pathname === "/v") return await visita(req, env);
+      if (!env.CLAVE || req.headers.get("x-clave") !== env.CLAVE) return json({ error: "No autorizado" }, 401);
+      const d = await req.json().catch(() => ({}));
+      if (pathname === "/log") return await anotar(d, env);
+      if (pathname === "/stats") return await estadisticas(d, env);
+      return json({ error: "No existe" }, 404);
+    } catch (e) {
+      return json({ error: "Error del contador: " + e.message }, 500, cors(req.headers.get("origin")));
+    }
+  },
+};

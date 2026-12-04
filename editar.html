@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2232%22 fill=%22%235f6f50%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-family=%22Georgia,serif%22 font-size=%2236%22 fill=%22%23f9f6ef%22 text-anchor=%22middle%22%3EK%3C/text%3E%3C/svg%3E">
 <title>Editar la web · Kalma Artesanías</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
@@ -55,6 +56,14 @@ summary b{font-weight:600}summary small{display:block;color:var(--soft)}
 .carr{display:flex;gap:10px;align-items:center;margin:8px 0}.carr img{width:64px;height:64px;object-fit:cover;border-radius:8px}.carr input{flex:1}
 video.prev{width:100%;max-width:280px;border-radius:10px;margin-top:6px;background:#000}
 h3.grp{margin:18px 0 6px;font-size:18px;color:var(--sage)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.nums div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.nums b{display:block;font:600 26px Raleway,sans-serif;color:var(--sage)}.nums small{color:var(--soft)}
+.barras{width:100%;border-collapse:collapse;font-size:15px}
+.barras td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+.barras td.n{text-align:right;white-space:nowrap;color:var(--soft);width:1%}
+.barras .b{height:8px;border-radius:4px;background:var(--sage);opacity:.75;min-width:2px}
+.card h2{font-size:20px;color:var(--sage);margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -79,6 +88,7 @@ h3.grp{margin:18px 0 6px;font-size:18px;color:var(--sage)}
       <button id="tProd" aria-pressed="true">Productos</button>
       <button id="tPrec" aria-pressed="false">Precios</button>
       <button id="tPag" aria-pressed="false">Página</button>
+      <button id="tEst" aria-pressed="false">Estadísticas</button>
     </div>
   </div></header>
 
@@ -95,6 +105,12 @@ h3.grp{margin:18px 0 6px;font-size:18px;color:var(--sage)}
     <section id="secPag" class="hidden">
       <p class="hint" style="color:#fff;margin-top:14px">Acá cambiás textos, fotos, el video y el orden del inicio. Los colores quedan como están. Al terminar, <b>Guardar cambios</b>.</p>
       <div id="pag"></div>
+    </section>
+    <section id="secEst" class="hidden">
+      <div class="tabs" id="periodo" style="margin-top:14px;flex-wrap:wrap">
+        <button data-d="1" aria-pressed="false">Hoy</button><button data-d="7" aria-pressed="true">7 días</button><button data-d="30" aria-pressed="false">30 días</button><button data-d="365" aria-pressed="false">Un año</button><button data-d="0" aria-pressed="false">Todo</button>
+      </div>
+      <div id="est"><p class="hint" style="color:#fff">Cargando…</p></div>
     </section>
     <div style="height:30px"></div>
   </main>

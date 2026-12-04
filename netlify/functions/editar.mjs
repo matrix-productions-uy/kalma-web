@@ -1,5 +1,6 @@
 // Panel /editar de Kalma: revisa la contraseña y guarda los cambios en GitHub.
 // Variables en Netlify: KALMA_PASSWORD (contraseña de las hermanas) y GITHUB_TOKEN (permiso de escritura en el repo).
+// Opcionales, para el contador: STATS_URL (dirección del contador en Cloudflare) y STATS_KEY (su clave).
 import { timingSafeEqual, createHash } from "node:crypto";
 
 const REPO = "matrix-productions-uy/kalma-web";
@@ -46,10 +47,100 @@ async function guardar(path, base64, mensaje, base) {
   const actual = await gh(path);
   // si otra persona guardó este archivo después de que lo abrimos, no lo pisamos
   if (base && actual && actual.sha !== base) throw new Choque("Otra persona guardó cambios en la web mientras editabas. Recargá la página para ver lo último (tus cambios de esta parte no se guardaron).");
-  return gh(path, {
+  const res = await gh(path, {
     method: "PUT",
     body: JSON.stringify({ message: mensaje, content: base64, branch: BRANCH, ...(actual ? { sha: actual.sha } : {}) }),
   });
+  if (res) res._antes = actual;
+  return res;
+}
+
+// Sube varios archivos en un solo commit (la foto grande y la chica quedan juntas, con el mismo enlace de jsDelivr).
+async function gitApi(path, body, method) {
+  const r = await fetch("https://api.github.com/repos/" + REPO + "/git/" + path, {
+    method: method || (body ? "POST" : "GET"),
+    headers: { authorization: "Bearer " + process.env.GITHUB_TOKEN, accept: "application/vnd.github+json", "user-agent": "kalma-panel", ...(body ? { "content-type": "application/json" } : {}) },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+  });
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 401) throw new Error("La llave de GitHub guardada en Netlify (GITHUB_TOKEN) no es válida o venció.");
+  if (!r.ok) throw Object.assign(new Error("GitHub " + r.status + ": " + (data.message || "")), { status: r.status });
+  return data;
+}
+async function subirVarios(archivos, mensaje) {
+  const blobs = await Promise.all(archivos.map((a) => gitApi("blobs", { content: a.base64, encoding: "base64" })));
+  for (let intento = 0; intento < 3; intento++) {
+    const ref = await gitApi("ref/heads/" + BRANCH);
+    const padre = await gitApi("commits/" + ref.object.sha);
+    const arbol = await gitApi("trees", { base_tree: padre.tree.sha, tree: archivos.map((a, i) => ({ path: a.ruta, mode: "100644", type: "blob", sha: blobs[i].sha })) });
+    const commit = await gitApi("commits", { message: mensaje, tree: arbol.sha, parents: [ref.object.sha] });
+    try { await gitApi("refs/heads/" + BRANCH, { sha: commit.sha, force: false }, "PATCH"); return commit.sha; }
+    catch (e) { if (e.status !== 422) throw e; } // alguien guardó justo al mismo tiempo: se reintenta
+  }
+  throw new Error("Otra persona guardó cambios al mismo tiempo. Probá subir la foto de nuevo.");
+}
+
+// ---------- Registro para las estadísticas del panel (contador en Cloudflare) ----------
+// Si el contador no está configurado o falla, el panel sigue funcionando igual.
+async function contador(ruta, datos) {
+  if (!process.env.STATS_URL || !process.env.STATS_KEY) return null;
+  try {
+    const r = await fetch(process.env.STATS_URL.replace(/\/$/, "") + ruta, {
+      method: "POST", signal: AbortSignal.timeout(ruta === "/stats" ? 8000 : 2000),
+      headers: { "content-type": "application/json", "x-clave": process.env.STATS_KEY }, body: JSON.stringify(datos),
+    });
+    return r.ok ? await r.json() : null;
+  } catch { return null; }
+}
+const anotar = (regs) => contador("/log", { regs });
+
+// Compara lo que había con lo que se guarda y lo describe en palabras: «Precio · Ositos con corazón · $90 → $100».
+const corto = (x) => { const t = Array.isArray(x) ? x.join(", ") : x == null ? "" : typeof x === "object" ? JSON.stringify(x) : String(x); return t.length > 70 ? t.slice(0, 67) + "…" : t || "(vacío)"; };
+const igual = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+function cambios(archivo, antes, despues) {
+  const out = [], C = (tipo, objeto, detalle) => out.push({ tipo, objeto, detalle });
+  if (!esObj(antes)) return [{ tipo: "Guardado", objeto: archivo }];
+  if (archivo === "productos.json") {
+    const A = new Map((antes.productos || []).map((p) => [p.id, p]));
+    const B = new Map((despues.productos || []).map((p) => [p.id, p]));
+    for (const [id, p] of B) if (!A.has(id)) C("Producto nuevo", p.nombre);
+    for (const [id, p] of A) if (!B.has(id)) C("Producto borrado", p.nombre);
+    const campos = [["nombre", "Nombre"], ["precio", "Precio del producto"], ["texto", "Descripción"], ["cat", "Sección del producto"], ["promo", "Promo"], ["mas", "Lo más pedido"], ["eventos", "Eventos"], ["op", "Opciones del pedido"]];
+    for (const [id, b] of B) {
+      const a = A.get(id); if (!a) continue;
+      for (const [k, t] of campos) if (!igual(a[k], b[k])) C(t, b.nombre, k === "op" ? "cambiaron" : corto(a[k]) + " → " + corto(b[k]));
+      const fa = a.fotos || [], fb = b.fotos || [];
+      if (!igual(fa, fb)) C("Fotos del producto", b.nombre, fa.length === fb.length ? "cambió el orden o una foto" : fa.length + " → " + fb.length + " fotos");
+    }
+    const ordenA = [...A.keys()].filter((id) => B.has(id)), ordenB = [...B.keys()].filter((id) => A.has(id));
+    if (!igual(ordenA, ordenB)) C("Orden de productos", null, null);
+  } else if (archivo === "precios.json") {
+    (despues.grupos || []).forEach((g, i) => {
+      const ga = (antes.grupos || [])[i];
+      if (!ga) { C("Lista de precios nueva", g.titulo); return; }
+      if (ga.titulo !== g.titulo) C("Título de lista de precios", g.titulo, corto(ga.titulo) + " → " + corto(g.titulo));
+      const A = new Map((ga.items || []).map((it) => [it.nombre, it])), B = new Map((g.items || []).map((it) => [it.nombre, it]));
+      for (const [nom, it] of B) {
+        const a = A.get(nom);
+        if (!a) C("Precio agregado", g.titulo + " · " + nom, [it.precio1, it.precio2].filter(Boolean).join(" / "));
+        else for (const k of ["precio1", "precio2"]) if ((a[k] || "") !== (it[k] || "")) C("Precio en la lista", g.titulo + " · " + nom, corto(a[k]) + " → " + corto(it[k]));
+      }
+      for (const nom of A.keys()) if (!B.has(nom)) C("Precio quitado", g.titulo + " · " + nom);
+    });
+  } else {
+    const A = new Map((antes.textos || []).map((t) => [t.id, t]));
+    for (const t of despues.textos || []) {
+      const a = A.get(t.id);
+      if (a && !igual(a.valor, t.valor)) C(t.tipo === "imagen" ? "Foto de la página" : "Texto", (t.pagina ? t.pagina + " · " : "") + (t.etiqueta || t.id), t.tipo === "imagen" ? null : corto(a.valor) + " → " + corto(t.valor));
+    }
+    const ia = antes.inicio || {}, ib = despues.inicio || {};
+    if (!igual((ia.carrusel || []).map((c) => c.foto), (ib.carrusel || []).map((c) => c.foto))) C("Carrusel", "Fotos del carrusel", (ia.carrusel || []).length + " → " + (ib.carrusel || []).length + " fotos");
+    else if (!igual(ia.carrusel, ib.carrusel)) C("Carrusel", "Textos del carrusel");
+    if (!igual(ia.pedidos, ib.pedidos)) C("Fotos de pedidos", null, (ia.pedidos || []).length + " → " + (ib.pedidos || []).length + " fotos");
+    if (!igual(ia.orden, ib.orden)) C("Orden del inicio", null, null);
+    if (!igual(ia.video, ib.video)) C("Video", null, null);
+  }
+  return out.length ? out : [{ tipo: "Guardado sin cambios", objeto: archivo }];
 }
 
 // Revisa que lo que llega del panel tenga la forma correcta, así un error no rompe la web.
@@ -92,7 +183,7 @@ export default async (req) => {
   if (!esObj(b)) return json({ error: "Pedido inválido" }, 400);
 
   if (!claveOk(b.clave)) {
-    await new Promise((r) => setTimeout(r, 1200)); // frena intentos al azar
+    await Promise.all([anotar([{ tipo: "fallo" }]), new Promise((r) => setTimeout(r, 1200))]); // frena intentos al azar
     return json({ error: "Contraseña incorrecta" }, 401);
   }
   if (!process.env.GITHUB_TOKEN) return json({ error: "Falta configurar el permiso de GitHub en Netlify" }, 500);
@@ -100,14 +191,22 @@ export default async (req) => {
   try {
     if (b.accion === "entrar") return json({ ok: true });
 
+    if (b.accion === "estadisticas") {
+      if (!process.env.STATS_URL) return json({ error: "El contador de visitas todavía no está configurado." }, 503);
+      const d = await contador("/stats", { dias: b.dias });
+      return d ? json(d) : json({ error: "No se pudo leer el contador de visitas. Probá de nuevo en un rato." }, 502);
+    }
+
     if (b.accion === "leer") {
       const out = { _sha: {} };
+      const entrada = anotar([{ tipo: "entrada" }]);
       for (const f of ARCHIVOS) {
         const d = await gh(f);
         if (!d) throw new Error("No se encontró " + f + " en GitHub.");
         out[f] = JSON.parse(Buffer.from(d.content, "base64").toString("utf8"));
         out._sha[f] = d.sha;
       }
+      await entrada;
       return json(out);
     }
 
@@ -118,17 +217,32 @@ export default async (req) => {
       if (malo) return json({ error: malo }, 400);
       const texto = JSON.stringify(datos, null, 1) + "\n";
       const res = await guardar(b.archivo, Buffer.from(texto, "utf8").toString("base64"), "Panel: cambios en " + b.archivo + " [skip netlify]", typeof b.base === "string" ? b.base : null);
+      let antes = null;
+      try { antes = JSON.parse(Buffer.from(res._antes?.content || "", "base64").toString("utf8")); } catch {}
+      await anotar([{ tipo: "guardado", objeto: b.archivo }, ...cambios(b.archivo, antes, datos).slice(0, 80)]);
       return json({ ok: true, sha: res?.content?.sha || null });
     }
 
     if (b.accion === "foto") {
-      const m = /^data:image\/(jpeg|png|webp);base64,(.+)$/.exec(b.imagen || "");
+      const re = /^data:image\/(jpeg|png|webp);base64,(.+)$/;
+      const m = re.exec(b.imagen || "");
       if (!m) return json({ error: "La foto tiene que ser JPG, PNG o WEBP" }, 400);
       if (m[2].length > 4_000_000) return json({ error: "La foto es muy pesada" }, 400);
       const ext = m[1] === "jpeg" ? "jpg" : m[1];
-      const nombre = "img/p/panel_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7) + "." + ext;
-      const res = await guardar(nombre, m[2], "Panel: foto nueva [skip netlify]");
-      return json({ ok: true, ruta: cdn(res, nombre) });
+      const donde = typeof b.donde === "string" ? b.donde.slice(0, 100) : null;
+      const mc = re.exec(b.chica || "");
+      let ruta;
+      if (mc && mc[1] === m[1] && mc[2].length < 1_500_000) {
+        // panel nuevo: foto grande + versión chica, en un solo commit (img/p/k_….ext y img/p/k_….s.ext)
+        const nombre = "img/p/k_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+        const sha = await subirVarios([{ ruta: nombre + "." + ext, base64: m[2] }, { ruta: nombre + ".s." + ext, base64: mc[2] }], "Panel: foto nueva [skip netlify]");
+        ruta = "https://cdn.jsdelivr.net/gh/" + REPO + "@" + sha + "/" + nombre + "." + ext;
+      } else {
+        const nombre = "img/p/panel_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7) + "." + ext;
+        ruta = cdn(await guardar(nombre, m[2], "Panel: foto nueva [skip netlify]"), nombre);
+      }
+      await anotar([{ tipo: "foto", objeto: donde }]);
+      return json({ ok: true, ruta });
     }
 
     if (b.accion === "video") {
@@ -138,6 +252,7 @@ export default async (req) => {
       const ext = m[1] === "quicktime" ? "mov" : m[1];
       const nombre = "video/panel_" + Date.now() + "." + ext;
       const res = await guardar(nombre, m[2], "Panel: video nuevo [skip netlify]");
+      await anotar([{ tipo: "video" }]);
       return json({ ok: true, ruta: cdn(res, nombre) });
     }
 
