@@ -211,7 +211,7 @@ function prices() {
 // Anónimo: no usa cookies ni guarda nombres, teléfonos o IP. Manda los datos a un contador
 // propio en Cloudflare (no a Netlify, así no gasta créditos). Las estadísticas se ven en /editar.
 (() => {
-  const CONTADOR = 'CONTADOR_URL';
+  const CONTADOR = 'https://kalma-contador.facusiendra.workers.dev';
   if (CONTADOR.includes('CONTADOR_') || navigator.webdriver || !window.IntersectionObserver) return;
   const rnd = () => Math.random().toString(36).slice(2, 12);
   let v, s, nueva = 0, admin = 0;

@@ -46,3 +46,23 @@ El panel `/editar` necesita dos variables de entorno en Netlify (Keys and secret
 - `GITHUB_TOKEN`: token fine-grained de GitHub con permiso *Contents: Read and write* sobre este repositorio (vence cada año y hay que renovarlo).
 
 Después de cambiar cualquiera de las dos, hay que volver a publicar el sitio.
+
+## Estilo y código desde jsDelivr
+Para que Netlify entregue un solo archivo por página (el HTML), `style.css` y `app.js` se cargan
+desde jsDelivr fijados a un commit (`@<sha>` en el `<head>` y al final de cada página). Si jsDelivr
+falla, cada página vuelve sola a los archivos de Netlify. **Al cambiar `app.js` o `style.css`:**
+primero se sube ese cambio, y después se actualiza el `@<sha>` en todas las páginas con el commit nuevo.
+
+## Fotos livianas
+Cada foto de `img/p/` tiene dos versiones WebP: `X.webp` (lado mayor 1200 px, para la ficha y el carrusel)
+y `X.s.webp` (lado menor 600 px, para tarjetas y miniaturas), fijadas en `VAR` dentro de `app.js` y `editar.js`.
+Las fotos que sube el panel se guardan ya en las dos versiones (`img/p/k_….webp` y `.s.webp`, en JPG si el
+navegador no sabe crear WebP, como Safari). Si falta una versión, la web muestra la foto original.
+
+## Contador de visitas
+`contador/` es un Worker de Cloudflare (cuenta gratis) con una base D1: la web le manda, de forma anónima,
+qué páginas y secciones se vieron, cuánto tiempo y qué botones se tocaron; el panel también le anota entradas y
+cambios. El panel muestra todo en la pestaña **Estadísticas**. Nada de esto pasa por Netlify, salvo la consulta del panel.
+Configuración: en Cloudflare el Worker `kalma-contador` con la base enlazada como `DB` y un secreto `CLAVE`; en Netlify
+`STATS_URL` (dirección del Worker) y `STATS_KEY` (la misma clave). Las visitas desde un navegador donde se entró al
+panel no se cuentan.
