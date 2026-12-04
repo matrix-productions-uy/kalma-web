@@ -103,12 +103,25 @@ async function estadisticas(d, env) {
   });
 }
 
+// crea las tablas la primera vez (así no hace falta configurar nada a mano en Cloudflare)
+const TABLAS = [
+  "CREATE TABLE IF NOT EXISTS vistas ( id INTEGER PRIMARY KEY, ts INTEGER NOT NULL, dia TEXT NOT NULL, vista TEXT NOT NULL, n INTEGER NOT NULL, visitante TEXT NOT NULL, sesion TEXT NOT NULL, pagina TEXT NOT NULL, producto TEXT, origen TEXT, disp TEXT, ms INTEGER NOT NULL DEFAULT 0, scroll INTEGER NOT NULL DEFAULT 0, secciones TEXT )",
+  "CREATE INDEX IF NOT EXISTS vistas_ts ON vistas(ts)",
+  "CREATE TABLE IF NOT EXISTS eventos ( id INTEGER PRIMARY KEY, ts INTEGER NOT NULL, dia TEXT NOT NULL, sesion TEXT NOT NULL, pagina TEXT NOT NULL, producto TEXT, tipo TEXT NOT NULL, detalle TEXT )",
+  "CREATE INDEX IF NOT EXISTS eventos_ts ON eventos(ts)",
+  "CREATE TABLE IF NOT EXISTS actividad ( id INTEGER PRIMARY KEY, ts INTEGER NOT NULL, dia TEXT NOT NULL, tipo TEXT NOT NULL, objeto TEXT, detalle TEXT )",
+  "CREATE INDEX IF NOT EXISTS actividad_ts ON actividad(ts)",
+];
+let listo = null;
+const preparar = (env) => (listo ||= env.DB.batch(TABLAS.map((t) => env.DB.prepare(t))).catch((e) => { listo = null; throw e; }));
+
 export default {
   async fetch(req, env) {
     const { pathname } = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors(req.headers.get("origin")), "access-control-allow-methods": "POST", "access-control-max-age": "86400" } });
     if (req.method !== "POST") return new Response("Kalma", { status: 200 });
     try {
+      await preparar(env);
       if (pathname === "/v") return await visita(req, env);
       if (!env.CLAVE || req.headers.get("x-clave") !== env.CLAVE) return json({ error: "No autorizado" }, 401);
       const d = await req.json().catch(() => ({}));

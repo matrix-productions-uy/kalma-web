@@ -5,4 +5,4 @@ compatibility_date = "2026-11-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "kalma-contador"
-database_id = "PONER-ID-DE-LA-BASE"
+database_id = "06684eaa-503e-4af3-88d9-ab4a651e197b"
