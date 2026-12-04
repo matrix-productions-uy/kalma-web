@@ -1,6 +1,6 @@
 // Panel /editar de Kalma: revisa la contraseña y guarda los cambios en GitHub.
 // Variables en Netlify: KALMA_PASSWORD (contraseña de las hermanas) y GITHUB_TOKEN (permiso de escritura en el repo).
-// Opcionales, para el contador: STATS_URL (dirección del contador en Cloudflare) y STATS_KEY (su clave).
+// Contador de visitas: un Worker de Cloudflare (STATS_URL lo puede cambiar; si no, usa el de abajo).
 import { timingSafeEqual, createHash } from "node:crypto";
 
 const REPO = "matrix-productions-uy/kalma-web";
@@ -82,17 +82,19 @@ async function subirVarios(archivos, mensaje) {
 
 // ---------- Registro para las estadísticas del panel (contador en Cloudflare) ----------
 // Si el contador no está configurado o falla, el panel sigue funcionando igual.
+// El contador no guarda claves: recibe la contraseña del panel y le pregunta a este mismo panel si es correcta.
+const STATS_URL = process.env.STATS_URL || "https://kalma-contador.facusiendra.workers.dev";
 async function contador(ruta, datos) {
-  if (!process.env.STATS_URL || !process.env.STATS_KEY) return null;
   try {
-    const r = await fetch(process.env.STATS_URL.replace(/\/$/, "") + ruta, {
-      method: "POST", signal: AbortSignal.timeout(ruta === "/stats" ? 8000 : 2000),
-      headers: { "content-type": "application/json", "x-clave": process.env.STATS_KEY }, body: JSON.stringify(datos),
+    const r = await fetch(STATS_URL.replace(/\/$/, "") + ruta, {
+      method: "POST", signal: AbortSignal.timeout(ruta === "/stats" ? 8000 : 3000),
+      headers: { "content-type": "application/json" }, body: JSON.stringify(datos),
     });
     return r.ok ? await r.json() : null;
   } catch { return null; }
 }
-const anotar = (regs) => contador("/log", { regs });
+let claveActual = null; // la contraseña ya verificada de este pedido (para que el contador la confirme)
+const anotar = (regs) => contador("/log", { regs, clave: claveActual });
 
 // Compara lo que había con lo que se guarda y lo describe en palabras: «Precio · Ositos con corazón · $90 → $100».
 const corto = (x) => { const t = Array.isArray(x) ? x.join(", ") : x == null ? "" : typeof x === "object" ? JSON.stringify(x) : String(x); return t.length > 70 ? t.slice(0, 67) + "…" : t || "(vacío)"; };
@@ -181,19 +183,20 @@ export default async (req) => {
   let b;
   try { b = await req.json(); } catch { return json({ error: "Pedido inválido" }, 400); }
   if (!esObj(b)) return json({ error: "Pedido inválido" }, 400);
+  claveActual = null;
 
   if (!claveOk(b.clave)) {
     await Promise.all([anotar([{ tipo: "fallo" }]), new Promise((r) => setTimeout(r, 1200))]); // frena intentos al azar
     return json({ error: "Contraseña incorrecta" }, 401);
   }
+  claveActual = b.clave;
   if (!process.env.GITHUB_TOKEN) return json({ error: "Falta configurar el permiso de GitHub en Netlify" }, 500);
 
   try {
     if (b.accion === "entrar") return json({ ok: true });
 
     if (b.accion === "estadisticas") {
-      if (!process.env.STATS_URL) return json({ error: "El contador de visitas todavía no está configurado." }, 503);
-      const d = await contador("/stats", { dias: b.dias });
+      const d = await contador("/stats", { dias: b.dias, clave: b.clave });
       return d ? json(d) : json({ error: "No se pudo leer el contador de visitas. Probá de nuevo en un rato." }, 502);
     }
 

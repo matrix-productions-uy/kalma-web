@@ -1,9 +1,9 @@
 // Contador de visitas de Kalma (Cloudflare Worker + base D1). Gratis y fuera de Netlify,
 // así contar visitas no gasta créditos.
 //   POST /v      la web manda lo que pasó en una página (anónimo: sin nombres, IP ni cookies)
-//   POST /log    el panel /editar anota entradas y cambios        (pide la clave CLAVE)
-//   POST /stats  el panel pide las estadísticas                     (pide la clave CLAVE)
-// La clave CLAVE se guarda como "secret" en Cloudflare y como STATS_KEY en Netlify.
+//   POST /log    el panel /editar anota entradas y cambios        (con la contraseña del panel)
+//   POST /stats  el panel pide las estadísticas                     (con la contraseña del panel)
+// No guarda ninguna clave: para /log y /stats le pregunta al propio panel de Netlify si la contraseña es correcta.
 
 const ORIGEN_OK = /^https:\/\/([a-z0-9-]+--)?kalma-artesanias\.netlify\.app$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|pingdom|monitor/i;
@@ -115,6 +115,27 @@ const TABLAS = [
 let listo = null;
 const preparar = (env) => (listo ||= env.DB.batch(TABLAS.map((t) => env.DB.prepare(t))).catch((e) => { listo = null; throw e; }));
 
+// ---------- ¿la contraseña es la del panel? ----------
+const PANEL = "https://kalma-artesanias.netlify.app/api/editar";
+const buenas = new Map(); // huella de contraseñas ya verificadas → hasta cuándo valen
+let intentos = [];        // freno: como mucho 10 consultas al panel por minuto
+async function huella(t) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kalma:" + t));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+async function claveOk(clave) {
+  if (typeof clave !== "string" || !clave || clave.length > 200) return false;
+  const h = await huella(clave), ahora = Date.now();
+  if ((buenas.get(h) || 0) > ahora) return true;
+  intentos = intentos.filter((t) => t > ahora - 60000);
+  if (intentos.length >= 10) return false;
+  intentos.push(ahora);
+  const r = await fetch(PANEL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ accion: "entrar", clave }) }).catch(() => null);
+  if (!r || !r.ok) return false;
+  buenas.set(h, ahora + 10 * 60 * 1000);
+  return true;
+}
+
 export default {
   async fetch(req, env) {
     const { pathname } = new URL(req.url);
@@ -123,8 +144,10 @@ export default {
     try {
       await preparar(env);
       if (pathname === "/v") return await visita(req, env);
-      if (!env.CLAVE || req.headers.get("x-clave") !== env.CLAVE) return json({ error: "No autorizado" }, 401);
       const d = await req.json().catch(() => ({}));
+      // un intento con contraseña equivocada se puede anotar sin contraseña (solo eso)
+      const soloFallo = pathname === "/log" && Array.isArray(d.regs) && d.regs.length === 1 && d.regs[0] && d.regs[0].tipo === "fallo";
+      if (!soloFallo && !(await claveOk(d.clave))) return json({ error: "No autorizado" }, 401);
       if (pathname === "/log") return await anotar(d, env);
       if (pathname === "/stats") return await estadisticas(d, env);
       return json({ error: "No existe" }, 404);

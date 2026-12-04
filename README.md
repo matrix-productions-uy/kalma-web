@@ -63,6 +63,5 @@ navegador no sabe crear WebP, como Safari). Si falta una versión, la web muestr
 `contador/` es un Worker de Cloudflare (cuenta gratis) con una base D1: la web le manda, de forma anónima,
 qué páginas y secciones se vieron, cuánto tiempo y qué botones se tocaron; el panel también le anota entradas y
 cambios. El panel muestra todo en la pestaña **Estadísticas**. Nada de esto pasa por Netlify, salvo la consulta del panel.
-Configuración: en Cloudflare el Worker `kalma-contador` con la base enlazada como `DB` y un secreto `CLAVE`; en Netlify
-`STATS_URL` (dirección del Worker) y `STATS_KEY` (la misma clave). Las visitas desde un navegador donde se entró al
-panel no se cuentan.
+Configuración: en Cloudflare, el Worker `kalma-contador` con la base enlazada como `DB` (crea sus tablas solo). No usa claves propias: para anotar y mostrar datos le pregunta al panel si la contraseña es correcta. La función del panel usa la dirección del Worker (se puede cambiar con `STATS_URL` en Netlify).
+Las visitas desde un navegador donde se entró al panel no se cuentan.
