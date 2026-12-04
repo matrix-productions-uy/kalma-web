@@ -65,3 +65,10 @@ qué páginas y secciones se vieron, cuánto tiempo y qué botones se tocaron; e
 cambios. El panel muestra todo en la pestaña **Estadísticas**. Nada de esto pasa por Netlify, salvo la consulta del panel.
 Configuración: en Cloudflare, el Worker `kalma-contador` con la base enlazada como `DB` (crea sus tablas solo). No usa claves propias: para anotar y mostrar datos le pregunta al panel si la contraseña es correcta. La función del panel usa la dirección del Worker (se puede cambiar con `STATS_URL` en Netlify).
 Las visitas desde un navegador donde se entró al panel no se cuentan.
+
+## Disponibilidad, enlaces compartidos y Google
+
+- **Disponibilidad**: cada producto del panel tiene "Disponible / Por encargo / Agotado por ahora" (`estado` en productos.json: vacío, `encargo` o `agotado`). La web muestra la etiqueta en la tarjeta y la ficha, y si está agotado el botón pasa a "Consultar por WhatsApp".
+- **Vista previa al compartir** (WhatsApp, Instagram, Facebook): imágenes 1200x630 en `img/og/`, servidas desde jsDelivr fijadas al commit que las agregó. Las fichas de producto comparten la imagen general (los robots de vista previa no ejecutan JavaScript).
+- **Google**: `robots.txt` y `sitemap.xml` (estático: si se agregan muchos productos nuevos, regenerarlo). Cada ficha agrega sus datos de producto (schema.org Product) con precio cuando empieza con "$número".
+- **Video**: el video original del inicio se reemplaza por `video/kalma-promo-liviano.mp4` (229 KB). Si suben otro video desde el panel, se usa ese.
