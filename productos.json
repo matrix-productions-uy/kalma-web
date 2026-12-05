@@ -47,22 +47,20 @@
   },
   {
    "id": "souvenirs-50",
-   "nombre": "Souvenirs a $50",
+   "nombre": "Rosas redondas chicas",
    "cat": "Souvenirs",
    "eventos": [
     "Baby shower",
     "Bautismo y comunión",
-    "Cumpleaños"
+    "Cumpleaños",
+    "Fechas especiales"
    ],
    "precio": "$50 c/u",
    "promo": "$50 c/u",
    "mas": true,
-   "texto": "Nuestra selección de souvenirs a $50, con tarjetita ✨",
+   "texto": "Velas redondas, bouquet de rosas, contamos con 3 tamaños. ",
    "fotos": [
-    "img/p/DbYlbHSDnfs_2.jpg",
-    "img/p/DbYlbHSDnfs_3.jpg",
-    "img/p/DbYlbHSDnfs_4.jpg",
-    "img/p/DbYlbHSDnfs_5.jpg"
+    "img/p/DbYlbHSDnfs_2.jpg"
    ],
    "op": {
     "colores": true,
@@ -85,7 +83,8 @@
     ],
     "cantidad": "Unidades",
     "tarjeta": true
-   }
+   },
+   "estado": "encargo"
   },
   {
    "id": "figuritas",
