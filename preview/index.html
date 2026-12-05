@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalma · Sitio navegable (prototipo, sin fotos)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Raleway:wght@400;500;600&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: como su Instagram: cercano, en "vos", con algún emoji; nada de folleto
+   IDEA: la mesa del taller: fotos reales grandes, etiquetas de precio como las tarjetitas que atan a sus bolsitas
+   PICTURE: el reel de presentación de souvenirs arriba de todo, después sus fotos pasando solas
+   COLOUR and TYPE: crema y verde salvia de su marca; rosa frutilla solo para promos, packs y "lo más pedido"
+   LAYOUT: páginas separadas con menú ☰, grillas de fotos cuadradas, ficha de producto con opciones */
+:root{color-scheme:light;
+--bg:#f4eee5;--paper:#fffdf9;--ink:#2e2b26;--soft:#6c665b;--line:#e4dacb;
+--sage:#5f6f50;--sage-2:#8c9a7c;--rose:#d4506b;--rose-2:#fbe3e7;--wa:#1f8f4e;--r:10px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Raleway,system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px}
+.hand{font-family:"Dancing Script",cursive;font-size:24px;color:var(--sage);line-height:1.2}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(36px,5vw,72px) 0}
+.paper{background:var(--paper)}
+.lead{color:var(--soft);font-size:17px;max-width:38em;margin:10px 0 0}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgb(244 238 229/.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1;margin-right:auto}
+.brand b{font:400 24px/1 "Playfair Display",serif;letter-spacing:.2em;color:var(--sage)}
+.brand small{font-size:10px;letter-spacing:.32em;color:var(--soft);margin-top:4px}
+.ico{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none}
+.ico:hover{background:var(--line)}
+.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.menu{position:fixed;inset:0;z-index:30;background:var(--bg);padding:20px max(4vw,16px);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s;visibility:hidden}
+.menu.open{transform:none;visibility:visible}
+.menu .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.menu nav{display:grid;gap:4px}
+.menu nav a{font:400 30px/1.3 "Playfair Display",serif;text-decoration:none;padding:8px 0;border-bottom:1px solid var(--line)}
+.menu nav a[aria-current]{color:var(--sage)}
+.menu .btn{margin-top:24px;align-self:start}
+
+/* buttons, badges */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--wa);color:#fff;text-decoration:none;font:600 15px Raleway,sans-serif;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(1.07)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn.alt{background:var(--sage)}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.tag{display:inline-block;background:var(--rose);color:#fff;font:600 12px Raleway,sans-serif;padding:3px 10px;border-radius:999px}
+.tag.soft{background:var(--rose-2);color:var(--rose)}
+.float{position:fixed;right:16px;bottom:16px;z-index:15;width:58px;height:58px;padding:0;box-shadow:0 8px 22px -6px rgb(0 0 0/.4)}
+.float svg{width:28px;height:28px}
+
+/* hero video */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .vid{position:relative;max-width:400px;justify-self:center;width:100%}
+.hero video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#ddd;box-shadow:0 20px 40px -20px rgb(60 45 20/.5)}
+.hero .vid .tag{position:absolute;top:14px;left:14px}
+.hero p{font-size:18px;color:var(--soft);margin:14px 0 24px;max-width:30em}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+
+/* carousel */
+.car{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/8;background:#ddd}
+.car img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.car img.on{opacity:1}
+.car .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 18px;background:linear-gradient(transparent,rgb(0 0 0/.55));color:#fff;font:500 20px "Dancing Script",cursive}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.dots button{width:12px;height:12px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0}
+.dots button[aria-current=true]{background:var(--sage)}
+
+/* search */
+.search{display:flex;gap:8px;max-width:560px}
+.search input{flex:1;min-height:48px;border:1.5px solid var(--line);border-radius:999px;padding:0 20px;font:16px Raleway,sans-serif;background:var(--paper);color:var(--ink)}
+
+/* product grid */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px}
+.card{background:var(--paper);border-radius:var(--r);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card .im{position:relative}
+.card img{width:100%;aspect-ratio:1;object-fit:cover}
+.card .im .tag{position:absolute;top:10px;left:10px}
+.card .im .tag.est{left:auto;right:10px}
+.tag.off{background:#8a8a85;color:#fff}
+.aviso{background:var(--rose-2);color:var(--rose);padding:10px 14px;border-radius:12px;font-size:15px}
+.card .tx{padding:12px 14px 16px;display:grid;gap:4px}
+.card h3{font-size:18px}
+.card .pr{color:var(--rose);font-weight:600;font-size:15px}
+.card .more{color:var(--sage);font-size:14px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips button{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:500 15px Raleway,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:#fff}
+.empty{color:var(--soft)}
+
+/* tiles home */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;text-decoration:none;color:#fff}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tile:hover img{transform:scale(1.04)}
+.tile>span{position:absolute;left:0;right:0;bottom:0;padding:50px 18px 16px;background:linear-gradient(transparent,rgb(0 0 0/.6));font:400 26px "Playfair Display",serif}
+
+/* gallery */
+.gal{columns:3 220px;column-gap:12px}
+.gal img{width:100%;margin-bottom:12px;border-radius:8px;break-inside:avoid}
+
+/* product page */
+.pp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.main-img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r);background:#ddd}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
+.thumbs button{flex:none;width:70px;height:70px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:none}
+.thumbs button[aria-current=true]{border-color:var(--sage)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.crumbs{font-size:14px;color:var(--soft);margin-bottom:10px}
+.crumbs a{color:var(--sage)}
+.price{font-size:22px;font-weight:600;color:var(--rose);margin:10px 0}
+.price.ask{color:var(--sage);font-size:18px}
+.form{display:grid;gap:14px;background:var(--paper);border-radius:var(--r);padding:18px;margin-top:18px}
+.form label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.form select,.form input,.form textarea{min-height:46px;border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;font:16px Raleway,sans-serif;background:#fff;color:var(--ink)}
+.form textarea{min-height:80px;resize:vertical}
+.form .hint{font-weight:400;color:var(--soft);font-size:13px}
+.preview{font-size:13px;color:var(--soft);white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:10px 12px}
+
+/* how to */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.step{background:var(--paper);border-radius:var(--r);padding:22px}
+.step h3{color:var(--sage);margin-bottom:6px}
+.step ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.step li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.step li b{white-space:nowrap}
+details{background:var(--paper);border-radius:var(--r);padding:4px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center}
+details p{margin:0 0 14px;color:var(--soft)}
+
+footer{background:var(--sage);color:#f6f2ea;padding:40px 0 90px;margin-top:40px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px}
+footer a{color:#fff}
+footer small{display:block;opacity:.75;font-size:13px}
+footer .hand{color:#fff}
+
+@media(max-width:760px){.hero,.pp{grid-template-columns:minmax(0,1fr)}.hero .vid{max-width:300px;order:-1}.tiles{grid-template-columns:minmax(0,1fr)}.tile{aspect-ratio:16/9}.car{aspect-ratio:4/3}}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.jump a{padding:8px 14px;border-radius:999px;background:var(--rose-2);color:var(--rose);text-decoration:none;font-weight:600;font-size:14px}
+.pls h2{margin:34px 0 12px;scroll-margin-top:80px}.pls h2:first-child{margin-top:0}
+.pl{width:100%;max-width:720px;border-collapse:collapse;background:var(--paper);border-radius:var(--r);overflow:hidden;font-size:15px}
+.pl th{text-align:left;font:600 12px Raleway,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--sage);padding:12px 14px;border-bottom:1.5px solid var(--line)}
+.pl td{padding:10px 14px;border-bottom:1px dashed var(--line)}
+.pl th:not(:first-child),.pl td:not(:first-child){text-align:right;white-space:nowrap;width:1%}
+.pl td a{color:var(--ink);text-decoration:none}.pl td a:hover{color:var(--rose)}
+.pl tr:last-child td{border-bottom:0}.pl .na{color:var(--line)}
+/* v3: colores del logo (fondo verde claro, letras crema) + fotos más suaves */
+:root{--logo-g:#9ca899;--logo-g2:#a9b4a6;--cream:#f9f6ef;--paper:#f9f6ef}
+body{background:var(--logo-g)}
+.paper{background:var(--logo-g2)}
+.band h1,.band h2,.band .hand,.head h2{color:var(--cream)}
+.band .lead,.band>.wrap>p,.hero p{color:#2f392d}
+.card h3,.step h3,.pp h1,details summary,.form .hand,.pl th{color:var(--ink)}
+.pp h1{color:var(--cream)}
+.top{background:rgb(156 168 153/.94);border-bottom-color:rgb(249 246 239/.35)}
+.top .brand b,.top .brand small,.menu .brand b,.menu .brand small{color:var(--cream)}
+.top .ico svg{stroke:var(--cream)}
+.menu{background:var(--logo-g)}.menu nav a{color:var(--cream)}
+footer{background:#7d8a7a}
+.card{border-radius:18px;box-shadow:0 6px 22px rgb(60 70 58/.14)}
+.card img,.main-img,.thumbs img,.car img,.tile img,.gal img{filter:saturate(.9) brightness(1.04) contrast(.96)}
+.main-img,.car,.tile{border-radius:18px}
+.tile>span small{display:block;font:500 14px Raleway,sans-serif;opacity:.9}
+.chips button[aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:var(--sage)}
+.dots button{background:rgb(249 246 239/.5)}.dots button[aria-current=true]{background:var(--cream)}
+.crumbs a{color:#2f392d}
+.pp .price{display:inline-block;background:var(--cream);color:var(--rose);padding:4px 14px;border-radius:12px}.pp .price.ask{color:var(--sage)}.card .pr{color:var(--rose)}
+
+/* contenido editable: se muestra cuando pagina.json ya se aplicó (o a los 2 s, por las dudas) */
+body:not(.pg) [data-k]{visibility:hidden;animation:pgshow 0s 2s forwards}
+@keyframes pgshow{to{visibility:visible}}
+.tile>span>span{position:static;padding:0;background:none;font:inherit}
+
+/* ===== extra del prototipo ===== */
+body{min-height:100vh}
+.pbar{background:#5f6f50;color:#f9f6ef;font-size:13px;text-align:center;padding:7px 14px}
+.pbar b{font-weight:600}
+/* placeholder de foto (sin fotos reales) */
+.ph{aspect-ratio:1;background:var(--cream);display:grid;place-items:center;color:#9aa693;font:400 20px/1 "Playfair Display",serif;letter-spacing:.24em;border-radius:inherit}
+.ph.v{aspect-ratio:9/16}
+.ph.wide{aspect-ratio:16/8}
+.ph.sq{aspect-ratio:1;border-radius:12px}
+.tile .ph{aspect-ratio:4/5;border-radius:18px;background:#8fa088;color:#f9f6ef}
+.car .ph{aspect-ratio:16/8}
+.main-img.ph{aspect-ratio:1}
+/* cart icon badge */
+.ico.cart{position:relative}
+.ico.cart .n{position:absolute;top:2px;right:2px;background:var(--rose);color:#fff;border-radius:999px;min-width:17px;height:17px;font:600 11px Raleway;display:grid;place-items:center;padding:0 4px}
+/* SPA pages */
+.page{display:none}
+.page.on{display:block}
+/* NUEVO badge in menu */
+.menu nav a .nw,.pl .nw{display:inline-block;background:var(--rose);color:#fff;font:600 11px Raleway;padding:1px 8px;border-radius:999px;vertical-align:middle;margin-left:8px}
+/* drawer + modal */
+.ov{position:fixed;inset:0;background:rgb(40 44 36/.5);z-index:40;display:none}
+.ov.on{display:block}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,93vw);background:var(--cream);z-index:50;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;box-shadow:0 10px 40px -8px rgb(0 0 0/.4)}
+.drawer.on{transform:none}
+.drawer .hd,.modal .hd{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line);background:var(--cream)}
+.drawer .bd{padding:14px 18px}
+.x{border:0;background:transparent;font-size:26px;line-height:1;cursor:pointer;color:var(--soft);padding:2px 8px}
+.modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:92vh;overflow:auto;background:var(--cream);z-index:50;border-radius:16px;display:none}
+.modal.on{display:block}
+.modal .bd{padding:16px 18px}
+.line{display:grid;grid-template-columns:54px 1fr auto;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
+.line .ph{width:54px;height:54px;border-radius:8px;font-size:11px;letter-spacing:.14em}
+.line .nm{font-weight:600;font-size:15px}
+.line .meta{font-size:12.5px;color:var(--soft);line-height:1.45}
+.line .rm{border:0;background:transparent;color:var(--rose);font-size:12px;cursor:pointer;padding:3px 0}
+.line .sub{font-weight:600;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0;font-size:18px}
+.tot b{font-size:22px;color:var(--rose)}
+.cartempty{color:var(--soft);text-align:center;padding:40px 0}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.qty button{width:40px;height:44px;border:0;background:transparent;font-size:20px;cursor:pointer}
+.qty input{border:0;width:50px;text-align:center;min-height:42px}
+.packlist{display:grid;gap:8px}
+.packlist label{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer;font-weight:500;background:#fff}
+.packlist label:has(input:checked){border-color:var(--sage);background:var(--cream)}
+.packlist input{width:auto;min-height:0}
+.packlist .p{margin-left:auto;color:var(--rose);font-weight:600;font-size:14px}
+.gal2{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
+.gal2 .pick{position:relative;border:2px solid transparent;border-radius:10px;cursor:pointer;background:none;padding:0;overflow:hidden}
+.gal2 .pick .ph{aspect-ratio:1;font-size:10px;letter-spacing:.1em}
+.gal2 .pick[aria-pressed=true]{border-color:var(--sage)}
+.gal2 .pick .ck{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:var(--sage);color:#fff;display:none;place-items:center;font-size:13px}
+.gal2 .pick[aria-pressed=true] .ck{display:grid}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--sage);border-radius:10px;padding:11px 14px;font-size:14px;color:#3f4a33;margin:14px 0}
+.note.warn{border-left-color:var(--rose);color:#7a2234;background:#fdeef0;border-color:#f0b9c4}
+.msgbox{background:var(--bg);border-radius:8px;padding:12px 14px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#3f4a33;white-space:pre-wrap}
+.rev-table{width:100%;max-width:100%;border-collapse:collapse;background:var(--paper);border-radius:14px;overflow:hidden;font-size:15px}
+.rev-table th{font:600 12px Raleway;letter-spacing:.05em;text-transform:uppercase;color:var(--sage);padding:11px 12px;border-bottom:1.5px solid var(--line);text-align:left}
+.rev-table td{padding:10px 12px;border-bottom:1px dashed var(--line)}
+.rev-table td.n,.rev-table th.n{text-align:right;white-space:nowrap}
+.rev-table input{width:66px;min-height:36px;text-align:center;border:1.5px solid var(--line);border-radius:8px;padding:0 6px}
+</style>
+</head>
+<body class="pg" data-page="home">
+<div class="pbar">🔎 <b>Prototipo navegable</b> — es el sitio real con el diseño actual, liviano y <b>sin fotos</b> (van cajas crema). Incluye lo nuevo: carrito, Presentación y Revendedores. No está publicado.</div>
+
+<main>
+<!-- ===== INICIO ===== -->
+<div class="page on" data-p="inicio">
+  <section class="band" data-sec="portada"><div class="wrap hero">
+    <div>
+      <div class="hand">Pura calma, puro hogar</div>
+      <h1>Souvenirs y velitas hechos a mano, a tu gusto ✨</h1>
+      <p>Desde Las Piedras. Vos elegís color, aroma y tarjeta.</p>
+      <div class="cta"><a class="btn" data-go="revendedores" href="#">Escribinos y lo vemos juntas</a><a class="btn line" data-go="souvenirs" href="#">Ver souvenirs</a></div>
+    </div>
+    <div class="vid"><div class="ph v" style="border-radius:18px">VIDEO</div></div>
+  </div></section>
+
+  <section class="band" data-sec="mas"><div class="wrap">
+    <div class="head"><div><div class="hand">Los que más salen 💕</div><h2>Lo más pedido</h2></div><a class="btn alt" data-go="souvenirs" href="#">Ver todo</a></div>
+    <div class="grid" id="masGrid"></div>
+  </div></section>
+
+  <section class="band paper" data-sec="buscar"><div class="wrap">
+    <div class="head"><div><h2>¿Qué estás buscando?</h2></div></div>
+    <form class="search" id="homeSearch"><input name="q" type="search" placeholder="Buscar en Kalma" aria-label="Buscar"><button class="btn alt" type="submit">Buscar</button></form>
+  </div></section>
+
+  <section class="band" data-sec="categorias"><div class="wrap">
+    <div class="tiles">
+      <a class="tile" data-go="souvenirs" href="#"><div class="ph">SOUVENIRS</div><span><span>Souvenirs</span><small>Para tu evento</small></span></a>
+      <a class="tile" data-go="velas" href="#"><div class="ph">VELAS</div><span><span>Velas y aromas</span><small>Para decorar y regalar</small></span></a>
+      <a class="tile" data-go="jabones" href="#"><div class="ph">JABONES</div><span><span>Jabones y yeso</span><small>Cuidado y deco</small></span></a>
+    </div>
+  </div></section>
+
+  <section class="band paper" data-sec="nuevos"><div class="wrap">
+    <div class="head"><div><div class="hand">Novedades 🎀</div><h2>Armá tu pedido a tu manera</h2></div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px">
+      <a class="card" data-go="presentacion" href="#" style="padding:18px 20px"><h3>Presentación <span style="background:var(--rose);color:#fff;font:600 11px Raleway;padding:1px 8px;border-radius:999px">NUEVO</span></h3><span class="more" style="display:block;margin-top:6px">Cómo presentamos tus souvenirs →</span></a>
+      <a class="card" data-go="revendedores" href="#" style="padding:18px 20px"><h3>Revendedores <span style="background:var(--rose);color:#fff;font:600 11px Raleway;padding:1px 8px;border-radius:999px">NUEVO</span></h3><span class="more" style="display:block;margin-top:6px">Precios por mayor en velas · desde 30 piezas →</span></a>
+    </div>
+  </div></section>
+
+  <section class="band" data-sec="contacto"><div class="wrap" style="text-align:center">
+    <div class="hand">Comprar es súper simple</div><h2>Escribinos y lo vemos juntas</h2>
+    <div class="cta" style="justify-content:center;margin-top:20px"><a class="btn" data-go="revendedores" href="#">Ver cómo pedir</a><a class="btn line" data-go="como" href="#">Cómo comprar</a></div>
+  </div></section>
+</div>
+
+<!-- ===== CATEGORIAS ===== -->
+<div class="page" data-p="souvenirs"><section class="band"><div class="wrap">
+  <div class="crumbs"><a data-go="inicio" href="#">Inicio</a> › Souvenirs</div>
+  <div class="hand">Para tu evento</div><h1>Souvenirs</h1>
+  <p class="lead">Baby shower, cumpleaños, bautismo, casamiento. Vos elegís color, aroma y tarjeta.</p>
+  <div class="chips" id="chipsSouvenirs"></div>
+  <div class="grid" data-grid="Souvenirs"></div>
+</div></section></div>
+
+<div class="page" data-p="velas"><section class="band"><div class="wrap">
+  <div class="crumbs"><a data-go="inicio" href="#">Inicio</a> › Velas y aromas</div>
+  <div class="hand">Para decorar y regalar</div><h1>Velas y aromas</h1>
+  <p class="lead">Velas de cera y de soja, en muchos aromas y diseños.</p>
+  <div class="grid" data-grid="Velas y aromas"></div>
+</div></section></div>
+
+<div class="page" data-p="jabones"><section class="band"><div class="wrap">
+  <div class="crumbs"><a data-go="inicio" href="#">Inicio</a> › Jabones y yeso</div>
+  <div class="hand">Cuidado y deco</div><h1>Jabones y yeso</h1>
+  <p class="lead">Jabones artesanales y piezas de yeso aromatizante.</p>
+  <div class="grid" data-grid="Jabones y yeso"></div>
+</div></section></div>
+
+<!-- ===== BUSCAR ===== -->
+<div class="page" data-p="buscar"><section class="band"><div class="wrap">
+  <div class="crumbs"><a data-go="inicio" href="#">Inicio</a> › Buscar</div>
+  <h1>Buscar</h1>
+  <form class="search" id="pageSearch" style="margin:14px 0"><input id="q" name="q" type="search" placeholder="Buscar en Kalma"><button class="btn alt" type="submit">Buscar</button></form>
+  <div class="grid" id="searchGrid"></div>
+</div></section></div>
+
+<!-- ===== PRODUCTO ===== -->
+<div class="page" data-p="producto"><section class="band"><div class="wrap">
+  <div class="crumbs"><a data-go="inicio" href="#">Inicio</a> › <a data-go="souvenirs" href="#">Souvenirs</a> › <span id="pCrumb">Producto</span></div>
+  <div class="pp" id="ppBox"></div>
+</div></section></div>
+
+<!-- ===== PRESENTACION ===== -->
+<div class="page" data-p="presentacion"><section class="band"><div class="wrap">
+  <div class="crumbs"><a data-go="inicio" href="#">Inicio</a> › Presentación</div>
+  <div class="hand">Así los preparamos 🎀</div><h1>Presentación</h1>
+  <div class="ph wide" style="margin:18px 0;min-height:300px;border-radius:18px;font-size:16px">IMAGEN / VIDEO DE PRESENTACIÓN</div>
+  <p class="lead">Cada souvenir se entrega listo para regalar. Elegimos juntas cómo lo presentamos: bolsita de organza, caja de regalo, papel kraft o como más te guste, con una tarjetita personalizada con tu mensaje. En la imagen de arriba vas a ver ejemplos de cómo quedan nuestras presentaciones.</p>
+  <p class="lead">Contanos de qué es tu evento y te ayudamos a elegir la presentación ideal ✨</p>
+  <div class="cta" style="margin-top:18px"><a class="btn" data-go="souvenirs" href="#">Ver souvenirs</a><a class="btn line" href="https://wa.me/59898588035" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+</div></section></div>
+
+<!-- ===== REVENDEDORES ===== -->
+<div class="page" data-p="revendedores"><section class="band"><div class="wrap">
+  <div class="crumbs"><a data-go="inicio" href="#">Inicio</a> › Revendedores</div>
+  <div class="hand">Para comercios y revendedores</div><h1>Revendedores</h1>
+  <p class="lead">Precios por mayor, solo en <b>velas</b>. Son los <b>precios actuales</b>: el precio minorista de la web va a subir, pero estos quedan para revendedores. Mínimo <b>30 velas</b> (pueden ser surtidas).</p>
+  <div class="note">🕯️ Solo velas · se entregan en <b>bolsa y sin tarjeta</b> · pedido mínimo 30 velas.</div>
+  <div style="overflow:auto">
+    <table class="rev-table"><thead><tr><th>Producto</th><th class="n">Precio revendedor</th><th class="n">Cantidad</th></tr></thead><tbody id="revBody"></tbody></table>
+  </div>
+  <div class="tot"><span>Total revendedor (<span id="revCount">0</span> piezas)</span><b id="revTot">$0</b></div>
+  <div id="revAviso" class="note warn" style="display:none">Te faltan piezas para llegar al mínimo de 30. Igual podés enviar la consulta.</div>
+  <button class="btn" id="revAdd">Agregar pedido mayorista al carrito</button>
+</div></section></div>
+
+<!-- ===== PRECIOS ===== -->
+<div class="page" data-p="precios"><section class="band"><div class="wrap">
+  <div class="crumbs"><a data-go="inicio" href="#">Inicio</a> › Lista de precios</div>
+  <h1>Lista de precios</h1>
+  <p class="lead">Precios minoristas por categoría. Para pedidos grandes, mirá <a data-go="revendedores" href="#" style="color:var(--rose)">Revendedores</a>.</p>
+  <div class="pls" id="plsBox" style="margin-top:18px"></div>
+</div></section></div>
+
+<!-- ===== COMO COMPRAR ===== -->
+<div class="page" data-p="como"><section class="band"><div class="wrap">
+  <div class="crumbs"><a data-go="inicio" href="#">Inicio</a> › Cómo comprar</div>
+  <h1>Cómo comprar</h1>
+  <p class="lead">Armar tu pedido es simple. Ahora podés juntar todo en el carrito y mandarlo de una.</p>
+  <div class="steps" style="margin-top:20px">
+    <div class="step"><h3>1 · Elegí</h3><p>Recorré el catálogo y tocá “Agregar” en lo que te guste. Elegí packaging, aroma, color y cantidad.</p></div>
+    <div class="step"><h3>2 · Armá el carrito</h3><p>Se van sumando en el 🛒 carrito. Podés mezclar souvenirs, presentación y pedido mayorista.</p></div>
+    <div class="step"><h3>3 · Enviá por WhatsApp</h3><p>Tocá “Enviar pedido” y se abre WhatsApp con todo escrito: productos, opciones, subtotales y total.</p></div>
+  </div>
+  <h2 style="margin:30px 0 12px">Preguntas frecuentes</h2>
+  <details><summary>¿Hacen envíos?</summary><p>Sí, a todo el país. Lo coordinamos por WhatsApp.</p></details>
+  <details><summary>¿Cuál es el mínimo para revendedores?</summary><p>30 piezas en total, pueden ser surtidas. Los precios por mayor están en la página de Revendedores.</p></details>
+  <details><summary>¿Cómo pago?</summary><p>Efectivo, débito, crédito, transferencia o Mercado Pago.</p></details>
+</div></section></div>
+
+<!-- ===== SOBRE ===== -->
+<div class="page" data-p="sobre"><section class="band"><div class="wrap">
+  <div class="crumbs"><a data-go="inicio" href="#">Inicio</a> › Sobre Kalma</div>
+  <div class="pp" style="align-items:center">
+    <div><div class="hand">Nuestra historia</div><h1>Sobre Kalma</h1>
+      <p class="lead">Kalma nace en Las Piedras, Canelones, de las manos de dos hermanas. Hacemos velas, jabones, piezas de yeso y souvenirs artesanales, pensados para acompañar tus momentos.</p>
+      <p class="lead">Cada pedido se arma a gusto: color, aroma y una tarjeta con tu mensaje. Pura calma, puro hogar ✨</p></div>
+    <div class="ph sq">FOTO TALLER</div>
+  </div>
+</div></section></div>
+</main>
+
+<!-- overlay + drawer + modal -->
+<div class="ov" id="ov"></div>
+<div class="drawer" id="drawer">
+  <div class="hd"><h3 style="font-family:'Playfair Display',serif;font-weight:400">Tu carrito</h3><button class="x" id="closeCart">×</button></div>
+  <div class="bd" style="flex:1;overflow:auto" id="cartBody"></div>
+  <div class="bd" style="border-top:1px solid var(--line)">
+    <div class="tot"><span>Total estimado</span><b id="cartTot">$0</b></div>
+    <p class="hint" style="margin:0 0 12px;color:var(--soft);font-size:12px">Precio a confirmar por Kalma. Se abre WhatsApp con el pedido y el link a la foto de cada souvenir.</p>
+    <a class="btn" id="sendWa" style="width:100%">Enviar pedido por WhatsApp</a>
+  </div>
+</div>
+<div class="modal" id="modal">
+  <div class="hd"><h3 id="mTitle" style="font-family:'Playfair Display',serif;font-weight:400">Producto</h3><button class="x" id="closeModal">×</button></div>
+  <div class="bd" id="modalBody"></div>
+</div>
+
+<script>
+const WA='59898588035';
+const SHA='618f1cf7cfcfa8413788b3a9c391be59a91c54da';
+const fotoG=n=>'https://cdn.jsdelivr.net/gh/matrix-productions-uy/kalma-web@'+SHA+'/img/p/'+n+'.webp';
+const peso=n=>'$'+(n||0).toLocaleString('es-UY');
+const esc=s=>(s||'').replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+const AROMAS=["Sin aroma","Frutilla","Lavanda","Vainilla","Limón dulce","Jazmín","Rosas","Menta","Durazno","Chocolate y café","Sandía","Otro (consultanos)"];
+
+const PRODUCTOS=[
+ {id:'ositos-corazon',nombre:'Ositos con corazón',foto:'DXdH_hmjkrF_1',cat:'Souvenirs',precio:1200,aromaExtra:300,unidad:'pack x10',aromas:true,promo:'Pack x10',mas:true},
+ {id:'souvenirs-50',nombre:'Souvenirs a $50',foto:'DbYlbHSDnfs_2',cat:'Souvenirs',precio:50,aromaExtra:0,unidad:'c/u',aromas:true,promo:'$50 c/u',mas:true},
+ {id:'figuritas',nombre:'Gatitos y figuritas',foto:'DSknJzIDhIl_1',cat:'Souvenirs',precio:50,aromaExtra:10,unidad:'c/u',aromas:true,mas:true},
+ {id:'elefantes',nombre:'Elefantitos',foto:'DYhd358OpgB_1',cat:'Souvenirs',precio:90,aromaExtra:20,unidad:'c/u',aromas:true,mas:true},
+ {id:'unicornios',nombre:'Velitas de unicornio',foto:'DYA7mYlO1Um_1',cat:'Souvenirs',precio:70,aromaExtra:20,unidad:'c/u',aromas:true},
+ {id:'flores-tul',nombre:'Flores en tul con tarjeta',foto:'DVx7cAvjkt7_1',cat:'Souvenirs',precio:120,aromaExtra:0,unidad:'c/u',aromas:true},
+ {id:'souvenir-sobre',nombre:'Souvenirs en sobre',foto:'DdxBeIcPOS0_1',cat:'Souvenirs',precio:55,aromaExtra:0,unidad:'c/u',aromas:true},
+ {id:'vela-bubble',nombre:'Vela bubble',foto:'DTc-6P7jgYP_2',cat:'Velas y aromas',precio:145,aromaExtra:35,unidad:'c/u',aromas:true},
+ {id:'vela-bota',nombre:'Vela bota',foto:'x1',cat:'Velas y aromas',precio:125,aromaExtra:35,unidad:'c/u',aromas:true},
+ {id:'reina-mar',nombre:'Reina del mar',foto:'DTsa4tcjuEN_1',cat:'Velas y aromas',precio:160,aromaExtra:0,unidad:'c/u',aromas:true,promo:'Nuevo'},
+ {id:'jaboncito',nombre:'Jaboncito souvenir',foto:'DeZjdmKDgKk_1',cat:'Jabones y yeso',precio:60,aromaExtra:0,unidad:'c/u',aromas:false},
+ {id:'jabon-artesanal',nombre:'Jabón artesanal',foto:'x2',cat:'Jabones y yeso',precio:120,aromaExtra:0,unidad:'c/u',aromas:true},
+ {id:'yeso-aroma',nombre:'Yeso aromatizante',foto:'DWjNeqmjmFg_1',cat:'Jabones y yeso',precio:90,aromaExtra:0,unidad:'c/u',aromas:true}
+];
+const PACKS=[
+ {id:'sin',nombre:'Sin packaging',precio:0},
+ {id:'bolsita',nombre:'Bolsita',precio:20},
+ {id:'papel',nombre:'Papel de regalo',precio:20},
+ {id:'caja',nombre:'Cajita',precio:20}
+];
+const REVEND=[
+ {id:'r-bubble',nombre:'Vela bubble',foto:'DTc-6P7jgYP_2',rev:145},
+ {id:'r-bubble-mini',nombre:'Vela bubble mini',foto:'x1',rev:55},
+ {id:'r-bota',nombre:'Vela bota',foto:'x1',rev:125},
+ {id:'r-buho',nombre:'Vela búho',foto:'x1',rev:60},
+ {id:'r-caballo',nombre:'Vela caballo',foto:'x1',rev:70},
+ {id:'r-calabaza',nombre:'Vela calabaza',foto:'x1',rev:85},
+ {id:'r-coneja',nombre:'Vela coneja',foto:'x1',rev:90},
+ {id:'r-gatito',nombre:'Vela gatito',foto:'x1',rev:50},
+ {id:'r-osito',nombre:'Vela osito',foto:'x1',rev:50},
+ {id:'r-rosa',nombre:'Rosa redonda chica',foto:'x1',rev:50},
+ {id:'r-reno',nombre:'Vela reno',foto:'x1',rev:145}
+];
+const PRECIOS=[
+ {t:'Navidad 🎄',items:[['Vela redonda navideña','$85'],['Árbol navideño','$80'],['Piña invernal','$120'],['Reno navideño','$145'],['Bota','$125'],['Copo de nieve','$50']]},
+ {t:'Velas de cera',col:['Sin aroma','Con aroma'],items:[['Bota','$125','$160'],['Bubble','$145','$180'],['Búho','$60','$70'],['Caballo','$70','$90'],['Calabaza','$85','$115']]},
+ {t:'Souvenirs',items:[['Souvenirs a $50','$50'],['Gatitos y figuritas','$50'],['Elefantitos','$90'],['Ositos con corazón (pack x10)','$1.200']]}
+];
+let cart=[];
+
+/* header (mismo markup del sitio real + icono carrito) */
+const PAGES=[['inicio','Inicio'],['souvenirs','Souvenirs'],['velas','Velas y aromas'],['jabones','Jabones y yeso'],['presentacion','Presentación',1],['revendedores','Revendedores',1],['precios','Lista de precios'],['como','Cómo comprar'],['sobre','Sobre Kalma']];
+document.body.insertAdjacentHTML('afterbegin',`
+<header class="top"><div class="wrap">
+  <a class="brand" data-go="inicio" href="#"><b>KALMA</b><small>ARTESANÍAS</small></a>
+  <a class="ico" data-go="buscar" href="#" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+  <button class="ico cart" id="openCart" aria-label="Carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 12.5a1.5 1.5 0 0 0 1.5 1.2h8.1a1.5 1.5 0 0 0 1.5-1.2L22 7H6"/></svg><span class="n" id="cn">0</span></button>
+  <button class="ico" id="open" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<div class="menu" id="menu">
+  <div class="row"><a class="brand" data-go="inicio" href="#"><b>KALMA</b><small>ARTESANÍAS</small></a>
+  <button class="ico" id="close" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <nav>${PAGES.map(([p,t,n])=>`<a data-go="${p}" href="#">${t}${n?'<span class="nw">NUEVO</span>':''}</a>`).join('')}<a data-go="buscar" href="#">Buscar</a></nav>
+</div>`);
+document.body.insertAdjacentHTML('beforeend',`
+<footer><div class="wrap">
+  <div><div class="hand">Pura calma, puro hogar</div><p>Velas, jabones, yeso y souvenirs hechos a mano en Las Piedras, Canelones. Envíos a todo el país ✨</p></div>
+  <div><small>WhatsApp</small><a href="https://wa.me/${WA}" target="_blank" rel="noopener">098 588 035</a><br><br><small>Instagram</small><a href="#">@kalma.artesanias.uy</a></div>
+  <div><small>Secciones</small>${PAGES.map(([p,t])=>`<a data-go="${p}" href="#">${t}</a>`).join(' · ')}</div>
+</div></footer>`);
+
+const menu=document.getElementById('menu');
+const setMenu=on=>{menu.classList.toggle('open',on);document.body.style.overflow=on?'hidden':'';};
+document.getElementById('open').onclick=()=>setMenu(true);
+document.getElementById('close').onclick=()=>setMenu(false);
+
+/* routing SPA */
+function go(p){
+  document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.dataset.p===p));
+  setMenu(false); window.scrollTo({top:0,behavior:'auto'});
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-go]'); if(!a)return; e.preventDefault(); go(a.dataset.go);
+});
+
+/* placeholder helper */
+const ph=(txt,cls='')=>`<div class="ph ${cls}">${esc(txt||'KALMA')}</div>`;
+const inicial=p=>p.nombre.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase();
+
+/* product card (markup real .card, sin img) */
+const card=p=>`<a class="card" data-prod="${p.id}" href="#">
+  <div class="im">${ph(inicial(p))}${p.promo?`<span class="tag">${esc(p.promo)}</span>`:p.mas?'<span class="tag soft">Lo más pedido</span>':''}</div>
+  <div class="tx"><h3>${esc(p.nombre)}</h3><span class="pr">${peso(p.precio)} ${esc(p.unidad)}</span><span class="more">Ver y agregar →</span></div>
+</a>`;
+
+/* render grids */
+document.getElementById('masGrid').innerHTML=PRODUCTOS.filter(p=>p.mas).slice(0,3).map(card).join('');
+document.querySelectorAll('[data-grid]').forEach(el=>{el.innerHTML=PRODUCTOS.filter(p=>p.cat===el.dataset.grid).map(card).join('');});
+// chips souvenirs (decorativos)
+document.getElementById('chipsSouvenirs').innerHTML=['Todos','Baby shower','Cumpleaños','Bautismo','Casamiento'].map((c,i)=>`<button aria-pressed="${i===0}">${c}</button>`).join('');
+document.getElementById('chipsSouvenirs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#chipsSouvenirs button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+
+/* click en card -> producto */
+document.addEventListener('click',e=>{const c=e.target.closest('[data-prod]');if(!c)return;e.preventDefault();openProducto(c.dataset.prod);});
+
+/* buscador */
+function buscar(t){const n=(t||'').toLowerCase();const r=n?PRODUCTOS.filter(p=>(p.nombre+' '+p.cat).toLowerCase().includes(n)):PRODUCTOS;document.getElementById('searchGrid').innerHTML=r.length?r.map(card).join(''):'<p class="empty">No encontramos nada con eso.</p>';}
+document.getElementById('homeSearch').addEventListener('submit',e=>{e.preventDefault();go('buscar');const v=e.target.q.value;document.getElementById('q').value=v;buscar(v);});
+document.getElementById('pageSearch').addEventListener('submit',e=>{e.preventDefault();buscar(document.getElementById('q').value);});
+buscar('');
+
+/* producto page */
+function openProducto(id){
+  const p=PRODUCTOS.find(x=>x.id===id); if(!p)return;
+  document.getElementById('pCrumb').textContent=p.nombre;
+  const packOpts=PACKS.map(k=>`<option value="${k.id}">${esc(k.nombre)}${k.precio?` (+${peso(k.precio)})`:''}</option>`).join('');
+  const aromaOpts=AROMAS.map(a=>`<option>${esc(a)}</option>`).join('');
+  document.getElementById('ppBox').innerHTML=`
+   <div><div class="main-img ph" style="font-size:30px">${esc(inicial(p))}</div>
+     <div class="thumbs">${[0,1,2].map(()=>`<button type="button">${ph('·')}</button>`).join('')}</div></div>
+   <div>
+     <h1>${esc(p.nombre)}</h1>
+     <div class="price">${peso(p.precio)} ${esc(p.unidad)}</div>
+     <p>Hecho a mano, a tu gusto. Elegí packaging, aroma y color.</p>
+     <div class="form">
+       <div class="hand" style="font-size:22px">Armá tu pedido</div>
+       <label>Packaging <span class="hint">elegí con qué lo envolvemos · +$20 por unidad</span><select id="dPack">${packOpts}</select></label>
+       ${p.aromas?`<label>Aroma<select id="dAroma">${aromaOpts}</select></label>`:''}
+       <label>Color <span class="hint">opcional</span><input id="dColor" placeholder="Ej: rosa, celeste"></label>
+       <label>Texto de la tarjeta <span class="hint">opcional</span><textarea id="dTarj" placeholder="Ej: Mi bautismo · Sofi"></textarea></label>
+       <label>Cantidad<div class="qty"><button type="button" data-dq="-1">−</button><input id="dQty" type="number" min="1" value="1"><button type="button" data-dq="1">+</button></div></label>
+       <div class="tot" style="margin:2px 0"><span>Subtotal</span><b id="dSub">$0</b></div>
+       <button class="btn" id="dAdd">Agregar al carrito</button>
+     </div>
+   </div>`;
+  go('producto');
+  const q=document.getElementById('dQty');
+  const calc=()=>{const pk=PACKS.find(k=>k.id===document.getElementById('dPack').value)||PACKS[0];const ar=document.getElementById('dAroma');const extra=(ar&&ar.value!=='Sin aroma'&&ar.value!=='Otro (consultanos)')?p.aromaExtra:0;const unit=p.precio+extra+pk.precio;document.getElementById('dSub').textContent=peso(unit*(+q.value||1));return{pk,unit};};
+  document.getElementById('dPack').onchange=calc; if(p.aromas)document.getElementById('dAroma').onchange=calc;
+  document.querySelectorAll('[data-dq]').forEach(b=>b.onclick=()=>{q.value=Math.max(1,(+q.value||1)+(+b.dataset.dq));calc();});
+  q.oninput=calc; calc();
+  document.getElementById('dAdd').onclick=()=>{
+    const {pk,unit}=calc(); const cant=Math.max(1,+q.value||1);
+    const ar=document.getElementById('dAroma'),color=document.getElementById('dColor').value.trim(),tarj=document.getElementById('dTarj').value.trim();
+    const lineas=[`Precio unitario: ${peso(unit)}`];
+    if(p.aromas)lineas.push(`Aroma: ${ar?ar.value:'—'}`);
+    lineas.push(`Color: ${color||'a coordinar'}`);
+    lineas.push(`Packaging: ${pk.nombre}`);
+    lineas.push(`Tarjeta: ${tarj?('"'+tarj+'"'):'sin tarjeta'}`);
+    cart.push({nombre:p.nombre,foto:p.foto,lineas,unit,cant,unidad:p.unidad});
+    renderCart(); openDrawer();
+  };
+}
+
+/* presentacion = solo imagen + texto (sin interacción) */
+
+/* revendedores (mínimo 30 piezas obligatorio, sin packaging) */
+const MIN_REV=30;
+const revQ={};
+document.getElementById('revBody').innerHTML=REVEND.map(r=>`<tr><td>${esc(r.nombre)}</td><td class="n" style="color:var(--rose);font-weight:600">${peso(r.rev)}</td><td class="n"><input type="number" min="0" value="0" data-rev="${r.id}"></td></tr>`).join('');
+document.getElementById('revBody').addEventListener('input',e=>{const i=e.target.closest('[data-rev]');if(!i)return;revQ[i.dataset.rev]=Math.max(0,+i.value||0);revCalc();});
+function revCalc(){let n=0,t=0;REVEND.forEach(r=>{const c=revQ[r.id]||0;n+=c;t+=c*r.rev;});document.getElementById('revCount').textContent=n;document.getElementById('revTot').textContent=peso(t);const falta=n>0&&n<MIN_REV;const av=document.getElementById('revAviso');av.style.display=falta?'block':'none';if(falta)av.textContent=`Mínimo ${MIN_REV} piezas para el pedido mayorista. Te faltan ${MIN_REV-n}.`;document.getElementById('revAdd').disabled=n<MIN_REV;return{n,t};}
+revCalc();
+document.getElementById('revAdd').onclick=()=>{const{n,t}=revCalc();if(n<MIN_REV)return;const sel=REVEND.filter(r=>(revQ[r.id]||0)>0);cart.push({nombre:`Pedido REVENDEDOR (${n} velas)`,foto:sel[0].foto,lineas:['Solo velas · bolsa transparente · sin tarjeta',...sel.map(r=>`${r.nombre}: ${revQ[r.id]} × ${peso(r.rev)} = ${peso(revQ[r.id]*r.rev)}`)],fotosExtra:sel.map(r=>r.foto),unit:t,cant:1,unidad:''});renderCart();openDrawer();};
+
+/* precios */
+document.getElementById('plsBox').innerHTML=PRECIOS.map(g=>`<h2>${esc(g.t)}</h2><table class="pl"><thead><tr><th>Producto</th>${(g.col||['Precio']).map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${g.items.map(it=>`<tr><td>${esc(it[0])}</td><td>${esc(it[1]||'')}</td>${g.col?`<td>${esc(it[2]||'')}</td>`:''}</tr>`).join('')}</tbody></table>`).join('');
+
+/* carrito */
+const drawer=document.getElementById('drawer'),ov=document.getElementById('ov');
+function openDrawer(){drawer.classList.add('on');ov.classList.add('on');}
+function closeAll(){drawer.classList.remove('on');document.getElementById('modal').classList.remove('on');ov.classList.remove('on');}
+document.getElementById('openCart').onclick=openDrawer;
+document.getElementById('closeCart').onclick=closeAll;
+document.getElementById('closeModal').onclick=closeAll;
+ov.onclick=closeAll;
+function renderCart(){
+  const b=document.getElementById('cartBody');
+  if(!cart.length)b.innerHTML='<p class="cartempty">Tu carrito está vacío.<br>Agregá souvenirs desde el catálogo.</p>';
+  else b.innerHTML=cart.map((it,i)=>`<div class="line">${ph(it.nombre.slice(0,2).toUpperCase())}<div><div class="nm">${esc(it.nombre)}</div><div class="meta">${it.lineas.map(esc).join('<br>')}${it.cant>1?`<br>Cantidad: ${it.cant} ${esc(it.unidad)}`:''}</div><button class="rm" data-rm="${i}">Quitar</button></div><div class="sub">${peso(it.unit*it.cant)}</div></div>`).join('');
+  const tot=cart.reduce((s,it)=>s+it.unit*it.cant,0);
+  document.getElementById('cartTot').textContent=peso(tot);
+  document.getElementById('cn').textContent=cart.reduce((s,it)=>s+it.cant,0);
+  const w=document.getElementById('sendWa');w.href=waLink();w.style.pointerEvents=cart.length?'auto':'none';w.style.opacity=cart.length?'1':'.5';
+}
+document.getElementById('cartBody').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;cart.splice(+b.dataset.rm,1);renderCart();});
+function waLink(){let m='¡Hola Kalma! 🌿 Quiero hacer este pedido:\n';cart.forEach((it,i)=>{m+=`\n${i+1}) ${it.nombre}\n`;it.lineas.forEach(l=>m+=`   • ${l}\n`);m+=`   • Cantidad: ${it.cant}${it.unidad?' '+it.unidad:''}\n`;m+=`   • Subtotal: ${peso(it.unit*it.cant)}\n`;(it.fotosExtra&&it.fotosExtra.length?it.fotosExtra:[it.foto]).forEach(f=>{if(f&&!/^x\d/.test(f))m+=`   • Foto: ${fotoG(f)}\n`;});});const tot=cart.reduce((s,it)=>s+it.unit*it.cant,0);m+=`\nTotal estimado: ${peso(tot)}\n(Precios a confirmar por Kalma 💛)`;return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m);}
+renderCart();
+</script>
+</body>
+</html>
