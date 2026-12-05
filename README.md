@@ -46,3 +46,32 @@ El panel `/editar` necesita dos variables de entorno en Netlify (Keys and secret
 - `GITHUB_TOKEN`: token fine-grained de GitHub con permiso *Contents: Read and write* sobre este repositorio (vence cada año y hay que renovarlo).
 
 Después de cambiar cualquiera de las dos, hay que volver a publicar el sitio.
+
+## Estilo y código desde jsDelivr
+Para que Netlify entregue un solo archivo por página (el HTML), `style.css` y `app.js` se cargan
+desde jsDelivr fijados a un commit (`@<sha>` en el `<head>` y al final de cada página). Si jsDelivr
+falla, cada página vuelve sola a los archivos de Netlify. **Al cambiar `app.js` o `style.css`:**
+primero se sube ese cambio, y después se actualiza el `@<sha>` en todas las páginas con el commit nuevo.
+
+## Fotos livianas
+Cada foto de `img/p/` tiene dos versiones WebP: `X.webp` (lado mayor 1200 px, para la ficha y el carrusel)
+y `X.s.webp` (lado menor 600 px, para tarjetas y miniaturas), fijadas en `VAR` dentro de `app.js` y `editar.js`.
+Las fotos que sube el panel se guardan ya en las dos versiones (`img/p/k_….webp` y `.s.webp`, en JPG si el
+navegador no sabe crear WebP, como Safari). Si falta una versión, la web muestra la foto original.
+
+## Contador de visitas
+`contador/` es un Worker de Cloudflare (cuenta gratis) con una base D1: la web le manda, de forma anónima,
+qué páginas y secciones se vieron, cuánto tiempo y qué botones se tocaron; el panel también le anota entradas y
+cambios. El panel muestra todo en la pestaña **Estadísticas**. Nada de esto pasa por Netlify, salvo la consulta del panel.
+Configuración: en Cloudflare, el Worker `kalma-contador` con la base enlazada como `DB` (crea sus tablas solo). No usa claves propias: para anotar y mostrar datos le pregunta al panel si la contraseña es correcta. La función del panel usa la dirección del Worker (se puede cambiar con `STATS_URL` en Netlify).
+Las visitas desde un navegador donde se entró al panel no se cuentan.
+
+### Bloqueo por fuerza bruta (panel)
+Cada contraseña equivocada tarda 1,2 s a propósito. Además, el contador lleva por IP los fallos seguidos: a los **10 intentos fallidos** empieza una espera de **10 s que se duplica** cada vez (20, 40, 80…, tope 24 h). Durante la espera no se puede probar, ni con la contraseña correcta. Un login correcto borra los fallos de esa IP, y si no hubo fallos en 24 h se perdona sola. Se guarda una **huella** de la IP (SHA-256), no la IP en claro, así el bloqueo aguanta aunque limpien el caché. Endpoints del Worker: `/puerta` (¿bloqueada?), `/fallo` (anota, puede bloquear) y `/limpiar` (perdona, requiere contraseña). Si el Worker está caído, el panel no bloquea (sigue andando igual).
+
+## Disponibilidad, enlaces compartidos y Google
+
+- **Disponibilidad**: cada producto del panel tiene "Disponible / Por encargo / Agotado por ahora" (`estado` en productos.json: vacío, `encargo` o `agotado`). La web muestra la etiqueta en la tarjeta y la ficha, y si está agotado el botón pasa a "Consultar por WhatsApp".
+- **Vista previa al compartir** (WhatsApp, Instagram, Facebook): imágenes 1200x630 en `img/og/`, servidas desde jsDelivr fijadas al commit que las agregó. Las fichas de producto comparten la imagen general (los robots de vista previa no ejecutan JavaScript).
+- **Google**: `robots.txt` y `sitemap.xml` (estático: si se agregan muchos productos nuevos, regenerarlo). Cada ficha agrega sus datos de producto (schema.org Product) con precio cuando empieza con "$número".
+- **Video**: el video original del inicio se reemplaza por `video/kalma-promo-liviano.mp4` (229 KB). Si suben otro video desde el panel, se usa ese.

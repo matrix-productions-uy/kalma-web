@@ -78,6 +78,9 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-si
 .card .im{position:relative}
 .card img{width:100%;aspect-ratio:1;object-fit:cover}
 .card .im .tag{position:absolute;top:10px;left:10px}
+.card .im .tag.est{left:auto;right:10px}
+.tag.off{background:#8a8a85;color:#fff}
+.aviso{background:var(--rose-2);color:var(--rose);padding:10px 14px;border-radius:12px;font-size:15px}
 .card .tx{padding:12px 14px 16px;display:grid;gap:4px}
 .card h3{font-size:18px}
 .card .pr{color:var(--rose);font-weight:600;font-size:15px}

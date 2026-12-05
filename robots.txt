@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /editar
+Disallow: /api/
+Disallow: /buscar.html
+
+Sitemap: https://kalma-artesanias.netlify.app/sitemap.xml

@@ -2,8 +2,25 @@
   publish = "."
   functions = "netlify/functions"
 
+# No servir el código de la función ni los archivos de configuración como páginas
+# (no tienen contraseñas, pero no hace falta mostrarlos en el dominio del sitio).
+[[redirects]]
+  from = "/netlify/*"
+  to = "/"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/contador/*"
+  to = "/"
+  status = 404
+  force = true
+
 [[headers]]
   for = "/editar*"
   [headers.values]
     X-Robots-Tag = "noindex"
     Cache-Control = "no-store"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "frame-ancestors 'none'"
+    Referrer-Policy = "same-origin"
+    X-Content-Type-Options = "nosniff"
