@@ -865,23 +865,6 @@
    },
    "eventos": [],
    "mas": false
-  },
-  {
-   "id": "campestre",
-   "nombre": "Deco campestre",
-   "cat": "Jabones y yeso",
-   "precio": "Consultanos por WhatsApp",
-   "texto": "Guitarra, sombrero y bota: deco campestre 🤎",
-   "fotos": [
-    "img/p/DYsz5BaO7Tw_1.jpg"
-   ],
-   "op": {
-    "cantidad": "Unidades",
-    "tarjeta": false,
-    "colores": true
-   },
-   "eventos": [],
-   "mas": false
   }
  ]
 }
