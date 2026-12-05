@@ -360,11 +360,10 @@
    "nombre": "Cajita de frutillas",
    "cat": "Souvenirs",
    "eventos": [
-    "Fechas especiales",
-    "Cumpleaños"
+    "Fechas especiales"
    ],
-   "precio": "Caja de 4: $200",
-   "texto": "Cuatro frutillas de cera en cajita 🍓",
+   "precio": "Caja de 4: $200 S/aroma - $240 C/aroma ",
+   "texto": "Cuatro velitas de frutilla en cajita. ",
    "fotos": [
     "img/p/DWT2HvVDksK_3.jpg",
     "img/p/DWT2HvVDksK_1.jpg",
