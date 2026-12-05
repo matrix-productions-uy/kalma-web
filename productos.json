@@ -88,16 +88,13 @@
   },
   {
    "id": "figuritas",
-   "nombre": "Gatitos y figuritas",
+   "nombre": "Gatitos",
    "cat": "Souvenirs",
-   "eventos": [
-    "Cumpleaños",
-    "Baby shower"
-   ],
+   "eventos": [],
    "precio": "$50 · con aroma $60",
    "promo": "$50 c/u",
    "mas": true,
-   "texto": "Gatitos y figuritas de cera, tiernos y chiquitos 🐈",
+   "texto": "Velas de gatito, 5 formas diferentes. ",
    "fotos": [
     "img/p/DSknJzIDhIl_1.jpg",
     "img/p/DSXf48YDm_U_1.jpg",
@@ -127,7 +124,8 @@
     ],
     "cantidad": "Unidades",
     "tarjeta": true
-   }
+   },
+   "estado": "encargo"
   },
   {
    "id": "bautismo-comunion",
