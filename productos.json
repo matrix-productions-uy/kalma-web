@@ -166,28 +166,6 @@
    "mas": false
   },
   {
-   "id": "jaboncito-souvenir",
-   "nombre": "Jaboncito souvenir",
-   "cat": "Souvenirs",
-   "eventos": [
-    "Baby shower",
-    "Bautismo y comunión",
-    "Cumpleaños"
-   ],
-   "precio": "Consultanos por WhatsApp",
-   "texto": "Jaboncito artesanal como recuerdo para tus invitados",
-   "fotos": [
-    "img/p/DeZjdmKDgKk_1.jpg",
-    "img/p/DeZjdmKDgKk_2.jpg"
-   ],
-   "op": {
-    "cantidad": "Unidades",
-    "tarjeta": true,
-    "colores": false
-   },
-   "mas": false
-  },
-  {
    "id": "souvenir-sobre",
    "nombre": "Souvenirs en sobre",
    "cat": "Souvenirs",
@@ -811,43 +789,6 @@
     "cantidad": "Unidades",
     "tarjeta": false,
     "colores": false
-   },
-   "eventos": [],
-   "mas": false
-  },
-  {
-   "id": "posillos",
-   "nombre": "Posillos de yeso con vela",
-   "cat": "Jabones y yeso",
-   "precio": "Consultanos por WhatsApp",
-   "texto": "Posillo de yeso con vela de rosa u osito",
-   "fotos": [
-    "img/p/DWmgMM0jyPr_1.jpg",
-    "img/p/DWmgMM0jyPr_2.jpg",
-    "img/p/DWjNeqmjmFg_1.jpg",
-    "img/p/DWjNeqmjmFg_2.jpg"
-   ],
-   "op": {
-    "colores": true,
-    "aromas": [
-     "Sin aroma",
-     "Frutilla",
-     "Lavanda",
-     "Vainilla",
-     "Limón dulce",
-     "Jazmín",
-     "Rosas",
-     "Tilo y magnolias",
-     "Menta",
-     "Durazno",
-     "Chocolate y café",
-     "Sandía",
-     "Té verde y rosas",
-     "Almendras e hibiscos",
-     "Otro (consultanos)"
-    ],
-    "cantidad": "Unidades",
-    "tarjeta": true
    },
    "eventos": [],
    "mas": false
