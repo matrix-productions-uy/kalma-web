@@ -7,12 +7,12 @@
    "eventos": [
     "Baby shower",
     "Bautismo y comunión",
-    "Cumpleaños"
+    "Cumpleaños",
+    "Fechas especiales"
    ],
-   "precio": "Pack x10: $1.200 sin aroma · $1.500 con aroma",
-   "promo": "Pack x10",
+   "precio": "$120 sin aroma · $150 con aroma",
    "mas": true,
-   "texto": "Osito de cera sobre base, en bolsita con tarjetita 🐻",
+   "texto": "Osito de cera sobre base, en bolsita con tarjetita ",
    "fotos": [
     "img/p/DXdH_hmjkrF_1.jpg",
     "img/p/DXdH_hmjkrF_2.jpg",
@@ -42,7 +42,8 @@
     ],
     "cantidad": "Packs de 10",
     "tarjeta": true
-   }
+   },
+   "estado": "encargo"
   },
   {
    "id": "souvenirs-50",
