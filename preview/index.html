@@ -244,10 +244,15 @@ body{min-height:100vh}
 .rev-table td{padding:10px 12px;border-bottom:1px dashed var(--line)}
 .rev-table td.n,.rev-table th.n{text-align:right;white-space:nowrap}
 .rev-table input{width:66px;min-height:36px;text-align:center;border:1.5px solid var(--line);border-radius:8px;padding:0 6px}
+.pbar .pbtn{margin-left:10px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:3px 12px;font:600 12px Raleway;cursor:pointer}
+.pbar .pbtn:hover{background:rgba(255,255,255,.3)}
+body.editnames .lbl{outline:1.5px dashed var(--rose);outline-offset:2px;border-radius:3px;background:rgba(212,80,107,.07)}
+#nameModal label{display:grid;gap:5px;font-weight:600;font-size:13px;color:var(--soft);margin-bottom:10px}
+#nameModal input{min-height:42px;border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;font:16px Raleway;background:#fff;color:var(--ink)}
 </style>
 </head>
 <body class="pg" data-page="home">
-<div class="pbar">🔎 <b>Prototipo navegable</b> — es el sitio real con el diseño actual, liviano y <b>sin fotos</b> (van cajas crema). Incluye lo nuevo: carrito, Presentación y Revendedores. No está publicado.</div>
+<div class="pbar">🔎 <b>Prototipo navegable</b> — es el sitio real con el diseño actual, liviano y <b>sin fotos</b> (van cajas crema). Incluye lo nuevo: carrito, Presentación y Revendedores. No está publicado. <button id="editNames" class="pbtn">✏️ Editar nombres</button></div>
 
 <main>
 <!-- ===== INICIO ===== -->
@@ -274,17 +279,17 @@ body{min-height:100vh}
 
   <section class="band" data-sec="categorias"><div class="wrap">
     <div class="tiles">
-      <a class="tile" data-go="souvenirs" href="#"><div class="ph">SOUVENIRS</div><span><span>Souvenirs</span><small>Para tu evento</small></span></a>
-      <a class="tile" data-go="velas" href="#"><div class="ph">VELAS</div><span><span>Velas y aromas</span><small>Para decorar y regalar</small></span></a>
-      <a class="tile" data-go="jabones" href="#"><div class="ph">JABONES</div><span><span>Jabones y yeso</span><small>Cuidado y deco</small></span></a>
+      <a class="tile" data-go="souvenirs" href="#"><div class="ph">SOUVENIRS</div><span><span class="lbl" data-l="souvenirs">Souvenirs</span><small>Para tu evento</small></span></a>
+      <a class="tile" data-go="velas" href="#"><div class="ph">VELAS</div><span><span class="lbl" data-l="velas">Velas y aromas</span><small>Para decorar y regalar</small></span></a>
+      <a class="tile" data-go="jabones" href="#"><div class="ph">JABONES</div><span><span class="lbl" data-l="jabones">Jabones y yeso</span><small>Cuidado y deco</small></span></a>
     </div>
   </div></section>
 
   <section class="band paper" data-sec="nuevos"><div class="wrap">
     <div class="head"><div><div class="hand">Novedades 🎀</div><h2>Armá tu pedido a tu manera</h2></div></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px">
-      <a class="card" data-go="presentacion" href="#" style="padding:18px 20px"><h3>Presentación <span style="background:var(--rose);color:#fff;font:600 11px Raleway;padding:1px 8px;border-radius:999px">NUEVO</span></h3><span class="more" style="display:block;margin-top:6px">Cómo presentamos tus souvenirs →</span></a>
-      <a class="card" data-go="revendedores" href="#" style="padding:18px 20px"><h3>Revendedores <span style="background:var(--rose);color:#fff;font:600 11px Raleway;padding:1px 8px;border-radius:999px">NUEVO</span></h3><span class="more" style="display:block;margin-top:6px">Precios por mayor en velas · desde 30 piezas →</span></a>
+      <a class="card" data-go="presentacion" href="#" style="padding:18px 20px"><h3><span class="lbl" data-l="presentacion">Presentación</span> <span style="background:var(--rose);color:#fff;font:600 11px Raleway;padding:1px 8px;border-radius:999px">NUEVO</span></h3><span class="more" style="display:block;margin-top:6px">Cómo presentamos tus souvenirs →</span></a>
+      <a class="card" data-go="revendedores" href="#" style="padding:18px 20px"><h3><span class="lbl" data-l="revendedores">Revendedores</span> <span style="background:var(--rose);color:#fff;font:600 11px Raleway;padding:1px 8px;border-radius:999px">NUEVO</span></h3><span class="more" style="display:block;margin-top:6px">Precios por mayor en velas · desde 30 piezas →</span></a>
     </div>
   </div></section>
 
@@ -297,7 +302,7 @@ body{min-height:100vh}
 <!-- ===== CATEGORIAS ===== -->
 <div class="page" data-p="souvenirs"><section class="band"><div class="wrap">
   <div class="crumbs"><a data-go="inicio" href="#">Inicio</a> › Souvenirs</div>
-  <div class="hand">Para tu evento</div><h1>Souvenirs</h1>
+  <div class="hand">Para tu evento</div><h1><span class="lbl" data-l="souvenirs">Souvenirs</span></h1>
   <p class="lead">Baby shower, cumpleaños, bautismo, casamiento. Vos elegís color, aroma y tarjeta.</p>
   <div class="chips" id="chipsSouvenirs"></div>
   <div class="grid" data-grid="Souvenirs"></div>
@@ -305,14 +310,14 @@ body{min-height:100vh}
 
 <div class="page" data-p="velas"><section class="band"><div class="wrap">
   <div class="crumbs"><a data-go="inicio" href="#">Inicio</a> › Velas y aromas</div>
-  <div class="hand">Para decorar y regalar</div><h1>Velas y aromas</h1>
+  <div class="hand">Para decorar y regalar</div><h1><span class="lbl" data-l="velas">Velas y aromas</span></h1>
   <p class="lead">Velas de cera y de soja, en muchos aromas y diseños.</p>
   <div class="grid" data-grid="Velas y aromas"></div>
 </div></section></div>
 
 <div class="page" data-p="jabones"><section class="band"><div class="wrap">
   <div class="crumbs"><a data-go="inicio" href="#">Inicio</a> › Jabones y yeso</div>
-  <div class="hand">Cuidado y deco</div><h1>Jabones y yeso</h1>
+  <div class="hand">Cuidado y deco</div><h1><span class="lbl" data-l="jabones">Jabones y yeso</span></h1>
   <p class="lead">Jabones artesanales y piezas de yeso aromatizante.</p>
   <div class="grid" data-grid="Jabones y yeso"></div>
 </div></section></div>
@@ -334,7 +339,7 @@ body{min-height:100vh}
 <!-- ===== PRESENTACION ===== -->
 <div class="page" data-p="presentacion"><section class="band"><div class="wrap">
   <div class="crumbs"><a data-go="inicio" href="#">Inicio</a> › Presentación</div>
-  <div class="hand">Así los preparamos 🎀</div><h1>Presentación</h1>
+  <div class="hand">Así los preparamos 🎀</div><h1><span class="lbl" data-l="presentacion">Presentación</span></h1>
   <div class="ph wide" style="margin:18px 0;min-height:300px;border-radius:18px;font-size:16px">IMAGEN / VIDEO DE PRESENTACIÓN</div>
   <p class="lead">Cada souvenir se entrega listo para regalar. Elegimos juntas cómo lo presentamos: bolsita de organza, caja de regalo, papel kraft o como más te guste, con una tarjetita personalizada con tu mensaje. En la imagen de arriba vas a ver ejemplos de cómo quedan nuestras presentaciones.</p>
   <p class="lead">Contanos de qué es tu evento y te ayudamos a elegir la presentación ideal ✨</p>
@@ -344,7 +349,7 @@ body{min-height:100vh}
 <!-- ===== REVENDEDORES ===== -->
 <div class="page" data-p="revendedores"><section class="band"><div class="wrap">
   <div class="crumbs"><a data-go="inicio" href="#">Inicio</a> › Revendedores</div>
-  <div class="hand">Para comercios y revendedores</div><h1>Revendedores</h1>
+  <div class="hand">Para comercios y revendedores</div><h1><span class="lbl" data-l="revendedores">Revendedores</span></h1>
   <p class="lead">Precios por mayor, solo en <b>velas</b>. Son los <b>precios actuales</b>: el precio minorista de la web va a subir, pero estos quedan para revendedores. Mínimo <b>30 velas</b> (pueden ser surtidas).</p>
   <div class="note">🕯️ Solo velas · se entregan en <b>bolsa y sin tarjeta</b> · pedido mínimo 30 velas.</div>
   <div style="overflow:auto">
@@ -358,7 +363,7 @@ body{min-height:100vh}
 <!-- ===== PRECIOS ===== -->
 <div class="page" data-p="precios"><section class="band"><div class="wrap">
   <div class="crumbs"><a data-go="inicio" href="#">Inicio</a> › Lista de precios</div>
-  <h1>Lista de precios</h1>
+  <h1><span class="lbl" data-l="precios">Lista de precios</span></h1>
   <p class="lead">Precios minoristas por categoría. Para pedidos grandes, mirá <a data-go="revendedores" href="#" style="color:var(--rose)">Revendedores</a>.</p>
   <div class="pls" id="plsBox" style="margin-top:18px"></div>
 </div></section></div>
@@ -366,7 +371,7 @@ body{min-height:100vh}
 <!-- ===== COMO COMPRAR ===== -->
 <div class="page" data-p="como"><section class="band"><div class="wrap">
   <div class="crumbs"><a data-go="inicio" href="#">Inicio</a> › Cómo comprar</div>
-  <h1>Cómo comprar</h1>
+  <h1><span class="lbl" data-l="como">Cómo comprar</span></h1>
   <p class="lead">Armar tu pedido es simple. Ahora podés juntar todo en el carrito y mandarlo de una.</p>
   <div class="steps" style="margin-top:20px">
     <div class="step"><h3>1 · Elegí</h3><p>Recorré el catálogo y tocá “Agregar” en lo que te guste. Elegí packaging, aroma, color y cantidad.</p></div>
@@ -383,7 +388,7 @@ body{min-height:100vh}
 <div class="page" data-p="sobre"><section class="band"><div class="wrap">
   <div class="crumbs"><a data-go="inicio" href="#">Inicio</a> › Sobre Kalma</div>
   <div class="pp" style="align-items:center">
-    <div><div class="hand">Nuestra historia</div><h1>Sobre Kalma</h1>
+    <div><div class="hand">Nuestra historia</div><h1><span class="lbl" data-l="sobre">Sobre Kalma</span></h1>
       <p class="lead">Kalma nace en Las Piedras, Canelones, de las manos de dos hermanas. Hacemos velas, jabones, piezas de yeso y souvenirs artesanales, pensados para acompañar tus momentos.</p>
       <p class="lead">Cada pedido se arma a gusto: color, aroma y una tarjeta con tu mensaje. Pura calma, puro hogar ✨</p></div>
     <div class="ph sq">FOTO TALLER</div>
@@ -405,6 +410,10 @@ body{min-height:100vh}
 <div class="modal" id="modal">
   <div class="hd"><h3 id="mTitle" style="font-family:'Playfair Display',serif;font-weight:400">Producto</h3><button class="x" id="closeModal">×</button></div>
   <div class="bd" id="modalBody"></div>
+</div>
+<div class="modal" id="nameModal">
+  <div class="hd"><h3 style="font-family:'Playfair Display',serif;font-weight:400">Editar nombres</h3><button class="x" id="closeNames">×</button></div>
+  <div class="bd"><p style="color:var(--soft);font-size:13px;margin:0 0 14px">Cambiá el nombre de las secciones y categorías; se actualiza en todo el sitio al instante. (En el sitio real, esto se hace desde el panel.)</p><div id="nameFields"></div></div>
 </div>
 
 <script>
@@ -468,13 +477,13 @@ document.body.insertAdjacentHTML('afterbegin',`
 <div class="menu" id="menu">
   <div class="row"><a class="brand" data-go="inicio" href="#"><b>KALMA</b><small>ARTESANÍAS</small></a>
   <button class="ico" id="close" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <nav>${PAGES.map(([p,t,n])=>`<a data-go="${p}" href="#">${t}${n?'<span class="nw">NUEVO</span>':''}</a>`).join('')}<a data-go="buscar" href="#">Buscar</a></nav>
+  <nav>${PAGES.map(([p,t,n])=>`<a data-go="${p}" href="#"><span class="lbl" data-l="${p}">${t}</span>${n?'<span class="nw">NUEVO</span>':''}</a>`).join('')}<a data-go="buscar" href="#">Buscar</a></nav>
 </div>`);
 document.body.insertAdjacentHTML('beforeend',`
 <footer><div class="wrap">
   <div><div class="hand">Pura calma, puro hogar</div><p>Velas, jabones, yeso y souvenirs hechos a mano en Las Piedras, Canelones. Envíos a todo el país ✨</p></div>
   <div><small>WhatsApp</small><a href="https://wa.me/${WA}" target="_blank" rel="noopener">098 588 035</a><br><br><small>Instagram</small><a href="#">@kalma.artesanias.uy</a></div>
-  <div><small>Secciones</small>${PAGES.map(([p,t])=>`<a data-go="${p}" href="#">${t}</a>`).join(' · ')}</div>
+  <div><small>Secciones</small>${PAGES.map(([p,t])=>`<a data-go="${p}" href="#"><span class="lbl" data-l="${p}">${t}</span></a>`).join(' · ')}</div>
 </div></footer>`);
 
 const menu=document.getElementById('menu');
@@ -577,7 +586,7 @@ document.getElementById('plsBox').innerHTML=PRECIOS.map(g=>`<h2>${esc(g.t)}</h2>
 /* carrito */
 const drawer=document.getElementById('drawer'),ov=document.getElementById('ov');
 function openDrawer(){drawer.classList.add('on');ov.classList.add('on');}
-function closeAll(){drawer.classList.remove('on');document.getElementById('modal').classList.remove('on');ov.classList.remove('on');}
+function closeAll(){drawer.classList.remove('on');document.getElementById('modal').classList.remove('on');document.getElementById('nameModal').classList.remove('on');document.body.classList.remove('editnames');ov.classList.remove('on');}
 document.getElementById('openCart').onclick=openDrawer;
 document.getElementById('closeCart').onclick=closeAll;
 document.getElementById('closeModal').onclick=closeAll;
@@ -594,6 +603,13 @@ function renderCart(){
 document.getElementById('cartBody').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;cart.splice(+b.dataset.rm,1);renderCart();});
 function waLink(){let m='¡Hola Kalma! 🌿 Quiero hacer este pedido:\n';cart.forEach((it,i)=>{m+=`\n${i+1}) ${it.nombre}\n`;it.lineas.forEach(l=>m+=`   • ${l}\n`);m+=`   • Cantidad: ${it.cant}${it.unidad?' '+it.unidad:''}\n`;m+=`   • Subtotal: ${peso(it.unit*it.cant)}\n`;(it.fotosExtra&&it.fotosExtra.length?it.fotosExtra:[it.foto]).forEach(f=>{if(f&&!/^x\d/.test(f))m+=`   • Foto: ${fotoG(f)}\n`;});});const tot=cart.reduce((s,it)=>s+it.unit*it.cant,0);m+=`\nTotal estimado: ${peso(tot)}\n(Precios a confirmar por Kalma 💛)`;return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m);}
 renderCart();
+/* editar nombres de secciones/categorías */
+const NOMBRES=[['inicio','Inicio'],['souvenirs','Souvenirs'],['velas','Velas y aromas'],['jabones','Jabones y yeso'],['presentacion','Presentación'],['revendedores','Revendedores'],['precios','Lista de precios'],['como','Cómo comprar'],['sobre','Sobre Kalma']];
+const curLabel=k=>{const el=document.querySelector('.lbl[data-l="'+k+'"]');return el?el.textContent:'';};
+document.getElementById('nameFields').innerHTML=NOMBRES.map(([k,t])=>`<label>${t}<input data-ln="${k}" value="${esc(curLabel(k)||t)}"></label>`).join('');
+document.getElementById('nameFields').addEventListener('input',e=>{const i=e.target.closest('[data-ln]');if(!i)return;const k=i.dataset.ln;document.querySelectorAll('.lbl[data-l="'+k+'"]').forEach(o=>o.textContent=i.value);});
+document.getElementById('editNames').onclick=()=>{document.getElementById('nameModal').classList.add('on');ov.classList.add('on');document.body.classList.add('editnames');};
+document.getElementById('closeNames').onclick=closeAll;
 </script>
 </body>
 </html>
