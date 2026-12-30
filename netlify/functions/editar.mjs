@@ -1,7 +1,8 @@
 // Panel /editar de Kalma: revisa la contraseña y guarda los cambios en GitHub.
-// Variables en Netlify: KALMA_PASSWORD (contraseña de las hermanas) y GITHUB_TOKEN (permiso de escritura en el repo).
+// Variables en Netlify: KALMA_PASSWORD (contraseña de las hermanas) y la GitHub App que escribe en el repo:
+// GITHUB_APP_ID y GITHUB_APP_KEY (clave privada .pem, no vence). Si faltan, usa el GITHUB_TOKEN de antes.
 // Contador de visitas: un Worker de Cloudflare (STATS_URL lo puede cambiar; si no, usa el de abajo).
-import { timingSafeEqual, createHash } from "node:crypto";
+import { timingSafeEqual, createHash, createPrivateKey, sign } from "node:crypto";
 
 const REPO = "matrix-productions-uy/kalma-web";
 const BRANCH = "main";
@@ -19,18 +20,54 @@ function claveOk(dada) {
   return timingSafeEqual(a, b);
 }
 
+// ---------- Permiso de GitHub ----------
+// La clave de la app no vence: con ella se pide a GitHub un permiso que dura una hora y se renueva solo.
+const GH = { accept: "application/vnd.github+json", "user-agent": "kalma-panel" };
+const conApp = () => Boolean(process.env.GITHUB_APP_ID && process.env.GITHUB_APP_KEY);
+const LLAVE_MAL = "GitHub no aceptó la llave del panel guardada en Netlify (no es válida o venció).";
+let permiso = { token: null, hasta: 0 };
+
+function claveApp() {
+  // Netlify puede guardar el .pem en una sola línea: se rearma igual
+  const pem = process.env.GITHUB_APP_KEY.replace(/\\n/g, "\n");
+  const m = /-----BEGIN ([A-Z ]+)-----([\s\S]+?)-----END \1-----/.exec(pem);
+  if (!m) throw new Error("La clave GITHUB_APP_KEY de Netlify está incompleta: hay que pegar todo el archivo .pem.");
+  const cuerpo = m[2].replace(/\s+/g, "").match(/.{1,64}/g).join("\n");
+  return createPrivateKey(`-----BEGIN ${m[1]}-----\n${cuerpo}\n-----END ${m[1]}-----\n`);
+}
+
+async function tokenGitHub() {
+  if (!conApp()) return process.env.GITHUB_TOKEN;
+  if (permiso.hasta > Date.now()) return permiso.token;
+  const ahora = Math.floor(Date.now() / 1000);
+  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  const datos = b64({ alg: "RS256", typ: "JWT" }) + "." + b64({ iat: ahora - 60, exp: ahora + 540, iss: process.env.GITHUB_APP_ID.trim() });
+  const jwt = datos + "." + sign("sha256", Buffer.from(datos), claveApp()).toString("base64url");
+  const pedir = async (ruta, method) => {
+    const r = await fetch("https://api.github.com/" + ruta, { method, headers: { ...GH, authorization: "Bearer " + jwt } });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 401) throw new Error(LLAVE_MAL);
+    if (r.status === 404) throw new Error("La app de GitHub del panel no está instalada en el repositorio.");
+    if (!r.ok) throw new Error("GitHub " + r.status + ": " + (d.message || ""));
+    return d;
+  };
+  const inst = await pedir("repos/" + REPO + "/installation", "GET");
+  const t = await pedir("app/installations/" + inst.id + "/access_tokens", "POST");
+  permiso = { token: t.token, hasta: Date.parse(t.expires_at) - 5 * 60 * 1000 };
+  return permiso.token;
+}
+
 async function gh(path, opts = {}) {
   const r = await fetch(API + path + (opts.method ? "" : "?ref=" + BRANCH), {
     ...opts,
     headers: {
-      authorization: "Bearer " + process.env.GITHUB_TOKEN,
-      accept: "application/vnd.github+json",
-      "user-agent": "kalma-panel",
+      ...GH,
+      authorization: "Bearer " + (await tokenGitHub()),
       ...(opts.body ? { "content-type": "application/json" } : {}),
     },
   });
   const data = await r.json().catch(() => ({}));
-  if (r.status === 401) throw new Error("La llave de GitHub guardada en Netlify (GITHUB_TOKEN) no es válida o venció.");
+  if (r.status === 401) throw new Error(LLAVE_MAL);
   if (r.status === 409 || r.status === 422) throw new Error("Otra persona guardó cambios al mismo tiempo. Recargá la página (tus cambios no se guardaron) y probá de nuevo.");
   if (r.status === 403) throw new Error("La llave de GitHub no tiene permiso para escribir en el repositorio.");
   if (!r.ok && r.status !== 404) throw new Error("GitHub " + r.status + ": " + (data.message || ""));
@@ -59,11 +96,11 @@ async function guardar(path, base64, mensaje, base) {
 async function gitApi(path, body, method) {
   const r = await fetch("https://api.github.com/repos/" + REPO + "/git/" + path, {
     method: method || (body ? "POST" : "GET"),
-    headers: { authorization: "Bearer " + process.env.GITHUB_TOKEN, accept: "application/vnd.github+json", "user-agent": "kalma-panel", ...(body ? { "content-type": "application/json" } : {}) },
+    headers: { ...GH, authorization: "Bearer " + (await tokenGitHub()), ...(body ? { "content-type": "application/json" } : {}) },
     ...(body ? { body: JSON.stringify(body) } : {}),
   });
   const data = await r.json().catch(() => ({}));
-  if (r.status === 401) throw new Error("La llave de GitHub guardada en Netlify (GITHUB_TOKEN) no es válida o venció.");
+  if (r.status === 401) throw new Error(LLAVE_MAL);
   if (!r.ok) throw Object.assign(new Error("GitHub " + r.status + ": " + (data.message || "")), { status: r.status });
   return data;
 }
@@ -207,7 +244,7 @@ export default async (req, ctx) => {
   }
   claveActual = b.clave;
   if (ip) limpiarBloqueo(ip); // login correcto: borra los fallos acumulados de esta IP
-  if (!process.env.GITHUB_TOKEN) return json({ error: "Falta configurar el permiso de GitHub en Netlify" }, 500);
+  if (!conApp() && !process.env.GITHUB_TOKEN) return json({ error: "Falta configurar el permiso de GitHub en Netlify" }, 500);
 
   try {
     if (b.accion === "entrar") return json({ ok: true });

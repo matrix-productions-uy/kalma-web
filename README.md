@@ -41,11 +41,13 @@ y las fotos y videos nuevos se muestran desde jsDelivr. Netlify solo publica cua
 el diseño o el código.
 
 ## Configuración del panel
-El panel `/editar` necesita dos variables de entorno en Netlify (Keys and secrets), marcadas como secretas:
+El panel `/editar` necesita estas variables de entorno en Netlify (Keys and secrets), marcadas como secretas:
 - `KALMA_PASSWORD`: contraseña de las dueñas para entrar al panel.
-- `GITHUB_TOKEN`: token fine-grained de GitHub con permiso *Contents: Read and write* sobre este repositorio (vence cada año y hay que renovarlo).
+- `GITHUB_APP_ID`: App ID de la GitHub App del panel, instalada solo en este repositorio con permiso *Contents: Read and write*.
+- `GITHUB_APP_KEY`: contenido completo de la clave privada `.pem` de esa app. No vence.
+- `GITHUB_TOKEN` (anterior): token personal que se usa solo si faltan las dos de arriba.
 
-Después de cambiar cualquiera de las dos, hay que volver a publicar el sitio.
+Después de cambiar cualquiera, hay que volver a publicar el sitio.
 
 ## Estilo y código desde jsDelivr
 Para que Netlify entregue un solo archivo por página (el HTML), `style.css` y `app.js` se cargan
