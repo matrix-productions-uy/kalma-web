@@ -397,7 +397,7 @@
   {
    "id": "vasos-aromaticos",
    "nombre": "Vasos aromáticos",
-   "cat": "Velas y aromas",
+   "cat": "Souvenirs",
    "precio": "Grande (más de 24 h) $400 · Chico $150",
    "mas": true,
    "texto": "Vela de soja en vaso, más de 24 h de aroma",
@@ -437,7 +437,7 @@
   {
    "id": "mini-bubbles",
    "nombre": "Mini bubbles",
-   "cat": "Velas y aromas",
+   "cat": "Souvenirs",
    "precio": "$55 c/u · con aroma $70 · 10 x $550",
    "promo": "10 x $550",
    "mas": true,
@@ -474,7 +474,7 @@
   {
    "id": "bubbles",
    "nombre": "Bubbles",
-   "cat": "Velas y aromas",
+   "cat": "Souvenirs",
    "precio": "$145 · con aroma $180",
    "texto": "Velas bubble para decorar o regalar 🎀",
    "fotos": [
@@ -510,7 +510,7 @@
   {
    "id": "torneadas",
    "nombre": "Velitas torneadas",
-   "cat": "Velas y aromas",
+   "cat": "Souvenirs",
    "precio": "$60 c/u",
    "texto": "Velas torneadas en colores pastel",
    "fotos": [
@@ -546,7 +546,7 @@
   {
    "id": "velas-numero",
    "nombre": "Velas número",
-   "cat": "Velas y aromas",
+   "cat": "Souvenirs",
    "precio": "$50 c/u",
    "texto": "Velas número para la torta 🎂",
    "fotos": [
@@ -582,7 +582,7 @@
   {
    "id": "reina-del-mar",
    "nombre": "Reina del mar: vela en ramito",
-   "cat": "Velas y aromas",
+   "cat": "Souvenirs",
    "precio": "Rosa en ramo $70",
    "texto": "Vela rosa presentada en ramito 🌊",
    "fotos": [
@@ -621,7 +621,7 @@
   {
    "id": "quesitos",
    "nombre": "Quesitos",
-   "cat": "Velas y aromas",
+   "cat": "Souvenirs",
    "precio": "$90 · con aroma $110",
    "texto": "Quesitos de cera que parecen de verdad 🧀",
    "fotos": [
@@ -656,7 +656,7 @@
   {
    "id": "limones",
    "nombre": "Limones",
-   "cat": "Velas y aromas",
+   "cat": "Souvenirs",
    "precio": "$90 · con aroma $120",
    "texto": "Limones de cera, un regalito original 🍋",
    "fotos": [
@@ -690,7 +690,7 @@
   {
    "id": "frutillas",
    "nombre": "Frutillas de cera",
-   "cat": "Velas y aromas",
+   "cat": "Souvenirs",
    "precio": "$50 · con aroma $60",
    "mas": true,
    "texto": "Frutillas de cera que parecen recién cortadas 🍓",
@@ -725,7 +725,7 @@
   {
    "id": "tunitas",
    "nombre": "Tunitas",
-   "cat": "Velas y aromas",
+   "cat": "Souvenirs",
    "precio": "Consultanos por WhatsApp",
    "texto": "Tunitas de cera para quienes aman las suculentas 🌵",
    "fotos": [
@@ -795,7 +795,7 @@
   {
    "id": "oveja-cowboy",
    "nombre": "Oveja cowboy",
-   "cat": "Jabones y yeso",
+   "cat": "Velas y aromas",
    "precio": "$200 pintada",
    "texto": "Ovejita cowboy de yeso pintada a mano 🤠",
    "fotos": [
@@ -812,8 +812,8 @@
   {
    "id": "conchitas",
    "nombre": "Conchitas y caracoles",
-   "cat": "Jabones y yeso",
-   "precio": "Caracola en yeso $150 · en cemento $50",
+   "cat": "Velas y aromas",
+   "precio": "Caracola en yeso $150 ",
    "texto": "Conchitas y caracoles en yeso y cera 🐚",
    "fotos": [
     "img/p/DT2zusQjtdE_2.jpg",
@@ -849,7 +849,7 @@
   {
    "id": "tabla-picada",
    "nombre": "Tabla de picada",
-   "cat": "Jabones y yeso",
+   "cat": "Souvenirs",
    "precio": "Consultanos por WhatsApp",
    "texto": "Tablita con queso y uvas de cera, en bolsita",
    "fotos": [
