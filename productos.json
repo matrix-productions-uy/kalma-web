@@ -864,6 +864,74 @@
    },
    "eventos": [],
    "mas": false
+  },
+  {
+   "id": "corazones",
+   "nombre": "Corazones",
+   "cat": "Souvenirs",
+   "eventos": [],
+   "precio": "$50 • sin aroma • $60 • con aroma. ",
+   "mas": true,
+   "texto": "",
+   "fotos": [
+    "https://cdn.jsdelivr.net/gh/matrix-productions-uy/kalma-web@8566ba1de6adba81894c2f8eaeb9c2da25cbe2a2/img/p/k_1798915622450_inxor.webp"
+   ],
+   "op": {
+    "colores": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ],
+    "cantidad": "Unidades",
+    "tarjeta": true
+   }
+  },
+  {
+   "id": "tulipan",
+   "nombre": "Tulipan",
+   "cat": "Souvenirs",
+   "eventos": [],
+   "precio": "$50 • sin aroma • $60 • con aroma",
+   "mas": false,
+   "texto": "",
+   "fotos": [
+    "https://cdn.jsdelivr.net/gh/matrix-productions-uy/kalma-web@7a1aa077599ce76d4d9c21b089bef15093f4edce/img/p/k_1798915704203_8lj8w.webp"
+   ],
+   "op": {
+    "colores": true,
+    "aromas": [
+     "Sin aroma",
+     "Frutilla",
+     "Lavanda",
+     "Vainilla",
+     "Limón dulce",
+     "Jazmín",
+     "Rosas",
+     "Tilo y magnolias",
+     "Menta",
+     "Durazno",
+     "Chocolate y café",
+     "Sandía",
+     "Té verde y rosas",
+     "Almendras e hibiscos",
+     "Otro (consultanos)"
+    ],
+    "cantidad": "Unidades",
+    "tarjeta": true
+   }
   }
  ]
 }
